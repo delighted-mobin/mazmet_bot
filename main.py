@@ -554,12 +554,12 @@ async def webhook(request: Request):
             })
             pass
             
-    match status:
-        case "main":
-            pass
-        case "enter_bot_name_1":
-           pass
-        case text if "enter_bot_token_1" in text:
-           pass
+    # match status:
+    #     case "main":
+    #         pass
+    #     case "enter_bot_name_1":
+    #        pass
+    #     case text if "enter_bot_token_1" in text:
+    #        pass
 
     return {"ok": True}
