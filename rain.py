@@ -18,7 +18,7 @@ def do_rain(stations):
 
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-    TEMPLATE_PATH = os.path.join(BASE_DIR, "templates\\template.png")
+    TEMPLATE_PATH = os.path.join(BASE_DIR, "templates\\total_template.png")
     FONT_PATH = os.path.join(BASE_DIR, "fonts\\Vazirmatn-RD-Bold.ttf")
     OUTPUT_PATH = os.path.join(BASE_DIR, "report.png")
 
