@@ -237,7 +237,7 @@ async def webhook(request: Request):
                 })
             case "6_rain":
                 data = await get_data()
-                data.sort(key=lambda x:x["rain_24"], reverse=True)
+                data.sort(key=lambda x:x["rain_6"], reverse=True)
 
                 text = "<b>مقدار بارش 6 ساعت گذشته ایستگاه های مازندران:</b>\n\n"
                 for i, _data in enumerate(data):
@@ -301,6 +301,7 @@ async def webhook(request: Request):
                 img = rain.do_rain(stations)
                 buffer = BytesIO()
 
+
                 img.save(buffer, format="PNG")
                 buffer.seek(0)
                 url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
@@ -320,7 +321,7 @@ async def webhook(request: Request):
                 for i, _data in enumerate(data):
                     dt = datetime.datetime.strptime(_data["data_time"], "%Y-%m-%d %H:%M:%S")
                     dt += timedelta(hours=3, minutes=30)
-                    text += f"<b>{i+1}- {_data["name"]}: ({_data["temp"]}) سانتی گراد</b>\n"
+                    text += f"<b>{i+1}- {_data["name"]}: (°{_data["temp"]})</b>\n"
 
                 await edit_message(data={
                     "chat_id": callback.chat_id,
@@ -353,7 +354,7 @@ async def webhook(request: Request):
                     space = ""
                     for x in range(t):
                         space += " "
-                    text += f"<b>{i+1}- {_data["name"]}: {space}({_data["t_max"]})🔺 ({_data["t_min"]})🔹</b>\n"
+                    text += f"<b>{i+1}- {_data["name"]}: {space}(°{_data["t_max"]})🔺 (°{_data["t_min"]})🔹</b>\n"
                 
                 max = [data[0]["name"],data[0]["t_max"]]
                 data.sort(key=lambda x:x["t_min"])
@@ -390,7 +391,7 @@ async def webhook(request: Request):
                         [
                             [
                                 {"text": "دمای فعلی", "callback_data": "now_temp", "style": "success"},
-                                {"text": "دمای کمینه و بیشینه", "callback_data": "maxmin_temp", "style": "success"},
+                                {"text": "کمینه و بیشینه", "callback_data": "maxmin_temp", "style": "success"},
                             ]   
                         ]
                     }
