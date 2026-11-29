@@ -431,10 +431,8 @@ def do_rain(stations):
 
 def do_temp(stations):
 
-    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-
-    TEMPLATE_PATH = os.path.join(BASE_DIR, "temp.png")
-    FONT_PATH = os.path.join(BASE_DIR, "Vazirmatn-RD-Bold.ttf")
+    TEMPLATE_PATH = os.path.join(BASE_DIR, "templates", "temp_template.png")
+    FONT_PATH = os.path.join(BASE_DIR, "fonts", "Vazirmatn-RD-Bold.ttf")
 
     def fa(text):
         """آماده‌سازی متن فارسی برای Pillow"""
