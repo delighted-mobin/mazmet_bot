@@ -9,7 +9,6 @@ from datetime import timedelta
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-
 def do_rain(stations):
     # ==================================================
     # 1. تنظیمات اولیه
