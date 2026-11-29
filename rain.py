@@ -470,7 +470,7 @@ def do_temp(stations):
     draw = ImageDraw.Draw(img)
 
     _y = [
-        198, 260, 319, 377, 432,
+        198, 260, 319, 377, 435,
         488, 544, 600, 656, 712,
         768, 823, 879, 935, 990,
         1046, 1102, 1157, 1213, 1268,
@@ -482,7 +482,7 @@ def do_temp(stations):
             draw=draw,
             position=(698, _y[i]),
             text=fa(data["name"]),
-            font=load_font(37),
+            font=load_font(35),
             fill= "#0B0B0B",
             anchor="rm"
         )
