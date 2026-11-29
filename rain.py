@@ -162,7 +162,7 @@ def do_rain(stations):
     driest = min(
         stations,
         key=lambda s: float(s["rain"])
-    )
+    ) if wettest != 0.0 else {"name": "بدون بارش", "rain": 0.0} and wettest = {"name": "بدون بارش", "rain": 0.0}
 
     max_rain = max(float(s["rain"]) for s in stations)
 
