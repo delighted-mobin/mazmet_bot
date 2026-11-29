@@ -152,7 +152,7 @@ def do_rain(stations):
     # 7. محاسبات آماری
     # ==================================================
 
-    total_rain = sum(float(s["rain"]) for s in stations)
+    avg_rain = sum(float(s["rain"]) for s in stations)/len(stations)
 
     wettest = max(
         stations,
@@ -411,13 +411,13 @@ def do_rain(stations):
 
 
     # ==================================================
-    # 14. کارت مجموع بارش
+    # 14. کارت میانگین بارش
     # ==================================================
 
     draw_centered_text(
         draw,
         (925, 1145),
-        f"{fa_num(f'{total_rain:.1f}')} mm",
+        f"{fa_num(f'{avg_rain:.1f}')} mm",
         title_font,
         BLUE
     )
