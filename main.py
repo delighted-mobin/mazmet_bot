@@ -301,7 +301,6 @@ async def webhook(request: Request):
                 img = rain.do_rain(stations)
                 buffer = BytesIO()
 
-
                 img.save(buffer, format="PNG")
                 buffer.seek(0)
                 url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
