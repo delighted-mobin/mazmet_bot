@@ -544,11 +544,11 @@ async def webhook(request: Request):
                     [
                         [
                             {"text": "جدول دمای فعلی", "callback_data": "temp_pic", "style": "success"},
-                        ]
+                        ],
                         [
                             {"text": "دمای فعلی", "callback_data": "now_temp", "style": "success"},
                             {"text": "دمای کمینه و بیشینه", "callback_data": "maxmin_temp", "style": "success"},
-                        ],
+                        ]
                     ]
                 }
             })
