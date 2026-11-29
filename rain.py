@@ -7,20 +7,16 @@ from bidi.algorithm import get_display
 import jdatetime
 from datetime import timedelta
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# ==================================================
-# 2. اطلاعات گزارش
-# ==================================================
+
 def do_rain(stations):
     # ==================================================
     # 1. تنظیمات اولیه
     # ==================================================
 
-    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-
     TEMPLATE_PATH = os.path.join(BASE_DIR, "templates", "total_template.png")
     FONT_PATH = os.path.join(BASE_DIR, "fonts", "Vazirmatn-RD-Bold.ttf")
-    OUTPUT_PATH = os.path.join(BASE_DIR, "report.png")
 
     MAX_STATIONS = 25
 
@@ -164,7 +160,7 @@ def do_rain(stations):
         key=lambda s: float(s["rain"])
     )
 
-    if wettest == 0.0:
+    if wettest["rain"] == 0.00:
         wettest = {"name": "بدون بارش", "rain": 0.0} 
         driest = {"name": "بدون بارش", "rain": 0.0}
 
@@ -432,9 +428,74 @@ def do_rain(stations):
     # ==================================================
 
     return img
-    img.save(
-        OUTPUT_PATH,
-        format="PNG",
-        optimize=True
-    )
 
+def do_temp(stations):
+
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+    TEMPLATE_PATH = os.path.join(BASE_DIR, "temp.png")
+    FONT_PATH = os.path.join(BASE_DIR, "Vazirmatn-RD-Bold.ttf")
+
+    def fa(text):
+        """آماده‌سازی متن فارسی برای Pillow"""
+
+        return get_display(
+            arabic_reshaper.reshape(str(text))
+        )
+
+
+    def fa_num(value):
+        """تبدیل اعداد انگلیسی به فارسی"""
+
+        return str(value).translate(
+            str.maketrans(
+                "0123456789",
+                "۰۱۲۳۴۵۶۷۸۹"
+            )
+        )
+
+    def load_font(size):
+        return ImageFont.truetype(FONT_PATH, size)
+
+    def draw_centered_text(draw, position, text, font, fill, anchor):
+        """نوشتن متن با مرکزیت مشخص"""
+
+        draw.text(
+            position,
+            text,
+            font=font,
+            fill=fill,
+            anchor=anchor
+        )
+
+    img = Image.open(TEMPLATE_PATH).convert("RGB")
+    draw = ImageDraw.Draw(img)
+
+    _y = [
+        198, 260, 319, 377, 432,
+        488, 544, 600, 656, 712,
+        768, 823, 879, 935, 990,
+        1046, 1102, 1157, 1213, 1268,
+        1323, 1379, 1434, 1488, 1539
+    ]
+
+    for i,data in enumerate(stations[:25]):
+        draw_centered_text(
+            draw=draw,
+            position=(698, _y[i]),
+            text=fa(data["name"]),
+            font=load_font(37),
+            fill= "#0B0B0B",
+            anchor="rm"
+        )
+        
+        draw_centered_text(
+            draw=draw,
+            position=(82, _y[i]),
+            text=f"{fa_num(data["temp"])}°",
+            font=load_font(39),
+            fill="#091E61",
+            anchor="lm"
+        )
+
+    return img
