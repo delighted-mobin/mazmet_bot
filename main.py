@@ -148,7 +148,6 @@ async def fix_database(args, user_id):
 async def index():
     return PlainTextResponse("ok good")
 
-
 @app.post("/")
 async def webhook(request: Request):
 
