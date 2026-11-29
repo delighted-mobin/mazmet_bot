@@ -166,7 +166,7 @@ async def webhook(request: Request):
         chat_type = message.get("chat",{}).get("type","")
         text = str(message.get("text", ""))
 
-    status = await get_status(msg)
+    #status = await get_status(msg)
 
     if "callback_query" in update:
         class callback:
