@@ -319,7 +319,7 @@ async def webhook(request: Request):
                     date += timedelta(hours=7)
                     text += f"{d["name"]}: {date.hour}:{date.minute}\n"
 
-                text += "</blockquote></b>"
+                text += "</blockquote></b>\n@mazmet_bot"
                 img = rain.do_temp(stations)
                 buffer = BytesIO()
                 img.save(buffer, format="PNG")
