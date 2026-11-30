@@ -310,7 +310,7 @@ async def webhook(request: Request):
             case "temp_pic":
                 data = await get_data()
                 data.sort(key=lambda x:x["temp"], reverse=True)
-                text = "آپدیت:\n<blockquote expandable>"
+                text = "<b>"+"آپدیت:\n<blockquote expandable>"
                 stations = []
 
                 for d in data:
@@ -319,7 +319,7 @@ async def webhook(request: Request):
                     date += timedelta(hours=7)
                     text += f"{d["name"]}: {date.hour}:{date.minute}\n"
 
-                text += "</blockquote>"
+                text += "</blockquote></b>"
                 img = rain.do_temp(stations)
                 buffer = BytesIO()
                 img.save(buffer, format="PNG")
