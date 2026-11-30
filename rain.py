@@ -101,7 +101,6 @@ def do_rain(stations):
             anchor="mm"
         )
 
-
     # ==================================================
     # 5. بارگذاری تصویر و فونت
     # ==================================================
@@ -116,7 +115,6 @@ def do_rain(stations):
     small_font = load_font(21)
     value_font = load_font(24)
 
-
     # ==================================================
     # 6. درج تاریخ و ساعت
     # ==================================================
@@ -129,18 +127,18 @@ def do_rain(stations):
 
     draw_centered_text(
         draw,
-        (790, 231),
+        (960, 85),
         fa(date),
         small_font,
-        DARK_BLUE
+        "#042781"
     )
 
     draw_centered_text(
         draw,
-        (800, 301),
+        (960, 172),
         fa(time),
         small_font,
-        DARK_BLUE
+        "#042781"
     )
 
 
@@ -174,10 +172,10 @@ def do_rain(stations):
     count = len(stations)
 
     # محدوده نمودار
-    chart_left = 105
-    chart_right = 1040
+    chart_left = 95
+    chart_right = 1072
 
-    chart_top = 560
+    chart_top = 300
     chart_bottom = 900
 
     chart_width = chart_right - chart_left
@@ -210,8 +208,8 @@ def do_rain(stations):
 
     else:
 
-        station_font = load_font(15)
-        value_font = load_font(14)
+        station_font = load_font(17)
+        value_font = load_font(15)
 
 
     # ==================================================
@@ -230,7 +228,7 @@ def do_rain(stations):
     # 10. رسم خطوط و اعداد محور
     # ==================================================
 
-    axis_font = load_font(16)
+    axis_font = load_font(17)
 
     for i in range(tick_count + 1):
 
@@ -294,7 +292,7 @@ def do_rain(stations):
                 int(center_x + bar_width / 2),
                 chart_bottom
             ),
-            radius=8,
+            radius=7,
             fill=BLUE
         )
 
@@ -359,7 +357,7 @@ def do_rain(stations):
                 center_x - label_img.width / 2
             )
 
-            paste_y = 910
+            paste_y = 907
 
             img.paste(
                 label_img,
@@ -367,14 +365,9 @@ def do_rain(stations):
                 label_img
             )
 
-
-    # ==================================================
-    # 12. کارت کم‌بارش‌ترین ایستگاه
-    # ==================================================
-
     draw_centered_text(
         draw,
-        (200, 1135),
+        (200, 1155),
         fa(driest["name"]),
         load_font(27),
         DARK_BLUE
@@ -382,20 +375,15 @@ def do_rain(stations):
 
     draw_centered_text(
         draw,
-        (200, 1170),
+        (200, 1190),
         f"{fa_num(driest['rain'])} mm",
         small_font,
         BLUE
     )
 
-
-    # ==================================================
-    # 13. کارت پربارش‌ترین ایستگاه
-    # ==================================================
-
     draw_centered_text(
         draw,
-        (555, 1135),
+        (565, 1155),
         fa(wettest["name"]),
         load_font(27),
         DARK_BLUE
@@ -403,29 +391,19 @@ def do_rain(stations):
 
     draw_centered_text(
         draw,
-        (555, 1170),
+        (565, 1190),
         f"{fa_num(wettest['rain'])} mm",
         small_font,
         BLUE
     )
 
-
-    # ==================================================
-    # 14. کارت میانگین بارش
-    # ==================================================
-
     draw_centered_text(
         draw,
-        (925, 1145),
+        (926, 1167),
         f"{fa_num(f'{avg_rain:.1f}')} mm",
-        title_font,
+        load_font(30),
         BLUE
     )
-
-
-    # ==================================================
-    # 15. ذخیره خروجی
-    # ==================================================
 
     return img
 
