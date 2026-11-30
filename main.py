@@ -376,7 +376,7 @@ async def webhook(request: Request):
                     space = ""
                     for x in range(t):
                         space += " "
-                    text += f"<b>{i+1}- {_data["name"]}: {space}(°{_data["t_max"]})🔺 (°{_data["t_min"]})🔹</b>\n"
+                    text += f"<b>- {_data["name"]}: {space}(°{_data["t_max"]})🔺 (°{_data["t_min"]})🔹</b>\n"
                 
                 max = [data[0]["name"],data[0]["t_max"]]
                 data.sort(key=lambda x:x["t_min"])
