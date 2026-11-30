@@ -21,7 +21,7 @@ def do_rain(stations):
 
     # رنگ‌ها
     BLUE = "#0876B9"
-    DARK_BLUE = "#041C30"
+    DARK_BLUE = "#010D18"
     GRID_COLOR = "#B7C9DA"
     WHITE = "#FFFFFF"
 
