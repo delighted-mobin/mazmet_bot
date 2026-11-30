@@ -212,8 +212,6 @@ async def webhook(request: Request):
 
                 text = "<b>مقدار بارش 24 ساعت گذشته ایستگاه های مازندران:</b>\n\n"
                 for i, _data in enumerate(data):
-                    dt = datetime.datetime.strptime(_data["data_time"], "%Y-%m-%d %H:%M:%S")
-                    dt += timedelta(hours=3, minutes=30)
                     text += f"<b>{i+1}- {_data["name"]}: ({_data["rain_24"]}) میلی متر</b>\n"
 
                 await edit_message(data={
@@ -240,8 +238,6 @@ async def webhook(request: Request):
 
                 text = "<b>مقدار بارش 6 ساعت گذشته ایستگاه های مازندران:</b>\n\n"
                 for i, _data in enumerate(data):
-                    dt = datetime.datetime.strptime(_data["data_time"], "%Y-%m-%d %H:%M:%S")
-                    dt += timedelta(hours=3, minutes=30)
                     text += f"<b>{i+1}- {_data["name"]}: ({_data["rain_6"]}) میلی متر</b>\n"
 
                 await edit_message(data={
@@ -269,7 +265,7 @@ async def webhook(request: Request):
                 
                 for i, _data in enumerate(data):
                     dt = datetime.datetime.strptime(_data["data_time"], "%Y-%m-%d %H:%M:%S")
-                    #dt += timedelta(hours=3, minutes=30)
+                    dt += timedelta(hours=7)
                     text += f"<b>{_data["name"]}: {dt.hour}:{dt.minute}</b>\n"
                 
                 await edit_message(data={
@@ -314,20 +310,29 @@ async def webhook(request: Request):
             case "temp_pic":
                 data = await get_data()
                 data.sort(key=lambda x:x["temp"], reverse=True)
-
+                text = "آپدیت:\n<blockquote expandable>"
                 stations = []
+
                 for d in data:
                     stations.append({"name": d["name"], "temp": float(d["temp"])})
+                    date = datetime.datetime.strptime(d["data_time"], "%Y-%m-%d %H:%M:%S")
+                    date += timedelta(hours=7)
+                    text += f"{d["name"]}: {date.hour}:{date.minute}\n"
+
+                text += "</blockquote>"
                 img = rain.do_temp(stations)
                 buffer = BytesIO()
-
                 img.save(buffer, format="PNG")
                 buffer.seek(0)
                 url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
+
                 async with httpx.AsyncClient() as client:
                     response = await client.post(
                         url,
-                        data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id},
+                        data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
+                        "parse_mode": "HTML",
+                        "text": text
+                        },
                         files={
                             "photo": ("report.png", buffer, "image/png")
                         }
@@ -338,8 +343,6 @@ async def webhook(request: Request):
 
                 text = "<b>مقدار دمای آخرین آپدیت ایستگاه های مازندران:</b>\n\n"
                 for i, _data in enumerate(data):
-                    dt = datetime.datetime.strptime(_data["data_time"], "%Y-%m-%d %H:%M:%S")
-                    dt += timedelta(hours=3, minutes=30)
                     text += f"<b>{i+1}- {_data["name"]}: (°{_data["temp"]})</b>\n"
 
                 await edit_message(data={
