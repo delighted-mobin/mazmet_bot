@@ -310,7 +310,7 @@ async def webhook(request: Request):
             case "temp_pic":
                 data = await get_data()
                 data.sort(key=lambda x:x["temp"], reverse=True)
-                text = "<b>"+"آپدیت:\n<blockquote expandable>"
+                text = "<b>"+"<blockquote expandable>آپدیت:\n"
                 stations = []
 
                 for d in data:
