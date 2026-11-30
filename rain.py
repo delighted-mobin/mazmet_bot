@@ -406,6 +406,7 @@ def do_rain(stations):
 
     return img
 
+
 def do_temp(stations):
 
     TEMPLATE_PATH = os.path.join(BASE_DIR, "templates", "temp_template.png")
