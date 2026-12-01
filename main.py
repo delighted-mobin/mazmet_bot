@@ -576,7 +576,6 @@ async def webhook(request: Request):
                     ]
                 }
             })
-            pass
         case "ایستگاه ها":
             _stations = [
                 {"name": "ساری", "id": 40759},
@@ -611,7 +610,17 @@ async def webhook(request: Request):
                         _i += 1
                         keyboard.append([])
 
-            await send_message(msg.chat_id, str(keyboard))
+            await send_message_data(data={
+                "chat_id": msg.chat_id,
+                "text": (
+                    "ایستگاه مورد نظر را انتخاب کنید:"
+                ),
+                "reply_markup":
+                {
+                    "inline_keyboard": keyboard
+                }
+            })
+            
     # match status:
     #     case "main":
     #         pass
