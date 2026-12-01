@@ -202,7 +202,7 @@ async def webhook(request: Request):
                     "reply_markup": {
                         "inline_keyboard": [
                             [
-                                {"text": "Back", "callback_data": "back_1", "style": "danger"}
+                                {"text": "بازگشت", "callback_data": "back_1", "style": "danger"}
                             ]
                         ]
                     }
@@ -230,7 +230,7 @@ async def webhook(request: Request):
                                 {"text": "زمان آخرین آپدیت", "callback_data": "up_time_24", "style": "primary"}
                             ],
                             [
-                                {"text": "Back", "callback_data": "back_2", "style": "danger"}
+                                {"text": "بازگشت", "callback_data": "back_2", "style": "danger"}
                             ]
                         ]
                     }
@@ -258,7 +258,7 @@ async def webhook(request: Request):
                                 {"text": "زمان آخرین آپدیت", "callback_data": "up_time_6", "style": "primary"}
                             ],
                             [
-                                {"text": "Back", "callback_data": "back_2", "style": "danger"}
+                                {"text": "بازگشت", "callback_data": "back_2", "style": "danger"}
                             ]
                         ]
                     }                    
@@ -286,7 +286,7 @@ async def webhook(request: Request):
                                 {"text": "مقدار بارش" if j == "24" or j == "6" else "مقدار دما", "callback_data": f"{j}_rain" if j == "24" or j == "6" else "now_temp", "style": "primary"}
                             ],
                             [
-                                {"text": "Back", "callback_data": "back_2" if j == "24" or j == "6" else "back_3", "style": "danger"}
+                                {"text": "بازگشت", "callback_data": "back_2" if j == "24" or j == "6" else "back_3", "style": "danger"}
                             ]
                         ]
                     }
@@ -363,7 +363,7 @@ async def webhook(request: Request):
                                 {"text": "زمان آخرین آپدیت", "callback_data": "up_time_0", "style": "primary"}
                             ],
                             [
-                                {"text": "Back", "callback_data": "back_3", "style": "danger"}
+                                {"text": "بازگشت", "callback_data": "back_3", "style": "danger"}
                             ]
                         ]
                     }
@@ -400,7 +400,7 @@ async def webhook(request: Request):
                                 {"text": "زمان آخرین آپدیت", "callback_data": "up_time_0", "style": "primary"}
                             ],
                             [
-                                {"text": "Back", "callback_data": "back_3", "style": "danger"}
+                                {"text": "بازگشت", "callback_data": "back_3", "style": "danger"}
                             ]
                         ]
                     }
