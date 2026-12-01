@@ -611,7 +611,7 @@ async def webhook(request: Request):
                         _i += 1
                         keyboard.append([])
 
-            send_message(msg.chat_id, str(keyboard))
+            await send_message(msg.chat_id, str(keyboard))
     # match status:
     #     case "main":
     #         pass
