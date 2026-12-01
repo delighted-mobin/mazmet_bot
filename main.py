@@ -370,9 +370,14 @@ async def webhook(request: Request):
                 })
             case "maxmin_temp":
                 data = await get_data()
-                data.sort(key=lambda x:(x["t_max"], x["t_min"]), reverse=True)
 
-                text = "<b>حداقل و حداکثر دمای 24 ساعت گذشته ایستگاه های مازندران:</b>\n\n"
+                text = "<b>حداقل و حداکثر دمای 24 ساعت گذشته ایستگاه های مازندران:</b>"
+                max = [data[0]["name"],data[0]["t_max"]]
+                data.sort(key=lambda x:x["t_min"])
+                min = [data[0]["name"],data[0]["t_min"]]
+                text += f"\n\n<b>🔥حداکثر دما: {max[0]} ({max[1]})</b>\n<b>🧊حداقل دما: {min[0]} ({min[1]})</b>\n\n"
+                data.sort(key=lambda x:(x["t_max"], x["t_min"]), reverse=True)
+                
                 for i, _data in enumerate(data):
                     if _data["name"] == "ساری-فرودگاه دشت ناز":
                         _data["name"] = "فرودگاه دشت ناز"
@@ -382,11 +387,7 @@ async def webhook(request: Request):
                     for x in range(t):
                         space += " "
                     text += f"<b>- {_data["name"]}: {space}(°{_data["t_max"]})🔺 (°{_data["t_min"]})🔹</b>\n"
-                
-                max = [data[0]["name"],data[0]["t_max"]]
-                data.sort(key=lambda x:x["t_min"])
-                min = [data[0]["name"],data[0]["t_min"]]
-                text += f"\n\n<b>🔥حداکثر دما: {max[0]} ({max[1]})</b>\n<b>🧊حداقل دما: {min[0]} ({min[1]})</b>\n"
+            
                 await edit_message(data={
                     "chat_id": callback.chat_id,
                     "message_id": callback.message_id,
