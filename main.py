@@ -577,7 +577,41 @@ async def webhook(request: Request):
                 }
             })
             pass
-            
+        case "ایستگاه ها":
+            _stations = [
+                {"name": "ساری", "id": 40759},
+                {"name": "دشت ناز", "id": 40788},
+                {"name": "قراخیل", "id": 40737},
+                {"name": "آمل", "id": 99309},
+                {"name": "بابلسر", "id": 40736},
+                {"name": "ایزدشهر", "id": 99308},
+                {"name": "بندرامیراباد", "id": 99306},
+                {"name": "جویبار", "id": 18377},
+                {"name": "تنکابن", "id": 18332},
+                {"name": "گلوگاه", "id": 99299},
+                {"name": "رامسر", "id": 40732},
+                {"name": "نوشهر", "id": 40734},
+                {"name": "شیاده", "id": 18488},
+                {"name": "پل سفید", "id": 99360},
+                {"name": "آلاشت", "id": 99361},
+                {"name": "کجور", "id": 99348},
+                {"name": "کلاردشت", "id": 18410},
+                {"name": "سیاه بیشه", "id": 40735},
+                {"name": "بلده", "id": 99357},
+                {"name": "بیشه بنه", "id": 18389},
+                {"name": "دلیر", "id": 18423},
+                {"name": "رینه", "id": 99340}
+            ]
+            keyboard = [[]]
+            _i = 0
+            for i in _stations:
+                if len(keyboard[_i]) <= 3: 
+                    keyboard[_i].append({"text": i["name"], "callback_data": i["id"]})
+                    if len(keyboard[_i]) == 3:
+                        _i += 1
+                        keyboard.append([])
+
+            send_message(msg.chat_id, str(keyboard))
     # match status:
     #     case "main":
     #         pass
