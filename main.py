@@ -283,7 +283,7 @@ async def webhook(request: Request):
                         "inline_keyboard":
                         [
                             [
-                                {"text": "مقدار بارش" if j == "24" or j == "6" else "مقدار دما", "callback_data": f"{j}_rain" if j == "24" or j == "6" else "now_temp", "style": "primary"}
+                                {"text": "مقدار بارش" if j == "24" or j == "6" else "مقدار دما", "callback_data": f"{j}_rain" if j == "24" or j == "6" else "now_temp" if j != "maxmin" else "maxmin_temp", "style": "primary"}
                             ],
                             [
                                 {"text": "بازگشت", "callback_data": "back_2" if j == "24" or j == "6" else "back_3", "style": "danger"}
@@ -377,7 +377,7 @@ async def webhook(request: Request):
                 data.sort(key=lambda x:x["t_min"])
                 min = [data[0]["name"],data[0]["t_min"]]
                 text += f"\n\n<b>🔥حداکثر دما: {max[0]} ({max[1]})</b>\n<b>🧊حداقل دما: {min[0]} ({min[1]})</b>\n\n"
-                
+
                 data.sort(key=lambda x:(x["t_max"], x["t_min"]), reverse=True)
 
                 for i, _data in enumerate(data):
@@ -400,7 +400,7 @@ async def webhook(request: Request):
                         "inline_keyboard":
                         [
                             [
-                                {"text": "زمان آخرین آپدیت", "callback_data": "up_time_0", "style": "primary"}
+                                {"text": "زمان آخرین آپدیت", "callback_data": "up_time_maxmin", "style": "primary"}
                             ],
                             [
                                 {"text": "بازگشت", "callback_data": "back_3", "style": "danger"}
