@@ -601,7 +601,7 @@ async def webhook(request: Request):
                 {"name": "دلیر", "id": 18423},
                 {"name": "رینه", "id": 99340}
             ]
-            keyboard = [[{"text": "همه ایستگاه ها", "callback_data": "station_all", "style": "primary"}],[]]
+            keyboard = [[{"text": "📊 همه ایستگاه ها", "callback_data": "station_all"}],[]]
             _i = 1
             for i in _stations:
                 if len(keyboard[_i]) <= 3: 
