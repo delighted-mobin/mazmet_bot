@@ -212,7 +212,8 @@ async def webhook(request: Request):
 
                 text = "<b>مقدار بارش 24 ساعت گذشته ایستگاه های مازندران:</b>\n\n"
                 for i, _data in enumerate(data):
-                    text += f"<b>{i+1}- {_data["name"]}: ({_data["rain_24"]}) میلی متر</b>\n"
+                    if _data["rain_24"] != 0.0:
+                        text += f"<b>{i+1}- {_data["name"]}: ({_data["rain_24"]}) میلی متر</b>\n"
 
                 await edit_message(data={
                     "chat_id": callback.chat_id,
@@ -238,7 +239,8 @@ async def webhook(request: Request):
 
                 text = "<b>مقدار بارش 6 ساعت گذشته ایستگاه های مازندران:</b>\n\n"
                 for i, _data in enumerate(data):
-                    text += f"<b>{i+1}- {_data["name"]}: ({_data["rain_6"]}) میلی متر</b>\n"
+                    if _data["rain_6"] != 0.0:
+                        text += f"<b>{i+1}- {_data["name"]}: ({_data["rain_6"]}) میلی متر</b>\n"
 
                 await edit_message(data={
                     "chat_id": callback.chat_id,
