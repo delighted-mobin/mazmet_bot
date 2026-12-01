@@ -7,6 +7,7 @@ import os
 import db as db
 import datetime 
 from datetime import timedelta
+import jdatetime
 import rain
 from io import BytesIO
 
@@ -209,8 +210,9 @@ async def webhook(request: Request):
             case "24_rain":
                 data = await get_data()
                 data.sort(key=lambda x:x["rain_24"], reverse=True)
-
-                text = "<b>مقدار بارش 24 ساعت گذشته ایستگاه های مازندران:</b>\n\n"
+                dt = jdatetime.datetime.now()
+                text = f"<b>مقدار بارش 24 ساعت گذشته ایستگاه های مازندران:</b>\n🗓 {dt.year}/{dt.month}/{dt.day} {dt.hour}:{dt.minute}\n"
+                
                 for i, _data in enumerate(data):
                     if _data["rain_24"] != 0.0:
                         text += f"<b>{i+1}- {_data["name"]}: ({_data["rain_24"]}) میلی متر</b>\n"
@@ -236,8 +238,9 @@ async def webhook(request: Request):
             case "6_rain":
                 data = await get_data()
                 data.sort(key=lambda x:x["rain_6"], reverse=True)
-
-                text = "<b>مقدار بارش 6 ساعت گذشته ایستگاه های مازندران:</b>\n\n"
+                dt = jdatetime.datetime.now()
+                text = f"<b>مقدار بارش 6 ساعت گذشته ایستگاه های مازندران:</b>\n🗓 {dt.year}/{dt.month}/{dt.day} {dt.hour}:{dt.minute}\n"
+                
                 for i, _data in enumerate(data):
                     if _data["rain_6"] != 0.0:
                         text += f"<b>{i+1}- {_data["name"]}: ({_data["rain_6"]}) میلی متر</b>\n"
