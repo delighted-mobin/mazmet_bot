@@ -386,7 +386,7 @@ async def webhook(request: Request):
                 max = [data[0]["name"],data[0]["t_max"]]
                 data.sort(key=lambda x:x["t_min"])
                 min = [data[0]["name"],data[0]["t_min"]]
-                text += f"\n\n<b>🔥حداکثر دما: {max[0]} ({max[1]})</b>\n<b>🧊حداقل دما: {min[0]} ({min[1]})</b>\n\n"
+                text += f"\n\n<b>🔥حداکثر دما: {max[0]} (°{max[1]})</b>\n<b>🧊حداقل دما: {min[0]} (°{min[1]})</b>\n\n"
 
                 data.sort(key=lambda x:(x["t_max"], x["t_min"]), reverse=True)
 
