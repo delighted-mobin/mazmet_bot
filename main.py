@@ -210,7 +210,7 @@ async def webhook(request: Request):
             case "24_rain":
                 data = await get_data()
                 data.sort(key=lambda x:x["rain_24"], reverse=True)
-                dt = jdatetime.datetime.now() + timedelta(hours=3, minutes=30)
+                dt = jdatetime.datetime.now().strftime("%H:%M") + timedelta(hours=3, minutes=30)
                 text = f"<b>مقدار بارش 24 ساعت گذشته ایستگاه های مازندران:</b>\n\n🗓 {dt.year}/{dt.month}/{dt.day} {dt.hour}:{dt.minute}\n\n"
                 
                 for i, _data in enumerate(data):
@@ -238,7 +238,7 @@ async def webhook(request: Request):
             case "6_rain":
                 data = await get_data()
                 data.sort(key=lambda x:x["rain_6"], reverse=True)
-                dt = jdatetime.datetime.now() + timedelta(hours=3, minutes=30)
+                dt = jdatetime.datetime.now().strftime("%H:%M") + timedelta(hours=3, minutes=30)
                 text = f"<b>مقدار بارش 6 ساعت گذشته ایستگاه های مازندران:</b>\n\n🗓 {dt.year}/{dt.month}/{dt.day} {dt.hour}:{dt.minute}\n\n"
                 
                 for i, _data in enumerate(data):
@@ -345,7 +345,7 @@ async def webhook(request: Request):
             case "now_temp":
                 data = await get_data()
                 data.sort(key=lambda x:x["temp"], reverse=True)
-                dt = jdatetime.datetime.now() + timedelta(hours=3, minutes=30)
+                dt = jdatetime.datetime.now().strftime("%H:%M") + timedelta(hours=3, minutes=30)
                 text = f"<b>مقدار دمای آخرین آپدیت ایستگاه های مازندران:</b>\n\n🗓 {dt.year}/{dt.month}/{dt.day} {dt.hour}:{dt.minute}\n\n"
                 for i, _data in enumerate(data):
                     text += f"<b>{i+1}- {_data["name"]}: (°{_data["temp"]})</b>\n"
