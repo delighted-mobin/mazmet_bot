@@ -211,7 +211,7 @@ async def webhook(request: Request):
                 data = await get_data()
                 data.sort(key=lambda x:x["rain_24"], reverse=True)
                 dt = jdatetime.datetime.now()
-                text = f"<b>مقدار بارش 24 ساعت گذشته ایستگاه های مازندران:</b>\n🗓 {dt.year}/{dt.month}/{dt.day} {dt.hour}:{dt.minute}\n"
+                text = f"<b>مقدار بارش 24 ساعت گذشته ایستگاه های مازندران:</b>\n\n🗓 {dt.year}/{dt.month}/{dt.day} {dt.hour}:{dt.minute}\n\n"
                 
                 for i, _data in enumerate(data):
                     if _data["rain_24"] != 0.0:
@@ -239,7 +239,7 @@ async def webhook(request: Request):
                 data = await get_data()
                 data.sort(key=lambda x:x["rain_6"], reverse=True)
                 dt = jdatetime.datetime.now()
-                text = f"<b>مقدار بارش 6 ساعت گذشته ایستگاه های مازندران:</b>\n🗓 {dt.year}/{dt.month}/{dt.day} {dt.hour}:{dt.minute}\n"
+                text = f"<b>مقدار بارش 6 ساعت گذشته ایستگاه های مازندران:</b>\n\n🗓 {dt.year}/{dt.month}/{dt.day} {dt.hour}:{dt.minute}\n\n"
                 
                 for i, _data in enumerate(data):
                     if _data["rain_6"] != 0.0:
