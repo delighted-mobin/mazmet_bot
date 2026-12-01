@@ -345,8 +345,8 @@ async def webhook(request: Request):
             case "now_temp":
                 data = await get_data()
                 data.sort(key=lambda x:x["temp"], reverse=True)
-
-                text = "<b>مقدار دمای آخرین آپدیت ایستگاه های مازندران:</b>\n\n"
+                dt = jdatetime.datetime.now()
+                text = f"<b>مقدار دمای آخرین آپدیت ایستگاه های مازندران:</b>\n\n🗓 {dt.year}/{dt.month}/{dt.day} {dt.hour}:{dt.minute}\n\n"
                 for i, _data in enumerate(data):
                     text += f"<b>{i+1}- {_data["name"]}: (°{_data["temp"]})</b>\n"
 
