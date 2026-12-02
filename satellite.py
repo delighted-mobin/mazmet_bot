@@ -104,17 +104,15 @@ async def do_lighting(datetime:datetime):
         min = int(f"{min}0")
 
     while(ii <= 5):
-        session = requests.session()
-        session.headers.update(headers)
-        res = session.get("https://meteologix.com/cy/lightning/mazandaran/20261202-1245z.html", timeout=20)
-        res.raise_for_status()
+        async with httpx.AsyncClient() as client:
+            res = await client.get("https://meteologix.com/cy/lightning/mazandaran/20261202-1245z.html", timeout=20, headers=headers)
 
-        resp = session.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png", headers=headers)
+            resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png", headers=headers)
 
-        res = str(resp)
-        if res == "<Response [200]>":
-            ii = 6
-        else: ii += 1
+            res = str(resp)
+            if res == "<Response [200]>":
+                ii = 6
+            else: ii += 1
 
     TEMPLATE_PATH = os.path.join(BASE_DIR, "templates", "lighting_mazandaran.png")
     backgroud = Image.open(TEMPLATE_PATH).convert("RGBA")
