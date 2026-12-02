@@ -250,7 +250,7 @@ async def webhook(request: Request):
                 
                 for i, _data in enumerate(data):
                     if _data["rain_6"] != 0.0:
-                        text += f"<b>{i+1}- {_data["name"]}: ({_data["rain_6"]}) میلی متر</b>\n"
+                        text += f"{i+1}- {_data["name"]}: ({_data["rain_6"]}) میلی متر\n"
 
                 await edit_message(data={
                     "chat_id": callback.chat_id,
@@ -278,7 +278,7 @@ async def webhook(request: Request):
                 for i, _data in enumerate(data):
                     dt = datetime.datetime.strptime(_data["data_time"], "%Y-%m-%d %H:%M:%S")
                     dt += timedelta(hours=7)
-                    text += f"<b>{_data["name"]}: {dt.hour}:{dt.minute}</b>\n"
+                    text += f"{_data["name"]}: {dt.hour}:{dt.minute}\n"
                 
                 await edit_message(data={
                     "chat_id": callback.chat_id,
