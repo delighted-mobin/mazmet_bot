@@ -91,7 +91,7 @@ async def do_lighting(datetime:datetime):
     resp = None
     res = "ok"
     ii = 0
-    now:datetime = datetime.now() - timedelta(hours=3, minutes=35)
+    now:datetime = datetime.now() - timedelta(minutes=5)
     hour,min = now.hour, now.minute
 
     if min >= 10:
