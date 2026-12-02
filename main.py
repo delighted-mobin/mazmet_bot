@@ -9,6 +9,7 @@ import datetime
 from datetime import timedelta
 import jdatetime
 import rain
+import stations
 from io import BytesIO
 
 from contextlib import asynccontextmanager
@@ -348,6 +349,27 @@ async def webhook(request: Request):
                             "photo": ("report.png", buffer, "image/png")
                         }
                     )
+            case t if "station" in t:
+                j = t[8:]
+
+                img = stations.do_station(app.state.http, j)
+                buffer = BytesIO()
+                img.save(buffer, format="PNG")
+                buffer.seek(0)
+                url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
+
+                async with httpx.AsyncClient() as client:
+                    response = await client.post(
+                        url,
+                        data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
+                        "parse_mode": "HTML",
+                        "caption": text
+                        },
+                        files={
+                            "photo": ("report.png", buffer, "image/png")
+                        }
+                    )
+                
             case "now_temp":
                 data = await get_data()
                 data.sort(key=lambda x:x["temp"], reverse=True)
