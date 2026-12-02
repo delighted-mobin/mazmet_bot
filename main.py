@@ -355,9 +355,6 @@ async def webhook(request: Request):
                 j = t[8:]
                 if j != "all":
                     data = await st.get_station_by_id(int(j))
-                    _data = await get_data()
-                    await telegram_request("answerCallbackQuery", {"callback_query_id": callback.id, "text": "درحال دریافت اطلاعات...", "show_alert": False})
-
                     # rf6 = "0"
                     # for i in _data:
                     #     if i["name"] == data["name"]:
@@ -386,7 +383,7 @@ async def webhook(request: Request):
                         f"🌀 وضعیت حاضر: {data["desc"]} {status}\n"
                         f"🌡 دما: °{data["temp"]}\n"
                         f"🌡 دمای احساسی: °{data["feel_temp"]}\n"
-                        f"🌧 بارش 24 ساعته: {data["rain24"]} میلی متر\n"
+                        f"🌧 بارش: {data["rain24"]} میلی متر\n"
                         #f"🌧 بارش 6 ساعته: {rf6} میلی متر\n"
                         f"💧 رطوبت نسبی: {data["humidity"]} درصد\n"
                         f"👁 دید افقی: {f"{data["visibility"]:,} متر" if data["visibility"] != 0 else "گزارش نشده"}\n"
