@@ -143,7 +143,7 @@ async def do_station(station_id):
         if i in data["desc"]:
             status = "cloudy"
 
-    for i in ["باران","بارش","شدید","خفیف","سنگین","نرم","ریزه","بارندگی"]:
+    for i in ["باران","شدید","خفیف","سنگین","نرم","ریزه","بارندگی"]:
         if i in data["desc"]:
             status = "rainy"
 
