@@ -394,7 +394,7 @@ async def webhook(request: Request):
                         "@mazmet_bot - ربات هواشناسی استان مازندران"
                     )
 
-                    img = st.do_station(j)
+                    img = await st.do_station(j)
                     buffer = BytesIO()
                     img.save(buffer, format="PNG")
                     buffer.seek(0)
