@@ -105,8 +105,7 @@ async def do_lighting(datetime:datetime):
 
     while(ii <= 5):
         async with httpx.AsyncClient() as client:
-            res = await client.get("https://meteologix.com/cy/lightning/mazandaran/20261202-1245z.html", timeout=20, headers=headers)
-
+            res = await client.get(f"https://meteologix.com/cy/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", timeout=20, headers=headers)
             resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png", headers=headers)
 
             res = str(resp)
