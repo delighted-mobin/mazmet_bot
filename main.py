@@ -315,7 +315,8 @@ async def webhook(request: Request):
                     response = await client.post(
                         url,
                         data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
-                            "caption": "گزارش بارندگی 24 ساعت اخیر ایستگاه های مازندران\n@mazmet_bot"},
+                            "parse_mode": "HTML",
+                            "caption": "<b>گزارش بارندگی 24 ساعت اخیر ایستگاه های مازندران\n@mazmet_bot</b>"},
                         files={
                             "photo": ("report.png", buffer, "image/png")
                         }
