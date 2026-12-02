@@ -1,8 +1,5 @@
 import os
-import random
 import httpx
-import json
-import supabase
 import os
 import db as db
 import datetime 
