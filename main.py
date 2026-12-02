@@ -9,7 +9,7 @@ import datetime
 from datetime import timedelta
 import jdatetime
 import rain
-import stations
+import stations as st
 from io import BytesIO
 
 from contextlib import asynccontextmanager
@@ -352,7 +352,7 @@ async def webhook(request: Request):
             case t if "station" in t:
                 j = t[8:]
 
-                img = stations.do_station(j)
+                img = st.do_station(j)
                 buffer = BytesIO()
                 img.save(buffer, format="PNG")
                 buffer.seek(0)
