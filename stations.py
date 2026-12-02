@@ -77,8 +77,8 @@ stations = [
     {"name": "رینه", "id": 99340}
 ]
 
-def do_station(request, station_id):
-    resp = request.get(f"https://webapp.irimo.ir/metapi/weatherapi.php?code={station_id}")
+def do_station(station_id):
+    resp = requests.get(f"https://webapp.irimo.ir/metapi/weatherapi.php?code={station_id}")
     _data = resp.json()
 
     months = [
