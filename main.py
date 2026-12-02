@@ -382,7 +382,7 @@ async def webhook(request: Request):
                     text += (
                         f"🗓 زمان گزارش: {data["up_time"].year}/{data["up_time"].month}/{data["up_time"].day} {data["up_time"].hour}:{data["up_time"].minute}\n"
                         f"🌀 وضعیت حاضر: {data["desc"]} {status}\n"
-                        f"🌡 دما: {data["temp"]}°\n"
+                        f"🌡 دما: °{data["temp"]}\n"
                         f"🌡 دمای احساسی: °{data["feel_temp"]}\n"
                         f"🌧 بارش 24 ساعته: {data["rain24"]} میلی متر\n"
                         f"🌧 بارش 6 ساعته: {rf6} میلی متر\n"
