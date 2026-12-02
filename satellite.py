@@ -6,7 +6,16 @@ from datetime import timedelta
 import datetime
 import os
 import requests
+import httpx
 from io import BytesIO
+
+client = httpx.AsyncClient(
+    timeout=10,
+    limits=httpx.Limits(
+        max_connections=30,
+        max_keepalive_connections=20
+    )
+)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FONT_PATH = os.path.join(BASE_DIR, "fonts","Vazirmatn-RD-Bold.ttf")
@@ -96,9 +105,9 @@ async def do_lighting(datetime:datetime):
 
     import time
     while(ii <= 5):
-        requests.get("https://meteologix.com/cy/lightning/mazandaran/20261202-1245z.html")
+        await client.get("https://meteologix.com/cy/lightning/mazandaran/20261202-1245z.html")
         time.sleep(0.5)
-        resp = requests.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png", headers=headers, timeout=20)
+        resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png", headers=headers, timeout=20)
         res = str(resp)
         if res == "<Response [200]>":
             ii = 6
