@@ -68,7 +68,6 @@ async def do_rain(stations):
             )
         )
 
-
     def load_font(size):
         return ImageFont.truetype(FONT_PATH, size)
 
@@ -300,7 +299,7 @@ async def do_rain(stations):
 
         draw.text(
             (center_x, top_y - 9),
-            rain_label,
+            fa_num(rain_label),
             font=value_font,
             fill=DARK_BLUE,
             anchor="ms"

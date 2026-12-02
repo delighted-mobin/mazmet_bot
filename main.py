@@ -509,11 +509,11 @@ async def webhook(request: Request):
                         "inline_keyboard": 
                         [
                             [
-                                {"text": "جدول دمای فعلی", "callback_data": "temp_pic", "style": "success"},
+                                {"text": "جدول دمای فعلی 📊", "callback_data": "temp_pic", "style": "success"},
                             ],
                             [
-                                {"text": "دمای فعلی", "callback_data": "now_temp", "style": "success"},
-                                {"text": "کمینه و بیشینه", "callback_data": "maxmin_temp", "style": "success"},
+                                {"text": "دمای فعلی 🌡", "callback_data": "now_temp", "style": "success"},
+                                {"text": "کمینه و بیشینه 🔺🔻", "callback_data": "maxmin_temp", "style": "success"},
                             ]   
                         ]
                     }
@@ -533,11 +533,11 @@ async def webhook(request: Request):
                             #     {"text": "آمار کل", "callback_data": "rain", "style": "success"}   
                             # ],
                             [
-                                {"text": "نمودار مقایسه بارش", "callback_data": "rain_chart", "style": "success"}   
+                                {"text": "نمودار مقایسه بارش 📊", "callback_data": "rain_chart", "style": "success"}   
                             ],
                             [
-                                {"text": "بارش 24 ساعته", "callback_data": "24_rain", "style": "success"},
-                                {"text": "بارش 6 ساعته", "callback_data": "6_rain", "style": "success"}
+                                {"text": "بارش 24 ساعته 🌧", "callback_data": "24_rain", "style": "success"},
+                                {"text": "بارش 6 ساعته 🌦", "callback_data": "6_rain", "style": "success"}
                             ]
                         ],
                     }
@@ -561,12 +561,12 @@ async def webhook(request: Request):
                         "keyboard":
                         [
                             [
-                                {"text": "آمار بارش"},
-                                {"text": "آمار دما"},
-                                {"text": "ایستگاه ها"}
+                                {"text": "آمار بارش 🌧"},
+                                {"text": "آمار دما 🌡"},
+                                {"text": "ایستگاه ها 📊"}
                             ],
                             [
-                                {"text": "پیش بینی آب و هوا"}
+                                {"text": "پیش بینی آب و هوا 🗓"}
                             ]
                         ],
                         "resize_keyboard": True
@@ -595,12 +595,12 @@ async def webhook(request: Request):
                 "keyboard":
                 [
                     [
-                        {"text": "آمار بارش"},
-                        {"text": "آمار دما"},
-                        {"text": "ایستگاه ها"}
+                        {"text": "آمار بارش 🌧"},
+                        {"text": "آمار دما 🌡"},
+                        {"text": "ایستگاه ها 📊"}
                     ],
                     [
-                        {"text": "پیش بینی آب و هوا"}
+                        {"text": "پیش بینی آب و هوا 🗓"}
                     ]
                 ],
                 "resize_keyboard": True
@@ -626,11 +626,11 @@ async def webhook(request: Request):
                         #    {"text": "آمار کل", "callback_data": "rain_stats", "style": "success"}   
                         # ],
                         [
-                           {"text": "نمودار مقایسه بارش", "callback_data": "rain_chart", "style": "success"}   
+                           {"text": "نمودار مقایسه بارش 📊", "callback_data": "rain_chart", "style": "success"}   
                         ],
                         [
-                            {"text": "بارش 24 ساعته", "callback_data": "24_rain", "style": "success"},
-                            {"text": "بارش 6 ساعته", "callback_data": "6_rain", "style": "success"},
+                            {"text": "بارش 24 ساعته 🌧", "callback_data": "24_rain", "style": "success"},
+                            {"text": "بارش 6 ساعته 🌦", "callback_data": "6_rain", "style": "success"},
                         ]   
                     ],
                 }
@@ -646,11 +646,11 @@ async def webhook(request: Request):
                     "inline_keyboard": 
                     [
                         [
-                            {"text": "جدول دمای فعلی", "callback_data": "temp_pic", "style": "success"},
+                            {"text": "جدول دمای فعلی 📊", "callback_data": "temp_pic", "style": "success"},
                         ],
                         [
-                            {"text": "دمای فعلی", "callback_data": "now_temp", "style": "success"},
-                            {"text": "دمای کمینه و بیشینه", "callback_data": "maxmin_temp", "style": "success"},
+                            {"text": "دمای فعلی 🌡", "callback_data": "now_temp", "style": "success"},
+                            {"text": "دمای کمینه و بیشینه 🔺🔻", "callback_data": "maxmin_temp", "style": "success"},
                         ]
                     ]
                 }
