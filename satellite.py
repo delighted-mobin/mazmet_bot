@@ -103,11 +103,13 @@ async def do_lighting(datetime:datetime):
     else:
         min = int(f"{min}0")
 
-    import time
     while(ii <= 5):
-        s = await client.get("https://meteologix.com/cy/lightning/mazandaran/20261202-1245z.html")
-        time.sleep(0.5)
-        resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png", headers=headers, timeout=20)
+        session = requests.session()
+        session.headers.update(headers)
+        res = session.get("https://meteologix.com/cy/lightning/mazandaran/20261202-1245z.html", timeout=20)
+        res.raise_for_status()
+
+        resp = session.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png", headers=headers)
 
         res = str(resp)
         if res == "<Response [200]>":
