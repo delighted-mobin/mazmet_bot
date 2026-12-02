@@ -514,8 +514,7 @@ async def webhook(request: Request):
                             response = await client.post(
                                 url,
                                 data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
-                                "parse_mode": "HTML",
-                                "caption": text
+                                "parse_mode": "HTML"
                                 },
                                 files={
                                     "photo": ("report.png", buffer, "image/png")
