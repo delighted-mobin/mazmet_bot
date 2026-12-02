@@ -612,7 +612,7 @@ async def webhook(request: Request):
         await send_message(msg.chat_id, "ربات درحال تکمیل و توسعه است.\nدرحال حاضر فقط آمار بارش و دما در دسترس میباشد.")
 
     match msg.text:
-        case "🌧 آمار بارش":
+        case f if "آمار بارش" in f:
             await send_message_data(data={
                 "chat_id": msg.chat_id,
                 "text": (
@@ -635,7 +635,7 @@ async def webhook(request: Request):
                     ],
                 }
             })
-        case "🌡 آمار دما":
+        case f if "آمار دما" in f:
             await send_message_data(data={
                 "chat_id": msg.chat_id,
                 "text": (
@@ -655,7 +655,7 @@ async def webhook(request: Request):
                     ]
                 }
             })
-        case "📊 ایستگاه ها":
+        case f if "ایستگاه ها" in f:
             _stations = [
                 {"name": "ساری", "id": 40759},
                 {"name": "دشت ناز", "id": 40788},
