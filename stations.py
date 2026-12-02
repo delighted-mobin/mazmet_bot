@@ -9,7 +9,7 @@ import requests
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-FONT_PATH = os.path.join(BASE_DIR, "Vazirmatn-RD-Bold.ttf")
+FONT_PATH = os.path.join(BASE_DIR,"fonts", "Vazirmatn-RD-Bold.ttf")
 
 BLUE = "#0876B9"
 DARK_BLUE = "#123653"
