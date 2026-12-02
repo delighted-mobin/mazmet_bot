@@ -157,7 +157,6 @@ async def do_station(station_id):
     wind_km_caption = fa(f" {fa_num(int(wind_s)*3.6)} کیلومتر بر ساعت") if int(wind_s) != 0 else ""
     status = "clear"
     u_time = data["up_time"].strftime("%H:%M")
-    print(data["desc"]+"\n")
 
     for i in ["صاف","پاک","آفتاب","آفتابی"]:
         if i in data["desc"]:
@@ -178,7 +177,6 @@ async def do_station(station_id):
     path = ""
     t = "day"
 
-    print(now.hour)
     if now.hour >= 6 and now.hour < 18:
         path,t = "day","day"
     else:

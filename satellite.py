@@ -100,6 +100,7 @@ async def do_lighting(datetime:datetime):
         ii+=1
         resp = requests.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png", headers=headers, timeout=20)
         res = str(resp)
+        print(resp)
 
     TEMPLATE_PATH = os.path.join(BASE_DIR, "templates", "lighting_mazandaran.png")
     backgroud = Image.open(TEMPLATE_PATH).convert("RGBA")
