@@ -384,7 +384,7 @@ async def webhook(request: Request):
                         f"🌀 وضعیت حاضر: {data["desc"]} {status}\n"
                         f"🌡 دما: {data["temp"]}°\n"
                         f"🌡 دمای احساسی: {data["feel_temp"]}°\n"
-                        f"🌧 بارش 24 ساعته: {data["rain"]} میلی متر\n"
+                        f"🌧 بارش 24 ساعته: {data["rain24"]} میلی متر\n"
                         f"🌧 بارش 6 ساعته: {rf6} میلی متر\n"
                         f"💧 رطوبت نسبی: {data["humidity"]} درصد\n"
                         f"👁 دید افقی: {f"{data["visibility"]:,} متر" if data["visibility"] != 0 else "گزارش نشده"}\n"
@@ -395,10 +395,10 @@ async def webhook(request: Request):
                         "@mazmet_bot - ربات هواشناسی استان مازندران"
                     )
 
-                    await edit_message(data={
+                    await send_message_data(data={
                         "chat_id": callback.chat_id,
-                        "message_id": callback.message_id,
                         "text": text,
+                        "reply_to_message_id": callback.message_id,
                         "parse_mode": "HTML"
                         # "reply_markup":
                         # {
