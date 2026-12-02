@@ -151,7 +151,7 @@ async def do_station(station_id):
     if data["name"] == "ساری-فرودگاه دشت ناز":
         data["name"] = "دشت ناز"
 
-    wind = "شمالی" if data["wind_direction"] < 15 and data["wind_direction"] >= 345 else "شمال شرقی" if  data["wind_direction"] >= 15 and data["wind_direction"] < 75 else "شرقی" if data["wind_direction"] >= 75 and data["wind_direction"] < 105 else "جنوب شرقی " if data["wind_direction"] >= 105 and data["wind_direction"] < 165 else "جنوبی" if data["wind_direction"] >= 165 and data["wind_direction"] < 195 else "جنوب غربی" if data["wind_direction"] >= 195 and data["wind_direction"] < 255 else "غربی" if data["wind_direction"] >= 255 and data["wind_direction"] < 285 else "شمال غربی" if data["wind_direction"] >= 285 and data["wind_direction"] < 345 else "آرام"
+    wind = "شمالی" if data["wind_direction"] < 15 or data["wind_direction"] >= 345 else "شمال شرقی" if  data["wind_direction"] >= 15 and data["wind_direction"] < 75 else "شرقی" if data["wind_direction"] >= 75 and data["wind_direction"] < 105 else "جنوب شرقی " if data["wind_direction"] >= 105 and data["wind_direction"] < 165 else "جنوبی" if data["wind_direction"] >= 165 and data["wind_direction"] < 195 else "جنوب غربی" if data["wind_direction"] >= 195 and data["wind_direction"] < 255 else "غربی" if data["wind_direction"] >= 255 and data["wind_direction"] < 285 else "شمال غربی" if data["wind_direction"] >= 285 and data["wind_direction"] < 345 else "آرام"
     wind_s = str(data["wind_speed"]).replace("m","")
     wind_caption = fa(f" متر بر ثانیه - {wind} ")+fa_num(wind_s) if wind_s != "0" else fa("بدون وزش محسوس - آرام")
     wind_km_caption = fa(f" {fa_num(int(wind_s)*3.6)} کیلومتر بر ساعت") if int(wind_s) != 0 else ""
