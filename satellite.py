@@ -115,7 +115,6 @@ async def do_lighting(datetime:datetime):
         if res == "<Response [200]>":
             ii = 6
         else: ii += 1
-        print(resp)
 
     TEMPLATE_PATH = os.path.join(BASE_DIR, "templates", "lighting_mazandaran.png")
     backgroud = Image.open(TEMPLATE_PATH).convert("RGBA")
