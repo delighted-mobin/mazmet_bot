@@ -129,15 +129,15 @@ async def get_data() -> list:
         if data["province"] == "Mazandaran":
             stations.append(
                 {
-                    "name": data["station"],
-                    "rain_24": float(data["rrr24"]),
-                    "rain_6": float(data["rrr6"]),
-                    "temp": float(data["t"]),
-                    "t_min": float(data["t_min"]),
-                    "t_max": float(data["t_max"]),
-                    "lat": float(data["lat"]),                    
-                    "lon": float(data["lon"]),
-                    "data_time": data["data_time"]
+                    "name": data.get("station", "نامشخص"),
+                    "rain_24": float(data.get("rrr24", 0)),
+                    "rain_6": float(data.get("rrr6", 0)),
+                    "temp": float(data.get("t", 0)),
+                    "t_min": float(data.get("t_min", 0)),
+                    "t_max": float(data.get("t_max", 0)),
+                    "lat": float(data.get("lat", 0)),                    
+                    "lon": float(data.get("lon", 0)),
+                    "data_time": data.get("data_time", "2026/00/00 00:00")
                 }
             )
 
