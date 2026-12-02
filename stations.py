@@ -78,7 +78,7 @@ stations = [
 ]
 
 async def get_station_by_id(station_id):
-    resp = await requests.get(f"https://webapp.irimo.ir/metapi/weatherapi.php?code={station_id}")
+    resp = requests.get(f"https://webapp.irimo.ir/metapi/weatherapi.php?code={station_id}")
     _data = resp.json()
     data = []
 
@@ -100,7 +100,7 @@ async def get_station_by_id(station_id):
     return data[0]
 
 async def do_station(station_id):
-    resp = await requests.get(f"https://webapp.irimo.ir/metapi/weatherapi.php?code={station_id}")
+    resp = requests.get(f"https://webapp.irimo.ir/metapi/weatherapi.php?code={station_id}")
     _data = resp.json()
 
     months = [

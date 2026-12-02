@@ -355,8 +355,9 @@ async def webhook(request: Request):
                 j = t[8:]
                 if j != "all":
                     data = await st.get_station_by_id(int(j))
-                    rf6 = await get_data()
-                    for i in rf6:
+                    _data = await get_data()
+                    rf6 = "0"
+                    for i in _data:
                         if i["name"] == data["name"]:
                             rf6 = i["rain_6"]
                     status = "☀️"
