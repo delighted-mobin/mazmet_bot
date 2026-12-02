@@ -83,18 +83,18 @@ async def get_station_by_id(station_id):
     data = []
 
     data.append({
-            "name": _data["persian_title"],
-            "temp": _data["temprature_c"],
-            "rain24": _data["rain"],
-            "humidity": _data["humidity"],
-            "up_time": datetime.datetime.strptime(str(_data["update_time"]).replace("T"," ").replace("+03:30", ""), "%Y-%m-%d %H:%M:%S") + timedelta(hours=3,minutes=30),
-            "desc": _data["weather_desc_farsi"] if _data["weather_desc_farsi"] != "-نامشخص-" else "صاف",
-            "wind_speed": _data["wind_speed_ms"],
-            "wind_direction": _data["wind_direction_id"],
-            "visibility": _data["visibility"],
-            "feel_temp": _data["sensation_temperature"],
-            "max_temp": _data["max_temprature"],
-            "min_temp": _data["min_temprature"]
+            "name": _data.get("persian_title","نامشخص"),
+            "temp": _data.get("temprature_c", 0),
+            "rain24": _data.get("rain", 0),
+            "humidity": _data.get("humidity", 0),
+            "up_time": datetime.datetime.strptime(str(_data.get("update_time", "2026-0-0 00:00")).replace("T"," ").replace("+03:30", ""), "%Y-%m-%d %H:%M:%S") + timedelta(hours=3,minutes=30),
+            "desc": _data.get("weather_desc_farsi","نامشخص") if _data.get("weather_desc_farsi", "نامشخص") != "-نامشخص-" else "صاف",
+            "wind_speed": _data.get("wind_speed_ms", 0),
+            "wind_direction": _data.get("wind_direction_id", 0),
+            "visibility": _data.get("visibility", 0),
+            "feel_temp": _data.get("sensation_temperature", 0),
+            "max_temp": _data.get("max_temprature", 0),
+            "min_temp": _data.get("min_temprature", 0)
         })
 
     return data[0]
@@ -123,18 +123,18 @@ async def do_station(station_id):
     data = []
 
     data.append({
-        "name": _data["persian_title"],
-        "temp": _data["temprature_c"],
-        "rain24": _data["rain"],
-        "humidity": _data["humidity"],
-        "up_time": datetime.datetime.strptime(str(_data["update_time"]).replace("T"," ").replace("+03:30", ""), "%Y-%m-%d %H:%M:%S") + timedelta(hours=3,minutes=30),
-        "desc": _data["weather_desc_farsi"] if _data["weather_desc_farsi"] != "-نامشخص-" else "صاف",
-        "wind_speed": _data["wind_speed_ms"],
-        "wind_direction": _data["wind_direction_id"],
-        "visibility": _data["visibility"],
-        "feel_temp": _data["sensation_temperature"],
-        "max_temp": _data["max_temprature"],
-        "min_temp": _data["min_temprature"]
+        "name": _data.get("persian_title","نامشخص"),
+        "temp": _data.get("temprature_c", 0),
+        "rain24": _data.get("rain", 0),
+        "humidity": _data.get("humidity", 0),
+        "up_time": datetime.datetime.strptime(str(_data.get("update_time", "2026-0-0 00:00")).replace("T"," ").replace("+03:30", ""), "%Y-%m-%d %H:%M:%S") + timedelta(hours=3,minutes=30),
+        "desc": _data.get("weather_desc_farsi","نامشخص") if _data.get("weather_desc_farsi", "نامشخص") != "-نامشخص-" else "صاف",
+        "wind_speed": _data.get("wind_speed_ms", 0),
+        "wind_direction": _data.get("wind_direction_id", 0),
+        "visibility": _data.get("visibility", 0),
+        "feel_temp": _data.get("sensation_temperature", 0),
+        "max_temp": _data.get("max_temprature", 0),
+        "min_temp": _data.get("min_temprature", 0)
     })
     data = data[0]
 
