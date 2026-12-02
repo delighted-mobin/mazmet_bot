@@ -97,8 +97,8 @@ async def do_lighting(datetime:datetime):
         min = int(f"{min}0")
 
     import time
-    while(res != "<Response [200]>" and ii <= 25):
-        time.sleep(0.42)
+    while(res != "<Response [200]>" and ii <= 5):
+        time.sleep(0.5)
         ii+=1
         resp = requests.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png", headers=headers, timeout=20)
         res = str(resp)
