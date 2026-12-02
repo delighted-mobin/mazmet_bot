@@ -121,6 +121,25 @@ async def do_lighting(datetime:datetime):
 
     TEMPLATE_PATH = os.path.join(BASE_DIR, "templates", "lighting_mazandaran.png")
     backgroud = Image.open(TEMPLATE_PATH).convert("RGBA")
+    draw = ImageDraw.Draw(backgroud)
+
+    draw_centered_text(
+        draw=draw,
+        position=(744,640),
+        text=fa(f"Run {now.year}/{now.month}/{now.day} {hour}:{min} UTC"),
+        font=load_font(15),
+        fill="#060D1A",
+        anchor="rm"
+    )
+
+    draw_centered_text(
+        draw=draw,
+        position=(14,640),
+        text=fa(f": مدت زمان گذشته از ثبت رعد و برق بر اساس رنگ (دقیقه)"),
+        font=load_font(20),
+        fill="#060D1A",
+        anchor="lm"
+    )
     try:
         overlay = Image.open(BytesIO(resp.content)).convert("RGBA")
     except:
