@@ -352,6 +352,7 @@ async def webhook(request: Request):
                         }
                     )
             case t if "station" in t:
+                await telegram_request("answerCallbackQuery", {"callback_query_id": callback.id, "text": "درحال دریافت اطلاعات...", "show_alert": False})
                 j = t[8:]
                 if j != "all":
                     data = await st.get_station_by_id(int(j))
