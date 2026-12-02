@@ -1,0 +1,113 @@
+from PIL import Image, ImageDraw, ImageFont
+import arabic_reshaper
+from bidi.algorithm import get_display
+import jdatetime
+from datetime import timedelta
+import datetime
+import os
+import requests
+from io import BytesIO
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+FONT_PATH = os.path.join(BASE_DIR, "Vazirmatn-RD-Bold.ttf")
+OUTPUT_PATH = os.path.join(BASE_DIR, "report2.png")
+
+def fa(text):
+    """آماده‌سازی متن فارسی برای Pillow"""
+
+    return get_display(
+        arabic_reshaper.reshape(str(text))
+    )
+
+
+def fa_num(value):
+    """تبدیل اعداد انگلیسی به فارسی"""
+
+    return str(value).translate(
+        str.maketrans(
+            "0123456789",
+            "۰۱۲۳۴۵۶۷۸۹"
+        )
+    )
+
+def load_font(size):
+    return ImageFont.truetype(FONT_PATH, size)
+
+def draw_centered_text(draw, position, text, font, fill, anchor):
+    """نوشتن متن با مرکزیت مشخص"""
+
+    draw.text(
+        position,
+        text,
+        font=font,
+        fill=fill,
+        anchor=anchor
+    )
+
+async def do_lighting(datetime:datetime):
+
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/158.0.0.0 Safari/537.36"
+        ),
+
+        "Accept": (
+            "image/avif,image/webp,image/apng,image/svg+xml,"
+            "image/*,*/*;q=0.8"
+        ),
+
+        "Accept-Language": "en-US,en;q=0.9,fa;q=0.8,ar;q=0.7",
+
+        "Referer": "https://meteologix.com/",
+
+        "Sec-CH-UA": (
+            '"Chromium";v="158", "Not.A/Brand";v="24", '
+            '"Google Chrome";v="158"'
+        ),
+
+        "Sec-CH-UA-Mobile": "?0",
+
+        "Sec-CH-UA-Platform": '"Windows"',
+
+        "Sec-Fetch-Dest": "image",
+
+        "Sec-Fetch-Mode": "no-cors",
+
+        "Sec-Fetch-Site": "same-site",
+
+        "Priority": "i",
+    }
+
+    resp = None
+    res = "ok"
+    ii = 0
+    now:datetime = datetime.now() - timedelta(hours=3, minutes=35)
+    hour,min = now.hour, now.minute
+
+    if min >= 10:
+        min = str(min)
+        if int(min[1:]) >= 0 and int(min[1:]) < 5:
+            min = int(min) - int(min[1:])
+        elif int(min[1:]) >= 5 and int(min[1:]) <= 9:
+            min = int(min) - (int(min[1:]) - 5)
+    else:
+        min = int(f"{min}0")
+
+    import time
+    while(res != "<Response [200]>" and ii <= 25):
+        time.sleep(0.42)
+        ii+=1
+        resp = requests.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png", headers=headers, timeout=20)
+        print(resp)
+        res = str(resp)
+
+
+    backgroud = Image.open(BASE_DIR+"\\lighting_mazandaran.png").convert("RGBA")
+    overlay = Image.open(BytesIO(resp.content)).convert("RGBA")
+
+    backgroud.alpha_composite(overlay, (0, 0))
+
+    return backgroud

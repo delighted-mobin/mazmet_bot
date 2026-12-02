@@ -7,6 +7,7 @@ from datetime import timedelta
 import jdatetime
 import rain
 import stations as st
+import satellite
 from io import BytesIO
 
 from contextlib import asynccontextmanager
@@ -497,6 +498,30 @@ async def webhook(request: Request):
                         ]
                     }
                 })
+            case t if "satellite" in t:
+                j = t[:10]
+
+                match j:
+                    case "lighting":
+                        now = datetime.datetime.now + timedelta(hours=7)
+                        img = await satellite.do_lighting(now)
+                        buffer = BytesIO()
+                        img.save(buffer, format="PNG")
+                        buffer.seek(0)
+                        url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
+    
+                        async with httpx.AsyncClient() as client:
+                            response = await client.post(
+                                url,
+                                data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
+                                "parse_mode": "HTML",
+                                "caption": text
+                                },
+                                files={
+                                    "photo": ("report.png", buffer, "image/png")
+                                }
+                            )
+
             case "back_3":
                 await edit_message(data={
                     "chat_id": callback.chat_id,
@@ -600,6 +625,7 @@ async def webhook(request: Request):
                         {"text": "📊 ایستگاه ها"}
                     ],
                     [
+                        {"text": "🛰 تصاویر ماهواره ای"},
                         {"text": "🗓 پیش بینی آب و هوا"}
                     ]
                 ],
@@ -663,7 +689,7 @@ async def webhook(request: Request):
                 {"name": "آمل", "id": 99309},
                 {"name": "بابلسر", "id": 40736},
                 {"name": "ایزدشهر", "id": 99308},
-                {"name": "بندرامیراباد", "id": 99306},
+                {"name": "بندر امیراباد", "id": 99306},
                 {"name": "جویبار", "id": 18377},
                 {"name": "تنکابن", "id": 18332},
                 {"name": "گلوگاه", "id": 99299},
@@ -693,6 +719,23 @@ async def webhook(request: Request):
                 "chat_id": msg.chat_id,
                 "text": (
                     "ایستگاه مورد نظر را انتخاب کنید:"
+                ),
+                "reply_markup":
+                {
+                    "inline_keyboard": keyboard
+                }
+            })
+        case f if "تصاویر ماهواره ای" in f:
+            keyboard = [
+                [
+                    {"text": "⚡️ رادار رعد و برق ⚡️", "callback_data": "satellite_lighting", "style": "success"}
+                ]
+            ]
+
+            await send_message_data(data={
+                "chat_id": msg.chat_id,
+                "text": (
+                    "گزینه مورد نظر را انتخاب کنید:"
                 ),
                 "reply_markup":
                 {
