@@ -423,7 +423,7 @@ async def webhook(request: Request):
                     space = ""
                     for x in range(t):
                         space += " "
-                    text += f"<b>- {_data["name"]}: {space}(°{_data["t_max"]})🔺 (°{_data["t_min"]})🔹</b>\n"
+                    text += f"- {_data["name"]}: {space}(°{_data["t_max"]})🔺 (°{_data["t_min"]})🔹\n"
             
                 await edit_message(data={
                     "chat_id": callback.chat_id,
