@@ -352,7 +352,7 @@ async def webhook(request: Request):
             case t if "station" in t:
                 j = t[8:]
 
-                img = stations.do_station(app.state.http, j)
+                img = stations.do_station(j)
                 buffer = BytesIO()
                 img.save(buffer, format="PNG")
                 buffer.seek(0)
