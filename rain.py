@@ -9,7 +9,7 @@ from datetime import timedelta
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-def do_rain(stations):
+async def do_rain(stations):
     # ==================================================
     # 1. تنظیمات اولیه
     # ==================================================
@@ -407,7 +407,7 @@ def do_rain(stations):
     return img
 
 
-def do_temp(stations):
+async def do_temp(stations):
 
     TEMPLATE_PATH = os.path.join(BASE_DIR, "templates", "temp_template.png")
     FONT_PATH = os.path.join(BASE_DIR, "fonts", "Vazirmatn-RD-Bold.ttf")

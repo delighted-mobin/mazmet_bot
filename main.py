@@ -305,7 +305,7 @@ async def webhook(request: Request):
                 stations = []
                 for d in data:
                     stations.append({"name": d["name"], "rain": float(d["rain_24"])})
-                img = rain.do_rain(stations)
+                img = await rain.do_rain(stations)
                 buffer = BytesIO()
 
                 img.save(buffer, format="PNG")
@@ -314,7 +314,8 @@ async def webhook(request: Request):
                 async with httpx.AsyncClient() as client:
                     response = await client.post(
                         url,
-                        data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id},
+                        data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
+                            "caption": "گزارش بارندگی 24 ساعت اخیر ایستگاه های مازندران\n@mazmet_bot"},
                         files={
                             "photo": ("report.png", buffer, "image/png")
                         }
@@ -332,7 +333,7 @@ async def webhook(request: Request):
                     text += f"{d["name"]}: {date.hour}:{date.minute}\n"
 
                 text += "</blockquote></b>\n@mazmet_bot"
-                img = rain.do_temp(stations)
+                img = await rain.do_temp(stations)
                 buffer = BytesIO()
                 img.save(buffer, format="PNG")
                 buffer.seek(0)
@@ -352,24 +353,24 @@ async def webhook(request: Request):
             case t if "station" in t:
                 j = t[8:]
 
-                img = stations.do_station(app.state.http, j)
-                buffer = BytesIO()
-                img.save(buffer, format="PNG")
-                buffer.seek(0)
-                url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
+                # img = stations.do_station(app.state.http, j)
+                # buffer = BytesIO()
+                # img.save(buffer, format="PNG")
+                # buffer.seek(0)
+                # url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
 
-                async with httpx.AsyncClient() as client:
-                    response = await client.post(
-                        url,
-                        data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
-                        "parse_mode": "HTML",
-                        "caption": text
-                        },
-                        files={
-                            "photo": ("report.png", buffer, "image/png")
-                        }
-                    )
-                
+                # async with httpx.AsyncClient() as client:
+                #     response = await client.post(
+                #         url,
+                #         data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
+                #         "parse_mode": "HTML",
+                #         "caption": text
+                #         },
+                #         files={
+                #             "photo": ("report.png", buffer, "image/png")
+                #         }
+                #     )
+
             case "now_temp":
                 data = await get_data()
                 data.sort(key=lambda x:x["temp"], reverse=True)

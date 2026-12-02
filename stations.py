@@ -77,8 +77,14 @@ stations = [
     {"name": "رینه", "id": 99340}
 ]
 
-def do_station(request, station_id):
-    resp = request.get(f"https://webapp.irimo.ir/metapi/weatherapi.php?code={station_id}")
+async def get_station_by_id(station_id):
+    resp = await requests.get(f"https://webapp.irimo.ir/metapi/weatherapi.php?code={station_id}")
+    data = resp.json()
+
+    
+
+async def do_station(station_id):
+    resp = await requests.get(f"https://webapp.irimo.ir/metapi/weatherapi.php?code={station_id}")
     _data = resp.json()
 
     months = [
@@ -145,7 +151,6 @@ def do_station(request, station_id):
 
     path = ""
     t = "day"
-
 
     print(now.hour)
     if now.hour >= 6 and now.hour < 18:
