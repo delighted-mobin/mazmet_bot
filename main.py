@@ -375,7 +375,7 @@ async def webhook(request: Request):
                             status = "🌧"
 
                     wind_s = str(data["wind_speed"]).replace("m","")
-                    wind_caption = f"{wind_s} متر بر ثانیه ({wind_s*3.6} کیلومتر بر ثانیه)" if wind_s != "0" else "بدون وزش محسوس - آرام"
+                    wind_caption = f"{wind_s} متر بر ثانیه ({int(wind_s)*3.6} کیلومتر بر ثانیه)" if wind_s != "0" else "بدون وزش محسوس - آرام"
                     wind_direction = "شمالی" if data["wind_direction"] < 15 and data["wind_direction"] >= 345 else "شمال شرقی" if  data["wind_direction"] >= 15 and data["wind_direction"] < 75 else "شرقی" if data["wind_direction"] >= 75 and data["wind_direction"] < 105 else "جنوب شرقی " if data["wind_direction"] >= 105 and data["wind_direction"] < 165 else "جنوبی" if data["wind_direction"] >= 165 and data["wind_direction"] < 195 else "جنوب غربی" if data["wind_direction"] >= 195 and data["wind_direction"] < 255 else "غربی" if data["wind_direction"] >= 255 and data["wind_direction"] < 285 else "شمال غربی" if data["wind_direction"] >= 285 and data["wind_direction"] < 345 else "آرام"
 
                     text = f"<b>📊 وضعیت فعلی ایستگاه هواشناسی {data["name"]}</b>\n\n"
