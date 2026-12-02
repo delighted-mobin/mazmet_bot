@@ -355,10 +355,63 @@ async def webhook(request: Request):
                 j = t[8:]
                 if j != "all":
                     data = await st.get_station_by_id(int(j))
-                    text = f"📊 وضعیت فعلی ایستگاه هواشناسی {data["name"]}\n\n"
+                    rf6 = await get_data()
+                    for i in rf6:
+                        if i["name"] == data["name"]:
+                            rf6 = i["rain_6"]
+                    status = "☀️"
+                    for i in ["صاف","پاک","آفتاب","آفتابی"]:
+                            if i in data["desc"]:
+                                status = "☀️"                    
+                    for i in ["نیمه ابری","نیمه","کمی","مقداری","-نامشخص-","نامشخص","وزش","باد"]:
+                        if i in data["desc"]:
+                            status = "⛅️"
+                    for i in ["ابری","مه","رقیق","غلیظ","دمه"]:
+                        if i in data["desc"]:
+                            status = "☁️"
+                    for i in ["باران","شدید","خفیف","سنگین","نرم","ریزه","بارندگی"]:
+                        if i in data["desc"]:
+                            status = "🌧"
 
+                    wind_s = str(data["wind_speed"]).replace("m","")
+                    wind_caption = f"{wind_s} متر بر ثانیه ({wind_s*3.6} کیلومتر بر ثانیه)" if wind_s != "0" else "بدون وزش محسوس - آرام"
+                    wind_direction = "شمالی" if data["wind_direction"] < 15 and data["wind_direction"] >= 345 else "شمال شرقی" if  data["wind_direction"] >= 15 and data["wind_direction"] < 75 else "شرقی" if data["wind_direction"] >= 75 and data["wind_direction"] < 105 else "جنوب شرقی " if data["wind_direction"] >= 105 and data["wind_direction"] < 165 else "جنوبی" if data["wind_direction"] >= 165 and data["wind_direction"] < 195 else "جنوب غربی" if data["wind_direction"] >= 195 and data["wind_direction"] < 255 else "غربی" if data["wind_direction"] >= 255 and data["wind_direction"] < 285 else "شمال غربی" if data["wind_direction"] >= 285 and data["wind_direction"] < 345 else "آرام"
 
+                    text = f"<b>📊 وضعیت فعلی ایستگاه هواشناسی {data["name"]}</b>\n\n"
+                    text += (
+                        f"🗓 زمان گزارش: {data["up_time"].year}/{data["up_time"].month}/{data["up_time"].day} {data["up_time"].hour}:{data["up_time"].minute}\n"
+                        f"🌀 وضعیت حاضر: {data["desc"]} {status}\n"
+                        f"🌡 دما: {data["temp"]}°\n"
+                        f"🌡 دمای احساسی: {data["feel_temp"]}°\n"
+                        f"🌧 بارش 24 ساعته: {data["rain"]} میلی متر\n"
+                        f"🌧 بارش 6 ساعته: {rf6} میلی متر\n"
+                        f"💧 رطوبت نسبی: {data["humidity"]} درصد\n"
+                        f"👁 دید افقی: {f"{data["visibility"]:,} متر" if data["visibility"] != 0 else "گزارش نشده"}\n"
+                        f"🔹 دمای کمینه: {data["min_temp"]}°\n"
+                        f"🔺 دمای بیشینه: {data["max_temp"]}°\n"
+                        f"💨 سرعت باد: {wind_caption}\n"
+                        f"🧭 جهت باد: {wind_direction} ({data["wind_direction"]}°)\n\n"
+                        "@mazmet_bot - ربات هواشناسی استان مازندران"
+                    )
 
+                    await edit_message(data={
+                        "chat_id": callback.chat_id,
+                        "message_id": callback.message_id,
+                        "text": text,
+                        "parse_mode": "HTML"
+                        # "reply_markup":
+                        # {
+                        #     "inline_keyboard":
+                        #     [
+                        #         [
+                        #             {"text": "زمان آخرین آپدیت", "callback_data": "up_time_0", "style": "primary"}
+                        #         ],
+                        #         [
+                        #             {"text": "بازگشت", "callback_data": "back_3", "style": "danger"}
+                        #         ]
+                        #     ]
+                        # }
+                    })
                 # img = stations.do_station(app.state.http, j)
                 # buffer = BytesIO()
                 # img.save(buffer, format="PNG")
