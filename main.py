@@ -499,7 +499,7 @@ async def webhook(request: Request):
                     }
                 })
             case t if "satellite" in t:
-                j = t[:9]
+                j = t[10:]
 
                 match j:
                     case "lighting":
