@@ -9,14 +9,6 @@ import requests
 import httpx
 from io import BytesIO
 
-client = httpx.AsyncClient(
-    timeout=10,
-    limits=httpx.Limits(
-        max_connections=30,
-        max_keepalive_connections=20
-    )
-)
-
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FONT_PATH = os.path.join(BASE_DIR, "fonts","Vazirmatn-RD-Bold.ttf")
 
@@ -53,6 +45,14 @@ def draw_centered_text(draw, position, text, font, fill, anchor):
     )
 
 async def do_lighting(datetime:datetime):
+
+    client = httpx.AsyncClient(
+        timeout=10,
+        limits=httpx.Limits(
+            max_connections=30,
+            max_keepalive_connections=20
+        )
+    )
 
     headers = {
         "User-Agent": (

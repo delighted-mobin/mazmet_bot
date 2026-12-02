@@ -7,14 +7,6 @@ import datetime
 import os
 import httpx
 
-client = httpx.AsyncClient(
-    timeout=10,
-    limits=httpx.Limits(
-        max_connections=30,
-        max_keepalive_connections=20
-    )
-)
-
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 FONT_PATH = os.path.join(BASE_DIR, "fonts", "Vazirmatn-RD-Bold.ttf")
@@ -86,6 +78,14 @@ stations = [
 ]
 
 async def get_station_by_id(station_id):
+    client = httpx.AsyncClient(
+        timeout=10,
+        limits=httpx.Limits(
+            max_connections=30,
+            max_keepalive_connections=20
+        )
+    )
+
     resp = await client.get(f"https://webapp.irimo.ir/metapi/weatherapi.php?code={station_id}")
     resp.raise_for_status()
     _data = resp.json()
