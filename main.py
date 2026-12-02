@@ -9,7 +9,7 @@ import datetime
 from datetime import timedelta
 import jdatetime
 import rain
-import stations
+import stations as st
 from io import BytesIO
 
 from contextlib import asynccontextmanager
@@ -352,7 +352,6 @@ async def webhook(request: Request):
                     )
             case t if "station" in t:
                 j = t[8:]
-
                 # img = stations.do_station(app.state.http, j)
                 # buffer = BytesIO()
                 # img.save(buffer, format="PNG")
@@ -623,7 +622,7 @@ async def webhook(request: Request):
                 {"name": "دلیر", "id": 18423},
                 {"name": "رینه", "id": 99340}
             ]
-            keyboard = [[{"text": "📊 همه ایستگاه ها", "callback_data": "station_all"}],[]]
+            keyboard = [[{"text": "📊 همه ایستگاه ها", "callback_data": "none"}],[]]
             _i = 1
             for i in _stations:
                 if len(keyboard[_i]) <= 3: 

@@ -9,7 +9,7 @@ import requests
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-FONT_PATH = os.path.join(BASE_DIR, "Vazirmatn-RD-Bold.ttf")
+FONT_PATH = os.path.join(BASE_DIR, "fonts", "Vazirmatn-RD-Bold.ttf")
 
 BLUE = "#0876B9"
 DARK_BLUE = "#123653"
@@ -80,8 +80,6 @@ stations = [
 async def get_station_by_id(station_id):
     resp = await requests.get(f"https://webapp.irimo.ir/metapi/weatherapi.php?code={station_id}")
     data = resp.json()
-
-    
 
 async def do_station(station_id):
     resp = await requests.get(f"https://webapp.irimo.ir/metapi/weatherapi.php?code={station_id}")
