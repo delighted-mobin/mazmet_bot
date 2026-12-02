@@ -333,7 +333,7 @@ async def webhook(request: Request):
                     date += timedelta(hours=7)
                     text += f"{d["name"]}: {date.hour}:{date.minute}\n"
 
-                text += "</blockquote></b>\n\n@mazmet_bot - ربات هواشناسی مازندران"
+                text += "</blockquote></b>\n@mazmet_bot - ربات هواشناسی مازندران"
                 img = await rain.do_temp(stations)
                 buffer = BytesIO()
                 img.save(buffer, format="PNG")
@@ -355,6 +355,8 @@ async def webhook(request: Request):
                 j = t[8:]
                 if j != "all":
                     data = await st.get_station_by_id(int(j))
+                    text = f"📊 وضعیت فعلی ایستگاه هواشناسی {data["name"]}\n\n"
+
 
 
                 # img = stations.do_station(app.state.http, j)
