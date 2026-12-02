@@ -219,7 +219,7 @@ async def webhook(request: Request):
                 
                 for i, _data in enumerate(data):
                     if _data["rain_24"] != 0.0:
-                        text += f"{i+1}- {_data["name"]}: ({_data["rain_24"]}) میلی متر<\n"
+                        text += f"{i+1}- {_data["name"]}: ({_data["rain_24"]}) میلی متر\n"
 
                 await edit_message(data={
                     "chat_id": callback.chat_id,
