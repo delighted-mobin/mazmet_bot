@@ -503,7 +503,7 @@ async def webhook(request: Request):
 
                 match j:
                     case "lighting":
-                        now = datetime.datetime.now + timedelta(hours=7)
+                        now = datetime.datetime.now() + timedelta(hours=7)
                         img = await satellite.do_lighting(now)
                         buffer = BytesIO()
                         img.save(buffer, format="PNG")
