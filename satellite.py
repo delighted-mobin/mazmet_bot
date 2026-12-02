@@ -95,12 +95,14 @@ async def do_lighting(datetime:datetime):
         min = int(f"{min}0")
 
     import time
-    while(res != "<Response [200]>" or ii <= 5):
+    while(ii <= 5):
         time.sleep(0.5)
-        ii+=1
         resp = requests("https://meteologix.com/cy/lightning/mazandaran/20261202-1245z.html")
         resp = requests.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png", headers=headers, timeout=20)
         res = str(resp)
+        if res == "<Response [200]>":
+            ii = 6
+        else: ii += 1
         print(resp)
 
     TEMPLATE_PATH = os.path.join(BASE_DIR, "templates", "lighting_mazandaran.png")
