@@ -370,7 +370,6 @@ async def webhook(request: Request):
                 #             "photo": ("report.png", buffer, "image/png")
                 #         }
                 #     )
-
             case "now_temp":
                 data = await get_data()
                 data.sort(key=lambda x:x["temp"], reverse=True)
