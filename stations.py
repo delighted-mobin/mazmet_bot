@@ -181,14 +181,14 @@ async def do_station(station_id):
 
 
     dt = [
-        {"position": (1029, 126), "text": fa(data["name"]), "font": load_font(24), "fill": "#0D2A44", "anchor": "mm"},
-        {"position": (824, 126), "text": fa("مازندران"), "font": load_font(25), "fill": "#0D2A44", "anchor": "mm"},
+        {"position": (1029, 126), "text": fa(data["name"]), "font": load_font(26), "fill": "#0D2A44", "anchor": "mm"},
+        {"position": (824, 126), "text": fa("مازندران"), "font": load_font(27), "fill": "#0D2A44", "anchor": "mm"},
         {"position": (280, 126), "text": fa(month)+fa_num(f"  {now.day}  -  {time}"), "font": load_font(26), "fill": "#0D2A44", "anchor": "mm"},
-        {"position": (1110, 235), "text": fa("هوای حاضر"), "font": load_font(32), "fill":colours[t+"_main2"], "anchor": "rm"},
-        {"position": (935, 235), "text": fa(data["desc"]), "font": load_font(35), "fill": colours[t+"_main"], "anchor": "rm"},
-        {"position": (957, 335), "text": fa_num(data["temp"])+"°", "font": load_font(85), "fill": colours[t+"_main"], "anchor": "mm"},
-        {"position": (1087, 455), "text": fa("بیشینه "), "font": load_font(26), "fill": "#F92825", "anchor": "rm"},
-        {"position": (854, 455), "text": fa("کمینه "), "font": load_font(26), "fill": "#245DA1", "anchor": "rm"},
+        {"position": (1110, 235), "text": fa("هوای حاضر"), "font": load_font(34), "fill":colours[t+"_main2"], "anchor": "rm"},
+        {"position": (935, 235), "text": fa(data["desc"]), "font": load_font(37), "fill": colours[t+"_main"], "anchor": "rm"},
+        {"position": (957, 335), "text": fa_num(data["temp"])+"°", "font": load_font(87), "fill": colours[t+"_main"], "anchor": "mm"},
+        {"position": (1087, 455), "text": fa("بیشینه "), "font": load_font(28), "fill": "#F92825", "anchor": "rm"},
+        {"position": (854, 455), "text": fa("کمینه "), "font": load_font(28), "fill": "#245DA1", "anchor": "rm"},
         {"position": (732, 456), "text": fa_num(data["min_temp"])+"°", "font": load_font(27), "fill": "#245DA1", "anchor": "mm"},
         {"position": (974, 456), "text": fa_num(data["max_temp"])+"°", "font": load_font(27), "fill": "#F92825", "anchor": "mm"},
         {"position": (872, 656), "text": fa(" درصد ")+fa_num(data["humidity"]), "font": load_font(40), "fill": "#203B69", "anchor": "mm"},
