@@ -352,15 +352,16 @@ async def webhook(request: Request):
                         }
                     )
             case t if "station" in t:
-                await telegram_request("answerCallbackQuery", {"callback_query_id": callback.id, "text": "درحال دریافت اطلاعات...", "show_alert": False})
                 j = t[8:]
                 if j != "all":
                     data = await st.get_station_by_id(int(j))
                     _data = await get_data()
-                    rf6 = "0"
-                    for i in _data:
-                        if i["name"] == data["name"]:
-                            rf6 = i["rain_6"]
+                    await telegram_request("answerCallbackQuery", {"callback_query_id": callback.id, "text": "درحال دریافت اطلاعات...", "show_alert": False})
+
+                    # rf6 = "0"
+                    # for i in _data:
+                    #     if i["name"] == data["name"]:
+                    #         rf6 = i["rain_6"]
                     status = "☀️"
                     for i in ["صاف","پاک","آفتاب","آفتابی"]:
                             if i in data["desc"]:
@@ -386,7 +387,7 @@ async def webhook(request: Request):
                         f"🌡 دما: °{data["temp"]}\n"
                         f"🌡 دمای احساسی: °{data["feel_temp"]}\n"
                         f"🌧 بارش 24 ساعته: {data["rain24"]} میلی متر\n"
-                        f"🌧 بارش 6 ساعته: {rf6} میلی متر\n"
+                        #f"🌧 بارش 6 ساعته: {rf6} میلی متر\n"
                         f"💧 رطوبت نسبی: {data["humidity"]} درصد\n"
                         f"👁 دید افقی: {f"{data["visibility"]:,} متر" if data["visibility"] != 0 else "گزارش نشده"}\n"
                         f"🔹 دمای کمینه: °{data["min_temp"]}\n"
