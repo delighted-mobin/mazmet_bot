@@ -219,7 +219,8 @@ async def webhook(request: Request):
                 
                 for i, _data in enumerate(data):
                     if _data["rain_24"] != 0.0:
-                        text += f"<b>{i+1}- {_data["name"]}: ({_data["rain_24"]}) میلی متر</b>\n"
+                        symbol = "💧 " if i < 3 else ""
+                        text += f"<b>{i+1}- {symbol}{_data["name"]}: ({_data["rain_24"]}) میلی متر</b>\n"
 
                 await edit_message(data={
                     "chat_id": callback.chat_id,
@@ -353,6 +354,9 @@ async def webhook(request: Request):
                     )
             case t if "station" in t:
                 j = t[8:]
+                if j != "all":
+                    data = await st.get_station_by_id(int(j))
+
                 # img = stations.do_station(app.state.http, j)
                 # buffer = BytesIO()
                 # img.save(buffer, format="PNG")

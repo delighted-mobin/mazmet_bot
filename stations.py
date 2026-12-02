@@ -79,7 +79,25 @@ stations = [
 
 async def get_station_by_id(station_id):
     resp = await requests.get(f"https://webapp.irimo.ir/metapi/weatherapi.php?code={station_id}")
-    data = resp.json()
+    _data = resp.json()
+    data = []
+
+    data.append({
+            "name": _data["persian_title"],
+            "temp": _data["temprature_c"],
+            "rain24": _data["rain"],
+            "humidity": _data["humidity"],
+            "up_time": datetime.datetime.strptime(str(_data["update_time"]).replace("T"," ").replace("+03:30", ""), "%Y-%m-%d %H:%M:%S") + timedelta(hours=3,minutes=30),
+            "desc": _data["weather_desc_farsi"] if _data["weather_desc_farsi"] != "-نامشخص-" else "صاف",
+            "wind_speed": _data["wind_speed_ms"],
+            "wind_direction": _data["wind_direction_id"],
+            "visibility": _data["visibility"],
+            "feel_temp": _data["sensation_temperature"],
+            "max_temp": _data["max_temprature"],
+            "min_temp": _data["min_temprature"]
+        })
+
+    return data[0]
 
 async def do_station(station_id):
     resp = await requests.get(f"https://webapp.irimo.ir/metapi/weatherapi.php?code={station_id}")
