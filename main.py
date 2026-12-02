@@ -379,7 +379,7 @@ async def webhook(request: Request):
 
                     text = f"<b>📊 وضعیت فعلی ایستگاه هواشناسی {data["name"]}</b>\n\n"
                     text += (
-                        f"🗓 زمان گزارش: {data["up_time"].year}/{data["up_time"].month}/{data["up_time"].day} {data["up_time"].hour}:{data["up_time"].minute}\n"
+                        f"🗓 زمان گزارش: {data["up_time"].hour}:{data["up_time"].minute} {data["up_time"].year}/{data["up_time"].month}/{data["up_time"].day}\n"
                         f"🌀 وضعیت حاضر: {data["desc"]} {status}\n"
                         f"🌡 دما: °{data["temp"]}\n"
                         f"🌡 دمای احساسی: °{data["feel_temp"]}\n"
@@ -394,41 +394,42 @@ async def webhook(request: Request):
                         "@mazmet_bot - ربات هواشناسی استان مازندران"
                     )
 
-                    await send_message_data(data={
-                        "chat_id": callback.chat_id,
-                        "text": text,
-                        "reply_to_message_id": callback.message_id,
-                        "parse_mode": "HTML"
-                        # "reply_markup":
-                        # {
-                        #     "inline_keyboard":
-                        #     [
-                        #         [
-                        #             {"text": "زمان آخرین آپدیت", "callback_data": "up_time_0", "style": "primary"}
-                        #         ],
-                        #         [
-                        #             {"text": "بازگشت", "callback_data": "back_3", "style": "danger"}
-                        #         ]
-                        #     ]
-                        # }
-                    })
-                # img = stations.do_station(app.state.http, j)
-                # buffer = BytesIO()
-                # img.save(buffer, format="PNG")
-                # buffer.seek(0)
-                # url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
+                    img = st.do_station(j)
+                    buffer = BytesIO()
+                    img.save(buffer, format="PNG")
+                    buffer.seek(0)
+                    url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
 
-                # async with httpx.AsyncClient() as client:
-                #     response = await client.post(
-                #         url,
-                #         data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
-                #         "parse_mode": "HTML",
-                #         "caption": text
-                #         },
-                #         files={
-                #             "photo": ("report.png", buffer, "image/png")
-                #         }
-                #     )
+                    async with httpx.AsyncClient() as client:
+                        response = await client.post(
+                            url,
+                            data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
+                            "parse_mode": "HTML",
+                            "caption": text
+                            },
+                            files={
+                                "photo": ("report.png", buffer, "image/png")
+                            }
+                        )
+
+                    # await send_message_data(data={
+                    #     "chat_id": callback.chat_id,
+                    #     "text": text,
+                    #     "reply_to_message_id": callback.message_id,
+                    #     "parse_mode": "HTML"
+                    #     # "reply_markup":
+                    #     # {
+                    #     #     "inline_keyboard":
+                    #     #     [
+                    #     #         [
+                    #     #             {"text": "زمان آخرین آپدیت", "callback_data": "up_time_0", "style": "primary"}
+                    #     #         ],
+                    #     #         [
+                    #     #             {"text": "بازگشت", "callback_data": "back_3", "style": "danger"}
+                    #     #         ]
+                    #     #     ]
+                    #     # }
+                    # })
             case "now_temp":
                 data = await get_data()
                 data.sort(key=lambda x:x["temp"], reverse=True)
