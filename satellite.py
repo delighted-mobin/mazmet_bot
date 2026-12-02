@@ -115,7 +115,10 @@ async def do_lighting(datetime:datetime):
 
     TEMPLATE_PATH = os.path.join(BASE_DIR, "templates", "lighting_mazandaran.png")
     backgroud = Image.open(TEMPLATE_PATH).convert("RGBA")
-    overlay = Image.open(BytesIO(resp.content)).convert("RGBA")
+    try:
+        overlay = Image.open(BytesIO(resp.content)).convert("RGBA")
+    except:
+        pass
 
     backgroud.alpha_composite(overlay, (0, 0))
 
