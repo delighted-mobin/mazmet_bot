@@ -316,7 +316,7 @@ async def webhook(request: Request):
                         url,
                         data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
                             "parse_mode": "HTML",
-                            "caption": "<b>گزارش بارندگی 24 ساعت اخیر ایستگاه های مازندران\n@mazmet_bot</b>"},
+                            "caption": "<b>گزارش بارندگی 24 ساعت اخیر ایستگاه های مازندران\n@mazmet_bot - ربات هواشناسی مازندران</b>"},
                         files={
                             "photo": ("report.png", buffer, "image/png")
                         }
@@ -333,7 +333,7 @@ async def webhook(request: Request):
                     date += timedelta(hours=7)
                     text += f"{d["name"]}: {date.hour}:{date.minute}\n"
 
-                text += "</blockquote></b>\n@mazmet_bot"
+                text += "</blockquote></b>\n@mazmet_bot - ربات هواشناسی مازندران"
                 img = await rain.do_temp(stations)
                 buffer = BytesIO()
                 img.save(buffer, format="PNG")
