@@ -153,7 +153,7 @@ async def do_lighting(datetime:datetime):
 
     return backgroud
 
-async def do_satellit(mode, times, tafkik, datetime):
+async def do_satellit(mode, times, tafkik, datetime:datetime):
     headers = {
         "User-Agent": (
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
