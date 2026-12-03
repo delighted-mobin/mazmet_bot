@@ -155,7 +155,7 @@ async def do_lighting(datetime:datetime):
     session = requests.session()
     client.headers.update(headers)
     res = session.get(f"https://meteologix.com/cy/satellite/mazandaran/satellite-hd-15min/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
-    resp = session.get(f"https://img5.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_125.jpg", headers=headers, timeout=20)
+    #resp = session.get(f"https://img5.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_125.jpg", headers=headers, timeout=20)
     resp = session.get(f"https://img6.meteologix.com/images/data/cache/blitze/blitze_2026_12_03_15565_1735.png", headers=header2, timeout=20)
 
 
