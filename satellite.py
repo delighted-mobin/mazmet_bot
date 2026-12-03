@@ -194,7 +194,7 @@ async def do_satellit(mode, times, tafkik, datetime):
     link = ["",""]
     description = ""
 
-    now = datetime.now() - timedelta(minutes=2)
+    now:datetime = datetime.now() - timedelta(minutes=2)
     hour,min = now.hour, now.minute
 
     # limits = [
