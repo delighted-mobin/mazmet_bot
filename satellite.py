@@ -221,6 +221,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
 
     while(ii <= 5):
         async with httpx.AsyncClient() as client:
+            res = await client.get(f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
             res = await client.get(link[0], headers=headers, timeout=20)
             resp = await client.get(link[1], headers=headers, timeout=20)
 
