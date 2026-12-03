@@ -152,11 +152,17 @@ async def do_lighting(datetime:datetime):
     if hour < 10:
         hour = f"0{hour}"
 
-    while(ii <= 5):
-        async with httpx.AsyncClient() as client:
-            header2["Referer"] = f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
-            res = await client.get(f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
-            resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=header2)
+    client = requests.session()
+    client.headers.update(headers)
+    res = client.get(f"https://meteologix.com/lightning/kohgiluyeh-and-buyer-ahmad/20261203-1735z.html", timeout=20, headers=headers)
+    resp = client.get(f"https://img6.meteologix.com/images/data/cache/blitze/blitze_2026_12_03_15565_1735.png", headers=header2, timeout=20)
+
+
+    # while(ii <= 5):
+    #     async with httpx.AsyncClient() as client:
+    #         header2["Referer"] = f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
+    #         res = await client.get(f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
+    #         resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=header2)
 
 
     TEMPLATE_PATH = os.path.join(BASE_DIR, "templates", "lighting_mazandaran.png")
