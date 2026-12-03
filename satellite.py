@@ -222,24 +222,25 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
     while(ii <= 5):
         async with httpx.AsyncClient() as client:
             res = await client.get(f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
+            resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
             res = await client.get(link[0], headers=headers, timeout=20)
             resp = await client.get(link[1], headers=headers, timeout=20)
 
             res = str(resp)
-        if res == "<Response [200]>":
-            ii = 6
-        else:
-            now = datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}","%Y/%m/%d %H:%M") - timedelta(hours=15)
-            hour, min = now.hour, now.minute
-            for i in times:
-                if min >= i["b_time"][0] and min < i["b_time"][1]:
-                    min = i["r_time"]
-                    break
+        # if res == "<Response [200]>":
+        #     ii = 6
+        # else:
+        #     now = datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}","%Y/%m/%d %H:%M") - timedelta(hours=15)
+        #     hour, min = now.hour, now.minute
+        #     for i in times:
+        #         if min >= i["b_time"][0] and min < i["b_time"][1]:
+        #             min = i["r_time"]
+        #             break
 
-            if hour < 10:
-                hour = f"0{hour}"
+        #     if hour < 10:
+        #         hour = f"0{hour}"
 
-            ii += 1
+        #     ii += 1
 
     backgroud = Image.open(BASE_DIR,"templates","satellite_mazandaran.png").convert("RGBA")
     draw = ImageDraw.Draw(backgroud)
