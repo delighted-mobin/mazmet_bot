@@ -219,15 +219,27 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
     else:
         pass
 
-    while(ii <= 5):
-        async with httpx.AsyncClient() as client:
-            res = await client.get(f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
-            resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
-            res = await client.get(link[0], headers=headers, timeout=20)
-            resp = await client.get(link[1], headers=headers, timeout=20)
+    session = requests.session()
+    session.headers.update(headers)
+    res = session.get(f"https://meteologix.com/cy/satellite/mazandaran/satellite-hd-15min/20261203-2330z.html", headers=headers, timeout=20)
+    resp = session.get(f"https://img5.meteologix.com/images/data/cache/sat/sat_2026_12_03_23_30_15569_125.jpg", headers=headers, timeout=20)
 
-            res = str(resp)
-        ii = 7
+    # async with httpx.AsyncClient() as client:
+    #     res = await client.get(f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
+    #     resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
+    #     res = await client.get(link[0], headers=headers, timeout=20)
+    #     resp = await client.get(link[1], headers=headers, timeout=20)
+
+    #     res = str(resp)
+
+    # while(ii <= 5):
+        # async with httpx.AsyncClient() as client:
+        #     res = await client.get(f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
+        #     resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
+        #     res = await client.get(link[0], headers=headers, timeout=20)
+        #     resp = await client.get(link[1], headers=headers, timeout=20)
+
+
         # if res == "<Response [200]>":
         #     ii = 6
         # else:
