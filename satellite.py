@@ -112,12 +112,12 @@ async def do_lighting(datetime:datetime):
     if hour < 10:
         hour = f"0{hour}"
 
+    import time
     while(ii <= 5):
         async with httpx.AsyncClient() as client:
-            print(f"https://meteologix.com/cy/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html")
-            print(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png")
             res = await client.get(f"https://meteologix.com/cy/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", timeout=20, headers=headers)
-            resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png", headers=headers)
+            time.sleep(1)
+            resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
 
             res = str(resp)
             if res == "<Response [200]>":
