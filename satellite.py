@@ -111,6 +111,8 @@ async def do_lighting(datetime:datetime):
 
     while(ii <= 5):
         async with httpx.AsyncClient() as client:
+            print(f"https://meteologix.com/cy/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html")
+            print(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png")
             res = await client.get(f"https://meteologix.com/cy/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", timeout=20, headers=headers)
             resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png", headers=headers)
 
@@ -148,3 +150,116 @@ async def do_lighting(datetime:datetime):
     backgroud.alpha_composite(overlay, (0, 0))
 
     return backgroud
+
+async def do_satellit(mode, times, tafkik):
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/158.0.0.0 Safari/537.36"
+        ),
+
+        "Accept": (
+            "image/avif,image/webp,image/apng,image/svg+xml,"
+            "image/*,*/*;q=0.8"
+        ),
+
+        "Accept-Language": "en-US,en;q=0.9,fa;q=0.8,ar;q=0.7",
+
+        "Referer": "https://meteologix.com/",
+
+        "Sec-CH-UA": (
+            '"Chromium";v="158", "Not.A/Brand";v="24", '
+            '"Google Chrome";v="158"'
+        ),
+
+        "Sec-CH-UA-Mobile": "?0",
+
+        "Sec-CH-UA-Platform": '"Windows"',
+
+        "Sec-Fetch-Dest": "image",
+
+        "Sec-Fetch-Mode": "no-cors",
+
+        "Sec-Fetch-Site": "same-site",
+
+        "Priority": "i",
+    }
+
+    resp = None
+    res = "ok"
+    ii = 0
+    link = ["",""]
+
+    now = datetime.datetime.now() - timedelta(hours=3, minutes=45)
+    hour,min = now.hour, now.minute
+
+    # limits = [
+    #     {"b_time": [0,15], "r_time": "00"},
+    #     {"b_time": [15,30], "r_time": "15"},
+    #     {"b_time": [30,45], "r_time": "30"},
+    #     {"b_time": [45,60], "r_time": "45"},
+    # ]
+
+    for i in times:
+        if min >= i["b_time"][0] and min < i["b_time"][1]:
+            min = i["r_time"]
+            break
+
+    if hour < 10:
+        hour = f"0{hour}"
+
+    if mode == "HD-15":
+        link[0] = f"https://meteologix.com/cy/satellite/mazandaran/satellite-hd-15min/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
+        link[1] = f"https://img5.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_125.jpg"
+    else:
+        pass
+
+    while(ii <= 5):
+        async with httpx.AsyncClient() as client:
+            res = client.get(link[0], headers=headers, timeout=20)
+            resp = client.get(link[1], headers=headers, timeout=20)
+
+            res = str(resp)
+        if res == "<Response [200]>":
+            ii = 6
+        else:
+            now = datetime.datetime.now() - timedelta(hours=4)
+            hour, min = now.hour, now.min
+            for i in times:
+                if min > i["b_time"][0] and min < i["b_time"][1]:
+                    min = i["r_time"]
+                    break
+
+            if hour < 10:
+                hour = f"0{hour}"
+
+            ii += 1
+
+    backgroud = Image.open(BASE_DIR,"templates","satellite_mazandaran.png").convert("RGBA")
+    draw = ImageDraw.Draw(backgroud)
+
+    draw_centered_text(
+        draw=draw,
+        position=(744,640),
+        text=fa(f"Run {now.year}/{now.month}/{now.day} {hour}:{min} UTC"),
+        font=load_font(15),
+        fill="#10131A",
+        anchor="rm"
+    )
+
+    draw_centered_text(
+        draw=draw,
+        position=(14,640),
+        text=fa(f"ماهواره HD - آپدیت 15 دقیقه"),
+        font=load_font(20),
+        fill="#10131A",
+        anchor="lm"
+    )
+
+    overlay = Image.open(BytesIO(resp.content)).convert("RGBA")
+    new = Image.new(mode="RGBA", size=(760,760)).convert("RGBA")
+    new.alpha_composite(overlay, (0,0))
+    new.alpha_composite(backgroud, (0,0))
+
+    return new
