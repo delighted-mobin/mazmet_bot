@@ -115,8 +115,8 @@ async def do_lighting(datetime:datetime):
 
     client = requests.session()
     client.headers.update(headers)
-    res = client.get(f"https://meteologix.com/lightning/kohgiluyeh-and-buyer-ahmad/20261203-1740z.html", headers=headers, timeout=20)
-    resp = client.get(f"https://img6.meteologix.com/images/data/cache/blitze/blitze_2026_12_03_15565_1735.png",timeout=20, headers=headers)
+    res = client.get(f"https://meteologix.com/lightning/kohgiluyeh-and-buyer-ahmad/20261203-1740z.html", timeout=20)
+    resp = client.get(f"https://img6.meteologix.com/images/data/cache/blitze/blitze_2026_12_03_15565_1735.png", headers=headers, timeout=20)
 
 
 
