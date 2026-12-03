@@ -113,11 +113,37 @@ async def do_lighting(datetime:datetime):
         hour = f"0{hour}"
 
 
-    client = requests.session()
-    client.headers.update(headers)
-    res = client.get(f"https://meteologix.com/lightning/kohgiluyeh-and-buyer-ahmad/20261203-1740z.html", timeout=20)
-    resp = client.get(f"https://img6.meteologix.com/images/data/cache/blitze/blitze_2026_12_03_15565_1735.png", headers=headers, timeout=20)
-
+    while(ii <= 5):
+        client = requests.session()
+        client.headers.update(headers)
+        res = client.get(f"https://meteologix.com/lightning/kohgiluyeh-and-buyer-ahmad/20261203-1740z.html", timeout=20)
+        resp = client.get(f"https://img6.meteologix.com/images/data/cache/blitze/blitze_2026_12_03_15565_1735.png", headers=headers, timeout=20)
+        
+        res = str(resp)
+        print(res)
+        if res == "<Response [200]>":
+            ii = 6
+        else:
+            now = datetime.datetime.now() - timedelta(minutes=5)
+            hour, min = now.hour, now.min
+            if min >= 10:
+                min = str(min)
+                if int(min[1:]) >= 0 and int(min[1:]) < 5:
+                    min = int(min) - int(min[1:])
+                elif int(min[1:]) >= 5 and int(min[1:]) <= 9:
+                    min = int(min) - (int(min[1:]) - 5)
+            else:
+                min = str(min)
+                if int(min) >= 0 and int(min) < 5:
+                    min = int(min) - int(min)
+                elif int(min) >= 5 and int(min) <= 9:
+                    min = int(min) - (int(min) - 5)
+            
+                min = f"0{min}"
+    
+            if hour < 10:
+                hour = f"0{hour}"
+            ii += 1
 
 
     # import time
