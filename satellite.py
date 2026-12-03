@@ -227,6 +227,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
             resp = await client.get(link[1], headers=headers, timeout=20)
 
             res = str(resp)
+        ii = 7
         # if res == "<Response [200]>":
         #     ii = 6
         # else:
