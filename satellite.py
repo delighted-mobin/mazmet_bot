@@ -108,6 +108,9 @@ async def do_lighting(datetime:datetime):
             min = int(min) - (int(min) - 5)
     
         min = f"0{min}"
+        
+    if hour < 10:
+        hour = f"0{hour}"
 
     while(ii <= 5):
         async with httpx.AsyncClient() as client:
