@@ -153,7 +153,7 @@ async def do_lighting(datetime:datetime):
 
     return backgroud
 
-async def do_satellit(mode, times, tafkik):
+async def do_satellit(mode, times, tafkik, datetime):
     headers = {
         "User-Agent": (
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -192,8 +192,9 @@ async def do_satellit(mode, times, tafkik):
     res = "ok"
     ii = 0
     link = ["",""]
+    description = ""
 
-    now = datetime.datetime.now() - timedelta(hours=3, minutes=45)
+    now = datetime.now() - timedelta(minutes=2)
     hour,min = now.hour, now.minute
 
     # limits = [
@@ -214,6 +215,7 @@ async def do_satellit(mode, times, tafkik):
     if mode == "HD-15":
         link[0] = f"https://meteologix.com/cy/satellite/mazandaran/satellite-hd-15min/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
         link[1] = f"https://img5.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_125.jpg"
+        description = fa("ماهواره HD - آپدیت هر ")+fa_num("15")+fa("دقیقه")
     else:
         pass
 
@@ -226,10 +228,10 @@ async def do_satellit(mode, times, tafkik):
         if res == "<Response [200]>":
             ii = 6
         else:
-            now = datetime.datetime.now() - timedelta(hours=4)
+            now = datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}","%Y/%m/%d %H:%M") - timedelta(hours=15)
             hour, min = now.hour, now.min
             for i in times:
-                if min > i["b_time"][0] and min < i["b_time"][1]:
+                if min >= i["b_time"][0] and min < i["b_time"][1]:
                     min = i["r_time"]
                     break
 
@@ -253,7 +255,7 @@ async def do_satellit(mode, times, tafkik):
     draw_centered_text(
         draw=draw,
         position=(14,640),
-        text=fa(f"ماهواره HD - آپدیت 15 دقیقه"),
+        text=description,
         font=load_font(20),
         fill="#10131A",
         anchor="lm"

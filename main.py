@@ -500,26 +500,37 @@ async def webhook(request: Request):
                 })
             case t if "satellite" in t:
                 j = t[10:]
+                now = datetime.datetime.now() + timedelta(hours=7)
+                img = None
 
                 match j:
                     case "lighting":
-                        now = datetime.datetime.now() + timedelta(hours=7)
                         img = await satellite.do_lighting(now)
-                        buffer = BytesIO()
-                        img.save(buffer, format="PNG")
-                        buffer.seek(0)
-                        url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
-    
-                        async with httpx.AsyncClient() as client:
-                            response = await client.post(
-                                url,
-                                data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
-                                "parse_mode": "HTML"
-                                },
-                                files={
-                                    "photo": ("report.png", buffer, "image/png")
-                                }
-                            )
+                    case "HD-15":
+                        times = [
+                            {"b_time": [0,15], "r_time": "00"},
+                            {"b_time": [15,30], "r_time": "15"},
+                            {"b_time": [30,45], "r_time": "30"},
+                            {"b_time": [45,60], "r_time": "45"},
+                        ]
+                        img = await satellite.do_satellit("HD-15", times, True, now)
+                                        
+                if img != None:
+                    buffer = BytesIO()
+                    img.save(buffer, format="PNG")
+                    buffer.seek(0)
+                    url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
+
+                    async with httpx.AsyncClient() as client:
+                        response = await client.post(
+                            url,
+                            data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
+                            "parse_mode": "HTML"
+                            },
+                            files={
+                                "photo": ("report.png", buffer, "image/png")
+                            }
+                        )
             case "back_3":
                 await edit_message(data={
                     "chat_id": callback.chat_id,
