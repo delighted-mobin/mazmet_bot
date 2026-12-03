@@ -68,7 +68,7 @@ async def do_lighting(datetime:datetime):
 
         "Accept-Language": "en-US,en;q=0.9,fa;q=0.8,ar;q=0.7",
 
-        "Referer": "https://kachelmannwetter.com",
+        "Referer": "https://meteologix.com/",
 
         "Sec-CH-UA": (
             '"Chromium";v="158", "Not.A/Brand";v="24", '
@@ -115,8 +115,8 @@ async def do_lighting(datetime:datetime):
     import time
     while(ii <= 5):
         async with httpx.AsyncClient() as client:
-            res = await client.get(f"https://kachelmannwetter.com/de/blitze/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
-            resp = await client.get(f"https://img3.kachelmannwetter.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15571_{hour}{min}.png",timeout=20, headers=headers)
+            res = await client.get(f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
+            resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
             i = 6
             
             # res = str(resp)
