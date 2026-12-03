@@ -85,8 +85,48 @@ async def do_lighting(datetime:datetime):
 
         "Sec-Fetch-Site": "same-site",
 
-        "Priority": "i",
+        "Priority": "i"
     }
+
+    header2 = {
+
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/158.0.0.0 Safari/537.36"
+        ),
+
+        "Accept": (
+            "image/avif,image/webp,image/apng,image/svg+xml,"
+            "image/*,*/*;q=0.8"
+        ),
+
+        "Accept-Language": "en-US,en;q=0.9,fa;q=0.8,ar;q=0.7",
+
+        "Accept-Encoding": "gzip, deflate, br",
+
+        "Referer": (
+            "https://meteologix.com/lightning/"
+            "kohgiluyeh-and-buyer-ahmad/20261203-1735z.html"
+        ),
+
+        "Cache-Control": "max-age=0",
+
+        "Sec-CH-UA": (
+            '"Chromium";v="158", "Not.A/Brand";v="24", '
+            '"Google Chrome";v="158"'
+        ),
+
+        "Sec-CH-UA-Mobile": "?0",
+        "Sec-CH-UA-Platform": '"Windows"',
+
+        "Sec-Fetch-Dest": "image",
+        "Sec-Fetch-Mode": "no-cors",
+        "Sec-Fetch-Site": "same-site",
+
+        "Priority": "u=0, i"
+    }
+
 
     resp = None
     res = "ok"
@@ -112,70 +152,11 @@ async def do_lighting(datetime:datetime):
     if hour < 10:
         hour = f"0{hour}"
 
-
-    # client = requests.session()
-    # client.headers.update(headers)
-    # res = client.get(f"https://meteologix.com/lightning/kohgiluyeh-and-buyer-ahmad/20261203-1735z.html", timeout=20, headers=headers)
-    # resp = client.get(f"https://img6.meteologix.com/images/data/cache/blitze/blitze_2026_12_03_15565_1735.png", headers=headers, timeout=20)
-
-    page_url = "https://meteologix.com/lightning/kohgiluyeh-and-buyer-ahmad/20261203-1735z.html"
-
-    image_url = "https://img6.meteologix.com/images/data/cache/blitze/blitze_2026_12_03_15565_1735.png"
-
-    with httpx.Client(
-        follow_redirects=True,
-        timeout=30
-    ) as client:
-
-        page = client.get(
-            page_url,
-            headers={
-                "User-Agent": "Mozilla/5.0"
-            }
-        )
-
-        print("PAGE STATUS:", page.status_code)
-        print("PAGE COOKIES:", client.cookies)
-        print("PAGE SET-COOKIE:", page.headers.get_list("set-cookie"))
-
-        response = client.get(
-            image_url,
-            headers={
-                "User-Agent": "Mozilla/5.0",
-                "Referer": page_url,
-                "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8"
-            }
-        )
-
-        print("\nIMAGE STATUS:", response.status_code)
-        print("CONTENT TYPE:", response.headers.get("content-type"))
-        print("CONTENT LENGTH:", len(response.content))
-        print("SERVER:", response.headers.get("server"))
-        print("CACHE:", response.headers.get("cache-control"))
-        print("REDIRECTS:", [str(r.url) for r in response.history])
-        print("FINAL URL:", response.url)
-        print("PNG SIGNATURE:", response.content[:8])
-        print("RESPONSE BODY:", response.text[:500]
-            if "text" in response.headers.get("content-type", "")
-            else "Binary response")
-
-
-
-    # import time
-    # while(ii <= 5):
-    #     async with httpx.AsyncClient() as client:
-    #         res = await client.get(f"https://meteologix.com/lightning/markazi/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
-    #         res = await client.get(f"https://meteologix.com/lightning/markazi/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
-    #         res = await client.get(f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
-
-
-    #         resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
-    #         i = 6
-            
-    #         # res = str(resp)
-    #         # if res == "<Response [200]>":
-    #         #     ii = 6
-    #         # else: ii += 1
+    while(ii <= 5):
+        async with httpx.AsyncClient() as client:
+            header2["Referer"] = f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
+            res = await client.get(f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
+            resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=header2)
 
 
     TEMPLATE_PATH = os.path.join(BASE_DIR, "templates", "lighting_mazandaran.png")
