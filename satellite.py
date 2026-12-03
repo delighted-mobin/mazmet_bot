@@ -124,7 +124,7 @@ async def do_lighting(datetime:datetime):
         if res == "<Response [200]>":
             ii = 6
         else:
-            now = datetime.datetime.now() - timedelta(minutes=5)
+            now = datetime.now() - timedelta(minutes=5)
             hour, min = now.hour, now.min
             if min >= 10:
                 min = str(min)
