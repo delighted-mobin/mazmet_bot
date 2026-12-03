@@ -68,7 +68,7 @@ async def do_lighting(datetime:datetime):
 
         "Accept-Language": "en-US,en;q=0.9,fa;q=0.8,ar;q=0.7",
 
-        "Referer": "https://meteologix.com/",
+        "Referer": f"https://meteologix.com/lightning/kohgiluyeh-and-buyer-ahmad/20261203-1735z.html",
 
         "Sec-CH-UA": (
             '"Chromium";v="158", "Not.A/Brand";v="24", '
