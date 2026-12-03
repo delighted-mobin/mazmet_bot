@@ -68,7 +68,7 @@ async def do_lighting(datetime:datetime):
 
         "Accept-Language": "en-US,en;q=0.9,fa;q=0.8,ar;q=0.7",
 
-        "Referer": f"https://meteologix.com/lightning/kohgiluyeh-and-buyer-ahmad/20261203-1735z.html",
+        "Referer": "https://meteologix.com/",
 
         "Sec-CH-UA": (
             '"Chromium";v="158", "Not.A/Brand";v="24", '
@@ -113,10 +113,52 @@ async def do_lighting(datetime:datetime):
         hour = f"0{hour}"
 
 
-    client = requests.session()
-    client.headers.update(headers)
-    res = client.get(f"https://meteologix.com/lightning/kohgiluyeh-and-buyer-ahmad/20261203-1735z.html", timeout=20, headers=headers)
-    resp = client.get(f"https://img6.meteologix.com/images/data/cache/blitze/blitze_2026_12_03_15565_1735.png", headers=headers, timeout=20)
+    # client = requests.session()
+    # client.headers.update(headers)
+    # res = client.get(f"https://meteologix.com/lightning/kohgiluyeh-and-buyer-ahmad/20261203-1735z.html", timeout=20, headers=headers)
+    # resp = client.get(f"https://img6.meteologix.com/images/data/cache/blitze/blitze_2026_12_03_15565_1735.png", headers=headers, timeout=20)
+
+    page_url = "https://meteologix.com/lightning/kohgiluyeh-and-buyer-ahmad/20261203-1735z.html"
+
+    image_url = "https://img6.meteologix.com/images/data/cache/blitze/blitze_2026_12_03_15565_1735.png"
+
+    with httpx.Client(
+        follow_redirects=True,
+        timeout=30
+    ) as client:
+
+        page = client.get(
+            page_url,
+            headers={
+                "User-Agent": "Mozilla/5.0"
+            }
+        )
+
+        print("PAGE STATUS:", page.status_code)
+        print("PAGE COOKIES:", client.cookies)
+        print("PAGE SET-COOKIE:", page.headers.get_list("set-cookie"))
+
+        response = client.get(
+            image_url,
+            headers={
+                "User-Agent": "Mozilla/5.0",
+                "Referer": page_url,
+                "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8"
+            }
+        )
+
+        print("\nIMAGE STATUS:", response.status_code)
+        print("CONTENT TYPE:", response.headers.get("content-type"))
+        print("CONTENT LENGTH:", len(response.content))
+        print("SERVER:", response.headers.get("server"))
+        print("CACHE:", response.headers.get("cache-control"))
+        print("REDIRECTS:", [str(r.url) for r in response.history])
+        print("FINAL URL:", response.url)
+        print("PNG SIGNATURE:", response.content[:8])
+        print("RESPONSE BODY:", response.text[:500]
+            if "text" in response.headers.get("content-type", "")
+            else "Binary response")
+
 
 
     # import time
