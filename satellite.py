@@ -205,7 +205,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
     # ]
 
     for i in times:
-        if min >= i["b_time"][0] and min < i["b_time"][1]:
+        if int(min) >= i["b_time"][0] and int(min) < i["b_time"][1]:
             min = i["r_time"]
             break
 
@@ -231,7 +231,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
             now = datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}","%Y/%m/%d %H:%M") - timedelta(hours=15)
             hour, min = now.hour, now.min
             for i in times:
-                if min >= i["b_time"][0] and min < i["b_time"][1]:
+                if int(min) >= i["b_time"][0] and int(min) < i["b_time"][1]:
                     min = i["r_time"]
                     break
 
