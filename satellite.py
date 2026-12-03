@@ -124,6 +124,7 @@ async def do_lighting(datetime:datetime):
                 ii = 6
             else: ii += 1
 
+
     TEMPLATE_PATH = os.path.join(BASE_DIR, "templates", "lighting_mazandaran.png")
     backgroud = Image.open(TEMPLATE_PATH).convert("RGBA")
     draw = ImageDraw.Draw(backgroud)
