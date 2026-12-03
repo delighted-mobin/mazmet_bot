@@ -85,7 +85,7 @@ async def do_lighting(datetime:datetime):
 
         "Sec-Fetch-Site": "same-site",
 
-        "Priority": "i"
+        "Priority": "i",
     }
 
     resp = None
