@@ -514,7 +514,7 @@ async def webhook(request: Request):
                             {"b_time": [45,60], "r_time": "45"},
                         ]
                         img = await satellite.do_satellit("HD-15", times, True, now)
-                                        
+
                 if img != None:
                     buffer = BytesIO()
                     img.save(buffer, format="PNG")
@@ -738,6 +738,9 @@ async def webhook(request: Request):
             keyboard = [
                 [
                     {"text": "⚡️ رادار رعد و برق", "callback_data": "satellite_lighting", "style": "primary"}
+                ],
+                [
+                    {"text": "🌍 ماهواره HD-15", "callback_data": "satellite_HD-15", "style": "primary"}
                 ]
             ]
 
