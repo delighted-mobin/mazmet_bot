@@ -726,7 +726,7 @@ async def webhook(request: Request):
         case f if "تصاویر ماهواره ای" in f:
             keyboard = [
                 [
-                    {"text": "⚡️ رادار رعد و برق ⚡️", "callback_data": "satellite_lighting", "style": "primary"}
+                    {"text": "⚡️ رادار رعد و برق", "callback_data": "satellite_lighting", "style": "primary"}
                 ]
             ]
 
