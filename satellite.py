@@ -112,21 +112,29 @@ async def do_lighting(datetime:datetime):
     if hour < 10:
         hour = f"0{hour}"
 
-    import time
-    while(ii <= 5):
-        async with httpx.AsyncClient() as client:
-            res = await client.get(f"https://meteologix.com/lightning/markazi/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
-            res = await client.get(f"https://meteologix.com/lightning/markazi/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
-            res = await client.get(f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
+
+    client = requests.session()
+    client.headers.update(headers)
+    res = client.get(f"https://meteologix.com/lightning/kohgiluyeh-and-buyer-ahmad/20261203-1740z.html", headers=headers, timeout=20)
+    resp = client.get(f"https://img6.meteologix.com/images/data/cache/blitze/blitze_2026_12_03_15565_1735.png",timeout=20, headers=headers)
 
 
-            resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
-            i = 6
+
+    # import time
+    # while(ii <= 5):
+    #     async with httpx.AsyncClient() as client:
+    #         res = await client.get(f"https://meteologix.com/lightning/markazi/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
+    #         res = await client.get(f"https://meteologix.com/lightning/markazi/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
+    #         res = await client.get(f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
+
+
+    #         resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
+    #         i = 6
             
-            # res = str(resp)
-            # if res == "<Response [200]>":
-            #     ii = 6
-            # else: ii += 1
+    #         # res = str(resp)
+    #         # if res == "<Response [200]>":
+    #         #     ii = 6
+    #         # else: ii += 1
 
 
     TEMPLATE_PATH = os.path.join(BASE_DIR, "templates", "lighting_mazandaran.png")
