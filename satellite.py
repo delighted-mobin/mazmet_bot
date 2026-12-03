@@ -88,46 +88,6 @@ async def do_lighting(datetime:datetime):
         "Priority": "i",
     }
 
-    header2 = {
-
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/158.0.0.0 Safari/537.36"
-        ),
-
-        "Accept": (
-            "image/avif,image/webp,image/apng,image/svg+xml,"
-            "image/*,*/*;q=0.8"
-        ),
-
-        "Accept-Language": "en-US,en;q=0.9,fa;q=0.8,ar;q=0.7",
-
-        "Accept-Encoding": "gzip, deflate, br",
-
-        "Referer": (
-            "https://meteologix.com/lightning/"
-            "kohgiluyeh-and-buyer-ahmad/20261203-1735z.html"
-        ),
-
-        "Cache-Control": "max-age=0",
-
-        "Sec-CH-UA": (
-            '"Chromium";v="158", "Not.A/Brand";v="24", '
-            '"Google Chrome";v="158"'
-        ),
-
-        "Sec-CH-UA-Mobile": "?0",
-        "Sec-CH-UA-Platform": '"Windows"',
-
-        "Sec-Fetch-Dest": "image",
-        "Sec-Fetch-Mode": "no-cors",
-        "Sec-Fetch-Site": "same-site",
-
-        "Priority": "u=0, i"
-    }
-
-
     resp = None
     res = "ok"
     ii = 0
@@ -152,19 +112,16 @@ async def do_lighting(datetime:datetime):
     if hour < 10:
         hour = f"0{hour}"
 
-    session = requests.session()
-    client.headers.update(headers)
-    res = session.get(f"https://meteologix.com/cy/satellite/mazandaran/satellite-hd-15min/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
-    #resp = session.get(f"https://img5.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_125.jpg", headers=headers, timeout=20)
-    resp = session.get(f"https://img6.meteologix.com/images/data/cache/blitze/blitze_2026_12_03_15565_1735.png", headers=header2, timeout=20)
+    while(ii <= 5):
+        async with httpx.AsyncClient() as client:
+            res = session.get(f"https://meteologix.com/cy/satellite/mazandaran/satellite-hd-15min/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
+            res = await client.get(f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
+            resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
 
-
-    # while(ii <= 5):
-    #     async with httpx.AsyncClient() as client:
-    #         header2["Referer"] = f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
-    #         res = await client.get(f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
-    #         resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=header2)
-
+        if str(resp) == "<Response [200]>":
+            ii = 6
+        else:
+            ii += 1
 
     TEMPLATE_PATH = os.path.join(BASE_DIR, "templates", "lighting_mazandaran.png")
     backgroud = Image.open(TEMPLATE_PATH).convert("RGBA")
