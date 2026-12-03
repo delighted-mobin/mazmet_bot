@@ -205,7 +205,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
     # ]
 
     for i in times:
-        if int(min) >= i["b_time"][0] and int(min) < i["b_time"][1]:
+        if min >= i["b_time"][0] and min < i["b_time"][1]:
             min = i["r_time"]
             break
 
@@ -221,17 +221,17 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
 
     while(ii <= 5):
         async with httpx.AsyncClient() as client:
-            res = client.get(link[0], headers=headers, timeout=20)
-            resp = client.get(link[1], headers=headers, timeout=20)
+            res = await client.get(link[0], headers=headers, timeout=20)
+            resp = await client.get(link[1], headers=headers, timeout=20)
 
             res = str(resp)
         if res == "<Response [200]>":
             ii = 6
         else:
             now = datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}","%Y/%m/%d %H:%M") - timedelta(hours=15)
-            hour, min = now.hour, now.min
+            hour, min = now.hour, now.minute
             for i in times:
-                if int(min) >= i["b_time"][0] and int(min) < i["b_time"][1]:
+                if min >= i["b_time"][0] and min < i["b_time"][1]:
                     min = i["r_time"]
                     break
 
