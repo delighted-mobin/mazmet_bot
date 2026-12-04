@@ -215,7 +215,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
     if mode == "HD-15":
         link[0] = f"https://meteologix.com/cy/satellite/mazandaran/satellite-hd-15min/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
         link[1] = f"https://img5.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_125.jpg"
-        description = fa("ماهواره HD - آپدیت هر ")+fa_num("15")+fa("دقیقه")
+        description = "دقیقه "+fa_num(15)+fa("ماهواره HD - آپدیت هر ")
     else:
         pass
 
