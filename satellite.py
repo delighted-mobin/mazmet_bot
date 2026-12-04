@@ -281,4 +281,4 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
     new.alpha_composite(overlay, (0,0))
     new.alpha_composite(backgroud, (0,0))
 
-    return new
+    return backgroud
