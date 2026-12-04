@@ -255,7 +255,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
 
         #     ii += 1
 
-    backgroud = Image.open(BASE_DIR,"templates","satellite_mazandaran.png").convert("RGBA")
+    backgroud = Image.open(os.path.join(BASE_DIR,"templates","satellite_mazandaran.png")).convert("RGBA")
     draw = ImageDraw.Draw(backgroud)
 
     draw_centered_text(
