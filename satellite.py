@@ -261,7 +261,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
     draw_centered_text(
         draw=draw,
         position=(744,640),
-        text=fa(f"Run {now.year}/{now.month}/{now.day} {hour}:{min} UTC"),
+        text=description,
         font=load_font(15),
         fill="#10131A",
         anchor="rm"
@@ -270,7 +270,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
     draw_centered_text(
         draw=draw,
         position=(14,640),
-        text=description,
+        text=fa(f"Run {now.year}/{now.month}/{now.day} {hour}:{min} UTC"),
         font=load_font(20),
         fill="#10131A",
         anchor="lm"
