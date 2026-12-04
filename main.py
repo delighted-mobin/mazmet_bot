@@ -519,7 +519,7 @@ async def webhook(request: Request):
                     buffer = BytesIO()
                     img.save(buffer, format="PNG")
                     buffer.seek(0)
-                    url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
+                    url = f"https://api.telegram.org/bot{TOKEN}/sendDocument"
 
                     async with httpx.AsyncClient() as client:
                         response = await client.post(
@@ -528,7 +528,7 @@ async def webhook(request: Request):
                             "parse_mode": "HTML"
                             },
                             files={
-                                "photo": ("report.png", buffer, "image/png")
+                                "document": ("report.png", buffer, "image/png")
                             }
                         )
             case "back_3":
