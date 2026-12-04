@@ -222,8 +222,8 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
     session = requests.session()
     session.headers.update(headers)
     
-    res = session.get(link[0], headers=headers, timeout=20)
     resp = session.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
+    res = session.get(link[0], headers=headers, timeout=20)
     resp = session.get(link[1], headers=headers, timeout=20)
 
     # async with httpx.AsyncClient() as client:
