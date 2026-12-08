@@ -744,13 +744,9 @@ async def webhook(request: Request):
             keyboard = [
                 [
                     {"text": "⚡️ رادار رعد و برق", "callback_data": "satellite_lighting", "style": "primary"},
-                    {"text": "تفکیک", "callback_data": "satellite_lighting", "style": "primary"},
-                    {"text": "بدون تفکیک", "callback_data": "satellite_lighting", "style": "primary"},
                 ],
                 [
                     {"text": "🌍 ماهواره HD-15", "callback_data": "satellite_HD-15", "style": "primary"},
-                    {"text": "تفکیک", "callback_data": "satellite_HD-15", "style": "primary"},
-                    {"text": "بدون تفکیک", "callback_data": "satellite_HD-15_noline", "style": "primary"},
                 ]
             ]
 

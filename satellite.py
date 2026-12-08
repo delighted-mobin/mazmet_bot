@@ -283,5 +283,6 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
     new = Image.new(mode="RGBA", size=(760,760)).convert("RGBA")
     new.alpha_composite(overlay, (0,0))
     new.alpha_composite(backgroud, (0,0))
+    new.resize((760,666))
 
     return new
