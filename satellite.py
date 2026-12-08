@@ -284,4 +284,5 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
     new.alpha_composite(overlay, (0,0))
     new.alpha_composite(backgroud, (0,0))
 
-    return new,now
+    now_caption = datetime.datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}","%Y/%m/%d %H:%M")
+    return new,now_caption
