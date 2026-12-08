@@ -500,7 +500,7 @@ async def webhook(request: Request):
                 })
             case t if "satellite" in t:
                 j = t[10:]
-                now = datetime.datetime.now() + timedelta(hours=7)
+                now:datetime = datetime.datetime.now() + timedelta(hours=7)
                 img = None
                 caption = [[],[]]
 
@@ -517,7 +517,7 @@ async def webhook(request: Request):
                             {"b_time": [45,60], "r_time": "45"},
                         ]
                         img = await satellite.do_satellit("HD-15", times, True, now)
-                        now = img[1] + timedelta(hours=3, minutes=30)
+                        now:datetime = img[1] + timedelta(hours=3, minutes=30)
                         now = img[1].strftime("%Y/%m/%d %H:%M")
                         caption[0] = f"ماهواره HD فعلی - مازندران\n🗓 {now}\n@mazmet_bot"
                         caption[1] = f"satellite_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
