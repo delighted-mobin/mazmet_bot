@@ -517,12 +517,14 @@ async def webhook(request: Request):
                             {"b_time": [45,60], "r_time": "45"},
                         ]
                         img = await satellite.do_satellit("HD-15", times, True, now)
-                        caption[0] = "ماهواره HD فعلی - مازندران\n@mazmet_bot"
+                        now = img[1] + timedelta(hours=3, minutes=30)
+                        now = img[1].strftime("%Y/%m/%d %H:%M")
+                        caption[0] = f"ماهواره HD فعلی - مازندران\n🗓 {now}\n@mazmet_bot"
                         caption[1] = f"satellite_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
                 
-                if img != None:
+                if img[0] != None:
                     buffer = BytesIO()
-                    img.save(buffer, format="PNG")
+                    img[0].save(buffer, format="PNG")
                     buffer.seek(0)
                     url = f"https://api.telegram.org/bot{TOKEN}/sendDocument"
 
