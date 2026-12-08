@@ -263,7 +263,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
 
     draw_centered_text(
         draw=draw,
-        position=(744,640),
+        position=(735,415),
         text=description,
         font=load_font(15),
         fill="#10131A",
@@ -272,7 +272,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
 
     draw_centered_text(
         draw=draw,
-        position=(14,640),
+        position=(26,417),
         text=fa(f"Run {now.year}/{now.month}/{now.day} {hour}:{min} UTC"),
         font=load_font(20),
         fill="#10131A",
@@ -283,6 +283,5 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
     new = Image.new(mode="RGBA", size=(760,760)).convert("RGBA")
     new.alpha_composite(overlay, (0,0))
     new.alpha_composite(backgroud, (0,0))
-    new = new.resize(box=(0,0,760,660))
 
     return new
