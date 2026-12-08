@@ -507,9 +507,12 @@ async def webhook(request: Request):
 
                 match j:
                     case "lighting":
-                        img = await satellite.do_lighting(now)
-                        caption[0] = "رادار رعد و برق فعلی - مازندران"
                         caption[1] = f"lighting_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
+                        
+                        img = await satellite.do_lighting(now)
+                        now2:datetime = img[1] + timedelta(hours=3,minutes=30)
+                        now2 = now2.strftime("%H:%M")
+                        caption[0] = f"رادار رعد و برق فعلی - مازندران\n🗓 {jnow.year}/{jnow.month}/{jnow.day} {now2}"
                     case "HD-15":
                         times = [
                             {"b_time": [0,15], "r_time": "00"},
