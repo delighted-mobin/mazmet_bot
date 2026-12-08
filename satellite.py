@@ -151,7 +151,8 @@ async def do_lighting(datetime:datetime):
 
     backgroud.alpha_composite(overlay, (0, 0))
 
-    return backgroud
+    now_caption = dt.datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}","%Y/%m/%d %H:%M")
+    return backgroud, now_caption
 
 async def do_satellit(mode, times, tafkik, datetime:datetime):
     headers = {
