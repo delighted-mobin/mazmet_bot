@@ -3,7 +3,7 @@ import arabic_reshaper
 from bidi.algorithm import get_display
 import jdatetime
 from datetime import timedelta
-import datetime
+import datetime as dt,datetime
 import os
 import requests
 import httpx
@@ -283,6 +283,6 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
     new = Image.new(mode="RGBA", size=(760,760)).convert("RGBA")
     new.alpha_composite(overlay, (0,0))
     new.alpha_composite(backgroud, (0,0))
-
-    now_caption = datetime.datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}","%Y/%m/%d %H:%M")
+    
+    now_caption = dt.datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}","%Y/%m/%d %H:%M")
     return new,now_caption
