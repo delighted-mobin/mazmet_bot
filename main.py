@@ -502,12 +502,13 @@ async def webhook(request: Request):
                 j = t[10:]
                 now = datetime.datetime.now() + timedelta(hours=7)
                 img = None
-                caption = ""
+                caption = [[],[]]
 
                 match j:
                     case "lighting":
                         img = await satellite.do_lighting(now)
-                        caption = "رادار رعد و برق فعلی - مازندران\n@mazmet_bot"
+                        caption[0] = "رادار رعد و برق فعلی - مازندران\n@mazmet_bot"
+                        caption[1] = f"lighting_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
                     case "HD-15":
                         times = [
                             {"b_time": [0,15], "r_time": "00"},
@@ -516,23 +517,24 @@ async def webhook(request: Request):
                             {"b_time": [45,60], "r_time": "45"},
                         ]
                         img = await satellite.do_satellit("HD-15", times, True, now)
-                        caption = "ماهواره HD فعلی - مازندران\n@mazmet_bot"
+                        caption[0] = "ماهواره HD فعلی - مازندران\n@mazmet_bot"
+                        caption[1] = f"satellite_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
                 
                 if img != None:
                     buffer = BytesIO()
                     img.save(buffer, format="PNG")
                     buffer.seek(0)
-                    url = f"https://api.telegram.org/bot{TOKEN}/sendDocument"
+                    url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
 
                     async with httpx.AsyncClient() as client:
                         response = await client.post(
                             url,
                             data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
                             "parse_mode": "HTML",
-                            "caption": caption
+                            "caption": caption[0]
                             },
                             files={
-                                "document": ("report.png", buffer, "image/png")
+                                "photo": (f"{caption[1]}.png", buffer, "image/png")
                             }
                         )
             case "back_3":
