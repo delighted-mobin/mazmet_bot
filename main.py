@@ -502,10 +502,12 @@ async def webhook(request: Request):
                 j = t[10:]
                 now = datetime.datetime.now() + timedelta(hours=7)
                 img = None
+                caption = ""
 
                 match j:
                     case "lighting":
                         img = await satellite.do_lighting(now)
+                        caption = "رادار رعد و برق فعلی - مازندران\n@mazmet_bot"
                     case "HD-15":
                         times = [
                             {"b_time": [0,15], "r_time": "00"},
@@ -514,7 +516,8 @@ async def webhook(request: Request):
                             {"b_time": [45,60], "r_time": "45"},
                         ]
                         img = await satellite.do_satellit("HD-15", times, True, now)
-
+                        caption = "ماهواره HD فعلی - مازندران\n@mazmet_bot"
+                
                 if img != None:
                     buffer = BytesIO()
                     img.save(buffer, format="PNG")
@@ -525,7 +528,8 @@ async def webhook(request: Request):
                         response = await client.post(
                             url,
                             data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
-                            "parse_mode": "HTML"
+                            "parse_mode": "HTML",
+                            "caption": caption
                             },
                             files={
                                 "document": ("report.png", buffer, "image/png")
