@@ -90,7 +90,7 @@ async def do_lighting(datetime:datetime):
 
     resp = None
     res = "ok"
-    ii = 0
+    ii = 5
     now:datetime = datetime.now()
     hour,min = now.hour, now.minute
 
@@ -112,16 +112,16 @@ async def do_lighting(datetime:datetime):
     if hour < 10:
         hour = f"0{hour}"
 
-    while(ii <= 5):
+    while(ii <= 25):
         async with httpx.AsyncClient() as client:
             res = await client.get(f"https://meteologix.com/cy/satellite/mazandaran/satellite-hd-15min/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
             #res = await client.get(f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
             resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
 
         if str(resp) == "<Response [200]>":
-            ii = 6
+            ii = 26
         else:
-            now = datetime.now() - timedelta(minutes=5)
+            now = datetime.now() - timedelta(minutes=ii)
             hour, minute = now.hour, now.minute
 
             if min >= 10:
@@ -142,7 +142,7 @@ async def do_lighting(datetime:datetime):
             if hour < 10:
                 hour = f"0{hour}"
 
-            ii += 1
+            ii += 5
 
     TEMPLATE_PATH = os.path.join(BASE_DIR, "templates", "lighting_mazandaran.png")
     backgroud = Image.open(TEMPLATE_PATH).convert("RGBA")
