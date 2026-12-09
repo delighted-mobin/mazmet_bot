@@ -228,6 +228,9 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
         resp = session.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
         resp = session.get(link[1], headers=headers, timeout=20)
 
+        print(resp)
+        print(f"{hour} {min}")
+
         if str(resp) == "<Response [200]>":
             ii = 126
         else:
@@ -242,6 +245,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
             if hour < 10:
                 hour = f"0{hour}"
 
+            print(f"{hour} {min}")
             ii += 15
 
     # async with httpx.AsyncClient() as client:
