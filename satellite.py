@@ -229,6 +229,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
         resp = session.get(link[1], headers=headers, timeout=20)
 
         print(f"{hour}:{min}")
+        print(resp)
         if str(resp) == "<Response [200]>":
             ii = 6
         else:
