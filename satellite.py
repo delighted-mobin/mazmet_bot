@@ -205,6 +205,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
     #     {"b_time": [45,60], "r_time": "45"},
     # ]
 
+
     for i in times:
         if min >= i["b_time"][0] and min < i["b_time"][1]:
             min = i["r_time"]
