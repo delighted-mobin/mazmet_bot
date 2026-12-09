@@ -91,7 +91,7 @@ async def do_lighting(datetime:datetime):
     resp = None
     res = "ok"
     ii = 0
-    now:datetime = datetime.now() - timedelta(minutes=5)
+    now:datetime = datetime.now()
     hour,min = now.hour, now.minute
 
     if min >= 10:
@@ -121,6 +121,27 @@ async def do_lighting(datetime:datetime):
         if str(resp) == "<Response [200]>":
             ii = 6
         else:
+            now = datetime.now() - timedelta(minutes=5)
+            hour, minute = now.hour, now.minute
+
+            if min >= 10:
+                min = str(min)
+                if int(min[1:]) >= 0 and int(min[1:]) < 5:
+                    min = int(min) - int(min[1:])
+                elif int(min[1:]) >= 5 and int(min[1:]) <= 9:
+                    min = int(min) - (int(min[1:]) - 5)
+            else:
+                min = str(min)
+                if int(min) >= 0 and int(min) < 5:
+                    min = int(min) - int(min)
+                elif int(min) >= 5 and int(min) <= 9:
+                    min = int(min) - (int(min) - 5)
+            
+                min = f"0{min}"
+                
+            if hour < 10:
+                hour = f"0{hour}"
+
             ii += 1
 
     TEMPLATE_PATH = os.path.join(BASE_DIR, "templates", "lighting_mazandaran.png")
