@@ -195,8 +195,11 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
     link = ["",""]
     description = ""
 
+    global now
+    global hour, min
     now:datetime = datetime.now()
-    hour,min = now.hour, now.minute
+    hour = now.hour
+    min = now.minute
 
     # limits = [
     #     {"b_time": [0,15], "r_time": "00"},
@@ -233,7 +236,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
         if str(resp) == "<Response [200]>":
             ii = 6
         else:
-            now = dt.datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}", "%Y/%m/%d %H:%M") - timedelta(minutes=15)
+            now:datetime = dt.datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}", "%Y/%m/%d %H:%M") - timedelta(minutes=15)
             hour, min = now.hour, now.minute
 
             for i in times:
