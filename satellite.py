@@ -220,36 +220,34 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
     else:
         pass
 
-    _now = now
-    while(ii <= 5):
-        _hour, _min = _now.hour, _now.minute
 
+    now = dt.datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}", "%Y/%m/%d %H:%M")
+    while(ii <= 5):
         session = requests.session()
         session.headers.update(headers)
-
+        
         res = session.get(link[0], headers=headers, timeout=20)
-        resp = session.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{_now.strftime("%Y_%m_%d")}_15569_{_hour}{_min}.png",timeout=20, headers=headers)
+        resp = session.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
         resp = session.get(link[1], headers=headers, timeout=20)
 
-        print(f"{_hour}:{_min}")
-        print(resp)
+        print(f"{hour} {min}")
         if str(resp) == "<Response [200]>":
             ii = 6
         else:
-            _now = dt.datetime.strptime(f"{_now.year}/{_now.month}/{_now.day} {_hour}:{_min}", "%Y/%m/%d %H:%M") - timedelta(minutes=15)
-            _hour, _min = _now.hour, _now.minute
-            
+            now = dt.datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}", "%Y/%m/%d %H:%M") - timedelta(minutes=15)
+            hour, min = now.hour, now.minute
+
             for i in times:
-                if _min >= i["b_time"][0] and _min < i["b_time"][1]:
-                    _min = i["r_time"]
+                if min >= i["b_time"][0] and min < i["b_time"][1]:
+                    min = i["r_time"]
                     break
         
-            if _hour < 10:
-                _hour = f"0{_hour}"
+            if hour < 10:
+                hour = f"0{hour}"
 
-            link[0] = f"https://meteologix.com/cy/satellite/mazandaran/satellite-hd-15min/{_now.strftime("%Y%m%d")}-{_hour}{_min}z.html"
-            link[1] = f"https://img5.meteologix.com/images/data/cache/sat/sat_{_now.strftime("%Y_%m_%d")}_{_hour}_{_min}_15569_125.jpg"
-
+            link[0] = f"https://meteologix.com/cy/satellite/mazandaran/satellite-hd-15min/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
+            link[1] = f"https://img5.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_125.jpg"
+            print(f"{hour} {min}")
             ii += 1
 
     # async with httpx.AsyncClient() as client:
