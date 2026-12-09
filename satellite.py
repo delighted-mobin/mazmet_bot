@@ -112,7 +112,7 @@ async def do_lighting(datetime:datetime):
     if hour < 10:
         hour = f"0{hour}"
 
-    while(ii <= 25):
+    while(ii <= 5):
         async with httpx.AsyncClient() as client:
             res = await client.get(f"https://meteologix.com/cy/satellite/mazandaran/satellite-hd-15min/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
             #res = await client.get(f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
