@@ -122,7 +122,7 @@ async def do_lighting(datetime:datetime):
             ii = 26
         else:
             now = datetime.now() - timedelta(minutes=ii)
-            hour, minute = now.hour, now.minute
+            hour, min = now.hour, now.minute
 
             if min >= 10:
                 min = str(min)
