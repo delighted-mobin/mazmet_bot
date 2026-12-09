@@ -220,14 +220,15 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
     else:
         pass
 
+    session = requests.session()
+    session.headers.update(headers)
     while(ii <= 5):
-        session = requests.session()
-        session.headers.update(headers)
         
         res = session.get(link[0], headers=headers, timeout=20)
         resp = session.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
         resp = session.get(link[1], headers=headers, timeout=20)
 
+        print(f"{hour}:{min}")
         if str(resp) == "<Response [200]>":
             ii = 6
         else:
