@@ -240,6 +240,7 @@ async def webhook(request: Request):
             case "6_rain":
                 data = await get_data()
                 data.sort(key=lambda x:x["rain_6"], reverse=True)
+                
                 dt = jdatetime.datetime.now() + timedelta(hours=3, minutes=30)
                 date = dt.strftime("%Y/%m/%d")
                 time = dt.strftime("%H:%M")
