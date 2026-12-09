@@ -191,7 +191,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
 
     resp = None
     res = "ok"
-    ii = 15
+    ii = 5
     link = ["",""]
     description = ""
 
@@ -220,7 +220,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
     else:
         pass
 
-    while(ii < 75):
+    while(ii <= 5):
         session = requests.session()
         session.headers.update(headers)
         
@@ -228,13 +228,10 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
         resp = session.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
         resp = session.get(link[1], headers=headers, timeout=20)
 
-        print(resp)
-        print(f"{hour} {min}")
-
         if str(resp) == "<Response [200]>":
-            ii = 126
+            ii = 6
         else:
-            now = dt.datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}", "%Y/%m/%d %H:%M") - timedelta(minutes=ii)
+            now = dt.datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}", "%Y/%m/%d %H:%M") - timedelta(minutes=15)
             hour, min = now.hour, now.minute
 
             for i in times:
@@ -245,8 +242,10 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
             if hour < 10:
                 hour = f"0{hour}"
 
-            print(f"{hour} {min}")
-            ii += 15
+            link[0] = f"https://meteologix.com/cy/satellite/mazandaran/satellite-hd-15min/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
+            link[1] = f"https://img5.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_125.jpg"
+
+            ii += 1
 
     # async with httpx.AsyncClient() as client:
     #     res = await client.get(f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
