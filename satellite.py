@@ -122,7 +122,6 @@ async def do_lighting(datetime:datetime):
             ii = 6
         else:
             ii += 1
-            
 
     TEMPLATE_PATH = os.path.join(BASE_DIR, "templates", "lighting_mazandaran.png")
     backgroud = Image.open(TEMPLATE_PATH).convert("RGBA")
@@ -196,7 +195,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
     link = ["",""]
     description = ""
 
-    now:datetime = datetime.now() - timedelta(minutes=15)
+    now:datetime = datetime.now() - timedelta(minutes=16)
     hour,min = now.hour, now.minute
 
     # limits = [
