@@ -220,7 +220,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
     else:
         pass
 
-    while(ii < 125):
+    while(ii < 75):
         session = requests.session()
         session.headers.update(headers)
         
@@ -231,7 +231,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
         if str(resp) == "<Response [200]>":
             ii = 126
         else:
-            now = dt.datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}") - timedelta(minutes=ii)
+            now = dt.datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}", "%Y/%m/%d %H:%M") - timedelta(minutes=ii)
             hour, min = now.hour, now.minute
 
             for i in times:
