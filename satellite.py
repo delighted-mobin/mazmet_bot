@@ -191,11 +191,11 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
 
     resp = None
     res = "ok"
-    ii = 0
+    ii = 15
     link = ["",""]
     description = ""
 
-    now:datetime = datetime.now() - timedelta(minutes=16)
+    now:datetime = datetime.now()
     hour,min = now.hour, now.minute
 
     # limits = [
@@ -220,14 +220,30 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
     else:
         pass
 
-    session = requests.session()
-    session.headers.update(headers)
-    
-    res = session.get(link[0], headers=headers, timeout=20)
-    resp = session.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
-    resp = session.get(link[1], headers=headers, timeout=20)
+    while(ii < 125):
+        session = requests.session()
+        session.headers.update(headers)
+        
+        res = session.get(link[0], headers=headers, timeout=20)
+        resp = session.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
+        resp = session.get(link[1], headers=headers, timeout=20)
 
-    print(str(resp))
+        if str(resp) == "<Response [200]>":
+            ii = 126
+        else:
+            now = dt.datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}") - timedelta(minutes=ii)
+            hour, min = now.hour, now.minute
+
+            for i in times:
+                if min >= i["b_time"][0] and min < i["b_time"][1]:
+                    min = i["r_time"]
+                    break
+        
+            if hour < 10:
+                hour = f"0{hour}"
+
+            ii += 15
+
     # async with httpx.AsyncClient() as client:
     #     res = await client.get(f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
     #     resp = await client.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
