@@ -1,7 +1,7 @@
 import os
 import httpx
 import os
-import db as db
+import sql as sql
 import datetime 
 from datetime import timedelta
 import jdatetime
@@ -20,7 +20,7 @@ TELEGRAM_API = f"https://api.telegram.org/bot{TOKEN}"
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    await db.connect_db()
+    await sql.connect_db()
     app.state.http = httpx.AsyncClient(timeout=15)
     yield
     await app.state.http.aclose()
@@ -98,23 +98,23 @@ async def setWebhook(token, secret) -> list:
     except Exception as e:
         return str(e)
 
-async def get_status(msg):
-    try:
-        status = await db.get_status(eq="user_id", eq_value=int(msg.user.id))
-        if len(status) != 0:
-            return str(status[0].get("status","main"))
-        else:
-            if msg.user.id != 0:
-                await db.insert(data={
-                    "name": f'{msg.user.first_name} {msg.user.last_name}',
-                    "username": str(msg.user.username),
-                    "user_id": int(msg.user.id)
-                })
-                return "main"
-        return "none"
+# async def get_status(msg):
+#     try:
+#         status = await db.get_status(eq="user_id", eq_value=int(msg.user.id))
+#         if len(status) != 0:
+#             return str(status[0].get("status","main"))
+#         else:
+#             if msg.user.id != 0:
+#                 await db.insert(data={
+#                     "name": f'{msg.user.first_name} {msg.user.last_name}',
+#                     "username": str(msg.user.username),
+#                     "user_id": int(msg.user.id)
+#                 })
+#                 return "main"
+#         return "none"
 
-    except Exception as e:
-        return str(e)
+#     except Exception as e:
+#         return str(e)
 
 async def get_data() -> list:
     response = None
@@ -140,9 +140,6 @@ async def get_data() -> list:
             )
 
     return stations
-
-async def fix_database(args, user_id):
-    if "token" in args: await db.db.table("tokens").delete().eq("creator_id", int(user_id)).eq("token","NONE").execute()
 
 @app.get("/")
 async def index():
@@ -589,7 +586,6 @@ async def webhook(request: Request):
                     }
                 })
             case "back_1":
-                await db.set_status(eq="user_id", eq_value=int(callback.user.id), status="main")
                 await send_message_data(data={
                     "chat_id": callback.chat_id,
                     "text": (
@@ -612,7 +608,9 @@ async def webhook(request: Request):
                                 {"text": "📊 ایستگاه ها"}
                             ],
                             [
-                                {"text": "🗓 پیش بینی آب و هوا"}
+                                {"text": "🗓 پیش بینی آب و هوا"},
+                                {"text": "🗺 نقشه های پیش بینی"},
+                                {"text": "🛰 تصاویر ماهواره ای"}
                             ]
                         ],
                         "resize_keyboard": True
@@ -623,7 +621,7 @@ async def webhook(request: Request):
         return {"ok": True}
 
     if msg.text == "/start":
-        await db.set_status(eq="user_id", eq_value=int(msg.user.id), status="main")
+
         await send_message_data(data={
             "chat_id": msg.chat_id,
             "text": (
@@ -647,6 +645,7 @@ async def webhook(request: Request):
                     ],
                     [
                         {"text": "🛰 تصاویر ماهواره ای"},
+                        {"text": "🗺 نقشه های پیش بینی"},
                         {"text": "🗓 پیش بینی آب و هوا"}
                     ]
                 ],

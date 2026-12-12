@@ -280,6 +280,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime):
         anchor="lm"
     )
 
+
     overlay = Image.open(BytesIO(resp.content)).convert("RGBA")
     new = Image.new(mode="RGBA", size=(760,760)).convert("RGBA")
     new.alpha_composite(overlay, (0,0))
