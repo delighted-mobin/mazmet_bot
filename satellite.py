@@ -194,6 +194,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime, period):
     ii = 5
     link = ["",""]
     description = ""
+    path = ""
 
     now:datetime = datetime.now() - timedelta(minutes=period)
     hour,min = now.hour, now.minute
@@ -221,7 +222,8 @@ async def do_satellit(mode, times, tafkik, datetime:datetime, period):
     elif mode == "CT-15":
         link[0] = f"https://meteologix.com/cy/satellite/mazandaran/top-alert-15min/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
         link[1] = f"https://img5.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_126.jpg"
-        description = fa(" دقیقه ")+fa_num(15)+fa("آپدیت هر - ماهواره قله ابر")
+        description = fa(" دقیقه ")+fa_num(15)+fa("ماهواره قله ابر - آپدیت هر ")
+        path = "_cloudtop"
     else:
         pass
 
@@ -263,7 +265,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime, period):
 
         #     ii += 1
 
-    backgroud = Image.open(os.path.join(BASE_DIR,"templates","satellite_mazandaran.png")).convert("RGBA")
+    backgroud = Image.open(os.path.join(BASE_DIR,"templates",f"satellite_mazandaran{path}.png")).convert("RGBA")
     draw = ImageDraw.Draw(backgroud)
 
     draw_centered_text(
