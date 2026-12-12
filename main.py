@@ -822,15 +822,15 @@ async def webhook(request: Request):
             keyboard = [
                 [
                     {"text": "⚡️ رادار رعد و برق", "callback_data": "satellite_lighting", "style": "primary"},
-                    {"text": "🌍 ماهواره HD", "callback_data": "satellite_HD-15", "style": "primary"},
+                    {"text": "🛰 ماهواره HD", "callback_data": "satellite_HD-15", "style": "primary"},
                 ],
                 [   
-                    {"text": "🌍 ماهواره رنگی (ویژه روز)", "callback_data": "satellite_CR-10", "style": "primary"},
-                    {"text": "🌍 ماهواره طبیعی (شب و روز)", "callback_data": "satellite_NT-10", "style": "primary"},
+                    {"text": "🛰 ماهواره رنگی (ویژه روز)", "callback_data": "satellite_CR-10", "style": "primary"},
+                    {"text": "🛰 ماهواره طبیعی (شب و روز)", "callback_data": "satellite_NT-10", "style": "primary"},
                 ],
                 [
-                    {"text": "🌍 ماهواره قله ابر", "callback_data": "satellite_CT-15", "style": "primary"},
-                    {"text": "🌍 ماهواره مه", "callback_data": "satellite_FG-15", "style": "primary"}
+                    {"text": "🛰 ماهواره قله ابر", "callback_data": "satellite_CT-15", "style": "primary"},
+                    {"text": "🛰 ماهواره مه", "callback_data": "satellite_FG-15", "style": "primary"}
                 ],
             ]
 
