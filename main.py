@@ -769,6 +769,9 @@ async def webhook(request: Request):
                     "inline_keyboard": keyboard
                 }
             })
+        case "🗺 نقشه های پیش بینی":
+            res = await sql.output("SELECT * FROM cache")
+            await send_message(msg.chat_id, str(res))
             
     # match status:
     #     case "main":
