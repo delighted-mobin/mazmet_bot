@@ -849,7 +849,7 @@ async def webhook(request: Request):
                 [
                     {"text": "🛰 ماهواره قله ابر", "callback_data": "satellite_CT-15", "style": "primary"},
                     {"text": "🛰 ماهواره مه", "callback_data": "satellite_FG-15", "style": "primary"}
-                ],
+                ]
             ]
 
             url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
@@ -857,7 +857,7 @@ async def webhook(request: Request):
             async with httpx.AsyncClient() as client:
                 response = await client.post(
                     url,
-                    data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
+                    data={"chat_id": msg.chat_id, "reply_to_message_id": msg.message_id,
                         "caption": "گزینه مورد نظر را انتخاب کنید",
                         "reply_markup":
                         {
