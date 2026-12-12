@@ -318,6 +318,12 @@ async def webhook(request: Request):
                 stations = []
                 for d in data:
                     stations.append({"name": d["name"], "rain": float(d["rain_24"])})
+
+                await telegram_request("sendChatAction", {
+                    "chat_id": callback.chat_id,
+                    "action": "upload_photo"
+                })
+                
                 img = await rain.do_rain(stations)
                 buffer = BytesIO()
 
@@ -345,6 +351,11 @@ async def webhook(request: Request):
                     date = datetime.datetime.strptime(d["data_time"], "%Y-%m-%d %H:%M:%S")
                     date += timedelta(hours=7)
                     text += f"{d["name"]}: {date.hour}:{date.minute}\n"
+
+                await telegram_request("sendChatAction", {
+                    "chat_id": callback.chat_id,
+                    "action": "upload_photo"
+                })
 
                 text += "</blockquote></b>\n@mazmet_bot - ربات هواشناسی مازندران"
                 img = await rain.do_temp(stations)
@@ -406,6 +417,11 @@ async def webhook(request: Request):
                         f"🧭 جهت باد: {wind_direction} (°{data["wind_direction"]})\n\n"
                         "@mazmet_bot - ربات هواشناسی استان مازندران"
                     )
+
+                    await telegram_request("sendChatAction", {
+                        "chat_id": callback.chat_id,
+                        "action": "upload_photo"
+                    })
 
                     img = await st.do_station(j)
                     buffer = BytesIO()
@@ -519,6 +535,11 @@ async def webhook(request: Request):
                 jnow:datetime = jdatetime.datetime.now()
                 img = None
                 caption = [[],[]]
+
+                await telegram_request("sendChatAction", {
+                    "chat_id": callback.chat_id,
+                    "action": "upload_photo"
+                })
 
                 match j:
                     case "lighting":
@@ -829,6 +850,25 @@ async def webhook(request: Request):
                     {"text": "🛰 ماهواره قله ابر", "callback_data": "satellite_CT-15", "style": "primary"},
                     {"text": "🛰 ماهواره مه", "callback_data": "satellite_FG-15", "style": "primary"}
                 ],
+            ]
+
+            await send_message_data(data={
+                "chat_id": msg.chat_id,
+                "text": (
+                    "گزینه مورد نظر را انتخاب کنید:"
+                ),
+                "reply_markup":
+                {
+                    "inline_keyboard": keyboard
+                }
+            })
+        case f if "نقشه های پیش بینی" in f:
+            keyboard = [
+                {"text": "بارش", "callback_data": "fmap_rain", "style": "primary"},
+                {"text": "برف", "callback_data": "fmap_snow", "style": "primary"},
+                {"text": "دما", "callback_data": "fmap_temp", "style": "primary"},
+                {"text": "باد", "callback_data": "fmap_wind", "style": "primary"},
+                {"text": "فشار", "callback_data": "fmap_pressure", "style": "primary"},
             ]
 
             await send_message_data(data={
