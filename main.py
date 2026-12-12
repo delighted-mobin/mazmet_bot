@@ -1,3 +1,4 @@
+import json
 import os
 import httpx
 import os
@@ -855,19 +856,20 @@ async def webhook(request: Request):
             url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
             
             async with httpx.AsyncClient() as client:
-                response = await client.post(
-                    url,
-                    data={"chat_id": msg.chat_id, "reply_to_message_id": msg.message_id,
-                        "caption": "گزینه مورد نظر را انتخاب کنید",
-                        "reply_markup":
-                        {
-                            "inline_keyboard": keyboard
+                with open(os.path.join(BASE_DIR, "satellite_mazandaran.png"), "rb") as photo:
+                    response = await client.post(
+                        url,
+                        data={"chat_id": msg.chat_id, "reply_to_message_id": msg.message_id,
+                            "caption": "گزینه مورد نظر را انتخاب کنید",
+                            "reply_markup":
+                            json.dumps({
+                                "inline_keyboard": keyboard
+                            })
+                        },
+                        files={
+                            "photo": ("satellite_mazandaran.png", photo, "image/png")
                         }
-                    },
-                    files={
-                        "photo": os.path.join(BASE_DIR, "satellite_mazandaran.png")
-                    }
-                )
+                    )
 
         case f if "نقشه های پیش بینی" in f:
             keyboard = [
