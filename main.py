@@ -531,133 +531,137 @@ async def webhook(request: Request):
                     }
                 })
             case t if "satellite" in t:
-                j = t[10:]
-                now:datetime = datetime.datetime.now() + timedelta(hours=7)
-                jnow:datetime = jdatetime.datetime.now()
-                img = None
-                caption = [[],[]]
+                try:
+                    j = t[10:]
+                    now:datetime = datetime.datetime.now() + timedelta(hours=7)
+                    jnow:datetime = jdatetime.datetime.now()
+                    img = None
+                    caption = [[],[]]
 
-                await telegram_request("sendChatAction", {
-                    "chat_id": callback.chat_id,
-                    "action": "upload_photo"
-                })
+                    await telegram_request("sendChatAction", {
+                        "chat_id": callback.chat_id,
+                        "action": "upload_photo"
+                    })
 
-                match j:
-                    case "lighting":
-                        caption[1] = f"lighting_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
-                        
-                        img = await satellite.do_lighting(now)
-                        now2:datetime = img[1] + timedelta(hours=3,minutes=30)
-                        now2 = now2.strftime("%H:%M")
-                        caption[0] = f"🛰 رادار رعد و برق فعلی - مازندران\n🗓 آپدیت : {now2} {jnow.year}/{jnow.month}/{jnow.day}\n@mazmet_bot"
-                    case "HD-15":
-                        times = [
-                            {"b_time": [0,15], "r_time": "00"},
-                            {"b_time": [15,30], "r_time": "15"},
-                            {"b_time": [30,45], "r_time": "30"},
-                            {"b_time": [45,60], "r_time": "45"}
-                        ]
-                        caption[1] = f"satellite_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
-                        img = await satellite.do_satellit("HD-15", times, True, now, 16)
-                        now2:datetime = img[1] + timedelta(hours=3,minutes=30)
-                        now2 = now2.strftime("%H:%M")
-                        caption[0] = f"🛰 ماهواره HD فعلی - مازندران\n🗓 آپدیت : {now2} {jnow.year}/{jnow.month}/{jnow.day}\n@mazmet_bot"
-                    case "CT-15":
-                        times = [
-                            {"b_time": [0,15], "r_time": "00"},
-                            {"b_time": [15,30], "r_time": "15"},
-                            {"b_time": [30,45], "r_time": "30"},
-                            {"b_time": [45,60], "r_time": "45"}
-                        ]
-                        caption[1] = f"satellite_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
-                        img = await satellite.do_satellit("CT-15", times, True, now, 16)
-                        now2:datetime = img[1] + timedelta(hours=3,minutes=30)
-                        now2 = now2.strftime("%H:%M")
-                        caption[0] = f"🛰 ماهواره قله ابر فعلی - مازندران\n🗓 آپدیت : {now2} {jnow.year}/{jnow.month}/{jnow.day}\n@mazmet_bot"
-                    case "CR-10":
-                        times = [
-                            {"b_time": [0,10], "r_time": "00"},
-                            {"b_time": [10,20], "r_time": "10"},
-                            {"b_time": [20,30], "r_time": "20"},
-                            {"b_time": [30,40], "r_time": "30"},
-                            {"b_time": [40,50], "r_time": "40"},
-                            {"b_time": [50,59], "r_time": "50"}    
-                        ]
-                        caption[1] = f"satellite_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
-                        img = await satellite.do_satellit("CR-10", times, True, now, 11)
-                        now2:datetime = img[1] + timedelta(hours=3,minutes=30)
-                        now2 = now2.strftime("%H:%M")
-                        caption[0] = f"🛰 ماهواره رنگی فعلی - مازندران\n🗓 آپدیت : {now2} {jnow.year}/{jnow.month}/{jnow.day}\n@mazmet_bot"
-                        
-                    case "NT-10":
-                        times = [
-                            {"b_time": [0,10], "r_time": "00"},
-                            {"b_time": [10,20], "r_time": "10"},
-                            {"b_time": [20,30], "r_time": "20"},
-                            {"b_time": [30,40], "r_time": "30"},
-                            {"b_time": [40,50], "r_time": "40"},
-                            {"b_time": [50,59], "r_time": "50"}
-                        ]
-                        caption[1] = f"satellite_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
-                        img = await satellite.do_satellit("NT-10", times, True, now, 11)
-                        now2:datetime = img[1] + timedelta(hours=3,minutes=30)
-                        now2 = now2.strftime("%H:%M")
-                        caption[0] = f"🛰 ماهواره طبیعی فعلی - مازندران\n🗓 آپدیت : {now2} {jnow.year}/{jnow.month}/{jnow.day}\n@mazmet_bot"
+                    match j:
+                        case "lighting":
+                            caption[1] = f"lighting_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
+                            
+                            img = await satellite.do_lighting(now)
+                            now2:datetime = img[1] + timedelta(hours=3,minutes=30)
+                            now2 = now2.strftime("%H:%M")
+                            caption[0] = f"🛰 رادار رعد و برق فعلی - مازندران\n🗓 آپدیت : {now2} {jnow.year}/{jnow.month}/{jnow.day}\n@mazmet_bot"
+                        case "HD-15":
+                            times = [
+                                {"b_time": [0,15], "r_time": "00"},
+                                {"b_time": [15,30], "r_time": "15"},
+                                {"b_time": [30,45], "r_time": "30"},
+                                {"b_time": [45,60], "r_time": "45"}
+                            ]
+                            caption[1] = f"satellite_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
+                            img = await satellite.do_satellit("HD-15", times, True, now, 16)
+                            now2:datetime = img[1] + timedelta(hours=3,minutes=30)
+                            now2 = now2.strftime("%H:%M")
+                            caption[0] = f"🛰 ماهواره HD فعلی - مازندران\n🗓 آپدیت : {now2} {jnow.year}/{jnow.month}/{jnow.day}\n@mazmet_bot"
+                        case "CT-15":
+                            times = [
+                                {"b_time": [0,15], "r_time": "00"},
+                                {"b_time": [15,30], "r_time": "15"},
+                                {"b_time": [30,45], "r_time": "30"},
+                                {"b_time": [45,60], "r_time": "45"}
+                            ]
+                            caption[1] = f"satellite_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
+                            img = await satellite.do_satellit("CT-15", times, True, now, 16)
+                            now2:datetime = img[1] + timedelta(hours=3,minutes=30)
+                            now2 = now2.strftime("%H:%M")
+                            caption[0] = f"🛰 ماهواره قله ابر فعلی - مازندران\n🗓 آپدیت : {now2} {jnow.year}/{jnow.month}/{jnow.day}\n@mazmet_bot"
+                        case "CR-10":
+                            times = [
+                                {"b_time": [0,10], "r_time": "00"},
+                                {"b_time": [10,20], "r_time": "10"},
+                                {"b_time": [20,30], "r_time": "20"},
+                                {"b_time": [30,40], "r_time": "30"},
+                                {"b_time": [40,50], "r_time": "40"},
+                                {"b_time": [50,59], "r_time": "50"}    
+                            ]
+                            caption[1] = f"satellite_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
+                            img = await satellite.do_satellit("CR-10", times, True, now, 11)
+                            now2:datetime = img[1] + timedelta(hours=3,minutes=30)
+                            now2 = now2.strftime("%H:%M")
+                            caption[0] = f"🛰 ماهواره رنگی فعلی - مازندران\n🗓 آپدیت : {now2} {jnow.year}/{jnow.month}/{jnow.day}\n@mazmet_bot"
+                            
+                        case "NT-10":
+                            times = [
+                                {"b_time": [0,10], "r_time": "00"},
+                                {"b_time": [10,20], "r_time": "10"},
+                                {"b_time": [20,30], "r_time": "20"},
+                                {"b_time": [30,40], "r_time": "30"},
+                                {"b_time": [40,50], "r_time": "40"},
+                                {"b_time": [50,59], "r_time": "50"}
+                            ]
+                            caption[1] = f"satellite_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
+                            img = await satellite.do_satellit("NT-10", times, True, now, 11)
+                            now2:datetime = img[1] + timedelta(hours=3,minutes=30)
+                            now2 = now2.strftime("%H:%M")
+                            caption[0] = f"🛰 ماهواره طبیعی فعلی - مازندران\n🗓 آپدیت : {now2} {jnow.year}/{jnow.month}/{jnow.day}\n@mazmet_bot"
 
-                    case "FG-15":
-                        times = [
-                            {"b_time": [0,15], "r_time": "00"},
-                            {"b_time": [15,30], "r_time": "15"},
-                            {"b_time": [30,45], "r_time": "30"},
-                            {"b_time": [45,60], "r_time": "45"}
+                        case "FG-15":
+                            times = [
+                                {"b_time": [0,15], "r_time": "00"},
+                                {"b_time": [15,30], "r_time": "15"},
+                                {"b_time": [30,45], "r_time": "30"},
+                                {"b_time": [45,60], "r_time": "45"}
+                            ]
+                            caption[1] = f"satellite_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
+                            img = await satellite.do_satellit("FG-15", times, True, now, 16)
+                            now2:datetime = img[1] + timedelta(hours=3,minutes=30)
+                            now2 = now2.strftime("%H:%M")
+                            caption[0] = f"🛰 ماهواره مه فعلی - مازندران\n🗓 آپدیت : {now2} {jnow.year}/{jnow.month}/{jnow.day}\n@mazmet_bot"
+
+                    if img[0] != None:
+                        buffer = BytesIO()
+                        img[0].save(buffer, format="PNG")
+                        buffer.seek(0)
+                        url = f"https://api.telegram.org/bot{TOKEN}/editMessageMedia"
+
+                        keyboard = [
+                            [
+                                {"text": "⚡️ رادار رعد و برق", "callback_data": "satellite_lighting", "style": "primary"},
+                                {"text": "🛰 ماهواره HD", "callback_data": "satellite_HD-15", "style": "primary"},
+                            ],
+                            [   
+                                {"text": "🛰 ماهواره رنگی (ویژه روز)", "callback_data": "satellite_CR-10", "style": "primary"},
+                                {"text": "🛰 ماهواره طبیعی (شب و روز)", "callback_data": "satellite_NT-10", "style": "primary"},
+                            ],
+                            [
+                                {"text": "🛰 ماهواره قله ابر", "callback_data": "satellite_CT-15", "style": "primary"},
+                                {"text": "🛰 ماهواره مه", "callback_data": "satellite_FG-15", "style": "primary"}
+                            ]
                         ]
-                        caption[1] = f"satellite_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
-                        img = await satellite.do_satellit("FG-15", times, True, now, 16)
-                        now2:datetime = img[1] + timedelta(hours=3,minutes=30)
-                        now2 = now2.strftime("%H:%M")
-                        caption[0] = f"🛰 ماهواره مه فعلی - مازندران\n🗓 آپدیت : {now2} {jnow.year}/{jnow.month}/{jnow.day}\n@mazmet_bot"
 
-                if img[0] != None:
-                    buffer = BytesIO()
-                    img[0].save(buffer, format="PNG")
-                    buffer.seek(0)
-                    url = f"https://api.telegram.org/bot{TOKEN}/editMessageMedia"
-
-                    keyboard = [
-                        [
-                            {"text": "⚡️ رادار رعد و برق", "callback_data": "satellite_lighting", "style": "primary"},
-                            {"text": "🛰 ماهواره HD", "callback_data": "satellite_HD-15", "style": "primary"},
-                        ],
-                        [   
-                            {"text": "🛰 ماهواره رنگی (ویژه روز)", "callback_data": "satellite_CR-10", "style": "primary"},
-                            {"text": "🛰 ماهواره طبیعی (شب و روز)", "callback_data": "satellite_NT-10", "style": "primary"},
-                        ],
-                        [
-                            {"text": "🛰 ماهواره قله ابر", "callback_data": "satellite_CT-15", "style": "primary"},
-                            {"text": "🛰 ماهواره مه", "callback_data": "satellite_FG-15", "style": "primary"}
-                        ]
-                    ]
-
-                    async with httpx.AsyncClient() as client:
-                        response = await client.post(
-                            url,
-                            data={
-                                "chat_id": callback.chat_id,
-                                "message_id": callback.message_id,
-                                "media": json.dumps({
-                                    "type": "photo",
-                                    "media": "attach://photo",
-                                    "caption": caption[0]
-                                }),
-                                "reply_markup":
-                                json.dumps({
-                                    "inline_keyboard": keyboard
-                                })
-                            },
-                            files={
-                                "photo": (f"{caption[1]}.png", buffer, "image/png")
-                            }
-                        )
+                        async with httpx.AsyncClient() as client:
+                            response = await client.post(
+                                url,
+                                data={
+                                    "chat_id": callback.chat_id,
+                                    "message_id": callback.message_id,
+                                    "media": json.dumps({
+                                        "type": "photo",
+                                        "media": "attach://photo",
+                                        "caption": caption[0]
+                                    }),
+                                    "reply_markup":
+                                    json.dumps({
+                                        "inline_keyboard": keyboard
+                                    })
+                                },
+                                files={
+                                    "photo": (f"{caption[1]}.png", buffer, "image/png")
+                                }
+                            )
+                except Exception as e:
+                    print(e)
+                    return e
             case "back_3":
                 await edit_message(data={
                     "chat_id": callback.chat_id,
