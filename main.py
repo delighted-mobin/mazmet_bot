@@ -142,7 +142,7 @@ async def get_data() -> list:
 
     return stations
 
-async def cache(mode:str, key:str, period:int, item:str):
+async def cache(mode:str, key:str, period:int, item:str = None):
     match mode:
         case "check":
             res = sql.output(f"SELECT date,message_id FROM cache WHERE key = '{key}'")
