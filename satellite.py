@@ -232,7 +232,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime, period):
             path = "_cloudtop"
         elif mode == "CR-10":
             link[0] = f"https://meteologix.com/cy/satellite/mazandaran/satellite-color-10m-superhd/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
-            link[1] = f"https://img6.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_1432.jpg"
+            link[1] = f"https://img3.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_1432.jpg"
             description = fa(" دقیقه ")+fa_num(10)+fa("ماهواره رنگی - آپدیت هر ")
         elif mode == "NT-10":
             link[0] = f"https://meteologix.com/cy/satellite/mazandaran/satellite-nature-10m-superhd/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
