@@ -17,6 +17,7 @@ from fastapi.responses import PlainTextResponse
 TOKEN = os.environ.get("BOT_TOKEN", "")
 WEBHOOK = os.environ.get("WEBHOOK", "")
 TELEGRAM_API = f"https://api.telegram.org/bot{TOKEN}"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -38,7 +39,7 @@ async def telegram_request(method, data):
             f"{TELEGRAM_API}/{method}",
             json=data
         )
-
+        
         if response.status_code != 200:
             print("Telegram Error:", response.text)
 
@@ -48,7 +49,6 @@ async def telegram_request(method, data):
     except Exception as e:
         print("Telegram API Error:", e)
         return None
-
 
 async def send_reply(chat_id, message_id, text):
     return await telegram_request(
@@ -852,16 +852,23 @@ async def webhook(request: Request):
                 ],
             ]
 
-            await send_message_data(data={
-                "chat_id": msg.chat_id,
-                "text": (
-                    "گزینه مورد نظر را انتخاب کنید:"
-                ),
-                "reply_markup":
-                {
-                    "inline_keyboard": keyboard
-                }
-            })
+            url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
+            
+            async with httpx.AsyncClient() as client:
+                response = await client.post(
+                    url,
+                    data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
+                        "caption": "گزینه مورد نظر را انتخاب کنید",
+                        "reply_markup":
+                        {
+                            "inline_keyboard": keyboard
+                        }
+                    },
+                    files={
+                        "photo": os.path.join(BASE_DIR, "satellite_mazandaran.png")
+                    }
+                )
+
         case f if "نقشه های پیش بینی" in f:
             keyboard = [
                 {"text": "بارش", "callback_data": "fmap_rain", "style": "primary"},
