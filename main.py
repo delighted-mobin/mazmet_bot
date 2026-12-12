@@ -780,14 +780,11 @@ async def webhook(request: Request):
             keyboard = [
                 [
                     {"text": "⚡️ رادار رعد و برق", "callback_data": "satellite_lighting", "style": "primary"},
-                ],
-                [
                     {"text": "🌍 ماهواره HD-15", "callback_data": "satellite_HD-15", "style": "primary"},
                 ],
                 [
                     {"text": "🌍 ماهواره قله ابر", "callback_data": "satellite_CT-15", "style": "primary"},
-                ],
-                                
+                ]               
             ]
 
             await send_message_data(data={

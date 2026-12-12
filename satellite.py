@@ -193,9 +193,18 @@ async def do_satellit(mode, times, tafkik, datetime:datetime, period):
     res = "ok"
     ii = 5
     link = ["",""]
+    description = ""
 
     now:datetime = datetime.now() - timedelta(minutes=period)
     hour,min = now.hour, now.minute
+
+    # limits = [
+    #     {"b_time": [0,15], "r_time": "00"},
+    #     {"b_time": [15,30], "r_time": "15"},
+    #     {"b_time": [30,45], "r_time": "30"},
+    #     {"b_time": [45,60], "r_time": "45"},
+    # ]
+
 
     for i in times:
         if min >= i["b_time"][0] and min < i["b_time"][1]:
@@ -208,9 +217,11 @@ async def do_satellit(mode, times, tafkik, datetime:datetime, period):
     if mode == "HD-15":
         link[0] = f"https://meteologix.com/cy/satellite/mazandaran/satellite-hd-15min/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
         link[1] = f"https://img5.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_125.jpg"
+        description = fa(" دقیقه ")+fa_num(15)+fa("ماهواره HD - آپدیت هر ")
     elif mode == "CT-15":
         link[0] = f"https://meteologix.com/cy/satellite/mazandaran/top-alert-15min/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
         link[1] = f"https://img5.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_126.jpg"
+        description = fa(" دقیقه ")+fa_num(15)+fa("آپدیت هر - ماهواره قله ابر")
     else:
         pass
 
@@ -253,6 +264,26 @@ async def do_satellit(mode, times, tafkik, datetime:datetime, period):
         #     ii += 1
 
     backgroud = Image.open(os.path.join(BASE_DIR,"templates","satellite_mazandaran.png")).convert("RGBA")
+    draw = ImageDraw.Draw(backgroud)
+
+    draw_centered_text(
+        draw=draw,
+        position=(744,640),
+        text=description,
+        font=load_font(15),
+        fill="#10131A",
+        anchor="rm"
+    )
+
+    draw_centered_text(
+        draw=draw,
+        position=(14,640),
+        text=fa(f"Run {now.year}/{now.month}/{now.day} {hour}:{min} UTC"),
+        font=load_font(20),
+        fill="#10131A",
+        anchor="lm"
+    )
+
 
     overlay = Image.open(BytesIO(resp.content)).convert("RGBA")
     new = Image.new(mode="RGBA", size=(760,760)).convert("RGBA")
