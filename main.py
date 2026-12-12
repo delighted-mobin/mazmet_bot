@@ -623,6 +623,21 @@ async def webhook(request: Request):
                     buffer.seek(0)
                     url = f"https://api.telegram.org/bot{TOKEN}/editMessageMedia"
 
+                    keyboard = [
+                        [
+                            {"text": "⚡️ رادار رعد و برق", "callback_data": "satellite_lighting", "style": "primary"},
+                            {"text": "🛰 ماهواره HD", "callback_data": "satellite_HD-15", "style": "primary"},
+                        ],
+                        [   
+                            {"text": "🛰 ماهواره رنگی (ویژه روز)", "callback_data": "satellite_CR-10", "style": "primary"},
+                            {"text": "🛰 ماهواره طبیعی (شب و روز)", "callback_data": "satellite_NT-10", "style": "primary"},
+                        ],
+                        [
+                            {"text": "🛰 ماهواره قله ابر", "callback_data": "satellite_CT-15", "style": "primary"},
+                            {"text": "🛰 ماهواره مه", "callback_data": "satellite_FG-15", "style": "primary"}
+                        ]
+                    ]
+
                     async with httpx.AsyncClient() as client:
                         response = await client.post(
                             url,
@@ -633,6 +648,10 @@ async def webhook(request: Request):
                                     "type": "photo",
                                     "media": "attach://photo",
                                     "caption": caption[0]
+                                }),
+                                "reply_markup":
+                                json.dumps({
+                                    "inline_keyboard": keyboard
                                 })
                             },
                             files={
