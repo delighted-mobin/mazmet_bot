@@ -142,6 +142,20 @@ async def get_data() -> list:
 
     return stations
 
+async def cache(mode:str, key:str, period:int, item:str):
+    match mode:
+        case "check":
+            res = sql.output(f"SELECT date,message_id FROM cache WHERE key = '{key}'")
+            if len(res) > 0:
+                dt = datetime.datetime.strptime(str(res[0][0]), "%Y/%m/%d %H:%M")
+                hm_last = (dt.hour * 60) + (dt.minute)
+                hm_now = (datetime.datetime.now().hour * 60) + (datetime.datetime.now().minute)
+                if (hm_now - hm_last) >= period:
+                    return ["check_false", res[0][1]]
+                else: return ["check_true", res[0][1]]
+            else:
+                return ["check_failed", 0]
+
 @app.get("/")
 async def index():
     return PlainTextResponse("ok good")
@@ -623,7 +637,8 @@ async def webhook(request: Request):
         return {"ok": True}
 
     if msg.text == "/start":
-
+        r = await cache("check", "irimo", 120)
+        await send_message(msg.chat_id, str(r[0]))
         await send_message_data(data={
             "chat_id": msg.chat_id,
             "text": (
@@ -769,9 +784,6 @@ async def webhook(request: Request):
                     "inline_keyboard": keyboard
                 }
             })
-        case "🗺 نقشه های پیش بینی":
-            res = await sql.output("SELECT * FROM cache")
-            await send_message(msg.chat_id, str(res))
             
     # match status:
     #     case "main":
