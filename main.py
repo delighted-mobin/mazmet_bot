@@ -637,7 +637,7 @@ async def webhook(request: Request):
         return {"ok": True}
 
     if msg.text == "/start":
-        r = await cache("check", "irimo", 120)
+        r = await cache("check", "irimo", 27)
         await send_message(msg.chat_id, str(r[0]))
         await send_message_data(data={
             "chat_id": msg.chat_id,
