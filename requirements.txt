@@ -7,3 +7,4 @@ supabase>=2.34.1
 arabic-reshaper>=3.1.0
 python-bidi>=0.6.12
 jdatetime>=6.1.1
+turso_serverless>=0.1.0
