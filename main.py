@@ -151,8 +151,7 @@ async def cache(mode:str, key:str, period:int):
                 now = datetime.datetime.now() + timedelta(hours=3, minutes=30)
                 hm_last = (dt.hour * 60) + (dt.minute)
                 hm_now = (now.hour * 60) + (now.minute)
-                print(hm_now)
-                print(hm_last)
+
                 if (hm_now - hm_last) >= period:
                     return ["check_false", res[0][1]]
                 else: return ["check_true", res[0][1]]
@@ -640,8 +639,6 @@ async def webhook(request: Request):
         return {"ok": True}
 
     if msg.text == "/start":
-        r = await cache("check", "irimo", 15)
-        await send_message(msg.chat_id, str(r[0]))
         await send_message_data(data={
             "chat_id": msg.chat_id,
             "text": (
