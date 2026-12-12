@@ -856,7 +856,7 @@ async def webhook(request: Request):
             url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
             
             async with httpx.AsyncClient() as client:
-                with open(os.path.join(BASE_DIR, "satellite_mazandaran.png"), "rb") as photo:
+                with open(os.path.join(BASE_DIR, "templates", "satellite_mazandaran.png"), "rb") as photo:
                     response = await client.post(
                         url,
                         data={"chat_id": msg.chat_id, "reply_to_message_id": msg.message_id,
