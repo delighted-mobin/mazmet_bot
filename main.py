@@ -621,14 +621,19 @@ async def webhook(request: Request):
                     buffer = BytesIO()
                     img[0].save(buffer, format="PNG")
                     buffer.seek(0)
-                    url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
+                    url = f"https://api.telegram.org/bot{TOKEN}/editMessageMedia"
 
                     async with httpx.AsyncClient() as client:
                         response = await client.post(
                             url,
-                            data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
-                            "parse_mode": "HTML",
-                            "caption": caption[0]
+                            data={
+                                "chat_id": callback.chat_id,
+                                "message_id": callback.message_id,
+                                "media": json.dumps({
+                                    "type": "photo",
+                                    "media": "attach://photo",
+                                    "caption": caption[0]
+                                })
                             },
                             files={
                                 "photo": (f"{caption[1]}.png", buffer, "image/png")
