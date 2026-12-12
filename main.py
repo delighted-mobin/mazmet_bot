@@ -150,6 +150,8 @@ async def cache(mode:str, key:str, period:int):
                 dt = datetime.datetime.strptime(str(res[0][0]), "%Y/%m/%d %H:%M")
                 hm_last = (dt.hour * 60) + (dt.minute)
                 hm_now = (datetime.datetime.now().hour * 60) + (datetime.datetime.now().minute)
+                print(hm_now)
+                print(hm_last)
                 if (hm_now - hm_last) >= period:
                     return ["check_false", res[0][1]]
                 else: return ["check_true", res[0][1]]
