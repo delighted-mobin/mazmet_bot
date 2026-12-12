@@ -145,7 +145,7 @@ async def get_data() -> list:
 async def cache(mode:str, key:str, period:int):
     match mode:
         case "check":
-            res = sql.output(f"SELECT date,message_id FROM cache WHERE key = '{key}'")
+            res = await sql.output(f"SELECT date,message_id FROM cache WHERE key = '{key}'")
             if len(res) > 0:
                 dt = datetime.datetime.strptime(str(res[0][0]), "%Y/%m/%d %H:%M")
                 hm_last = (dt.hour * 60) + (dt.minute)
