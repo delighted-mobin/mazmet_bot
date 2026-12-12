@@ -725,9 +725,6 @@ async def webhook(request: Request):
         })
         return
 
-    if len(msg.text) != 0:
-        await send_message(msg.chat_id, "ربات درحال تکمیل و توسعه است.\nدرحال حاضر فقط آمار بارش و دما در دسترس میباشد.")
-
     match msg.text:
         case f if "آمار بارش" in f:
             await send_message_data(data={
@@ -767,7 +764,7 @@ async def webhook(request: Request):
                         ],
                         [
                             {"text": "📊 دمای فعلی", "callback_data": "now_temp", "style": "success"},
-                            {"text": "🔺🔻 دمای کمینه و بیشینه", "callback_data": "maxmin_temp", "style": "success"},
+                            {"text": "🔺🔻 کمینه و بیشینه", "callback_data": "maxmin_temp", "style": "success"},
                         ]
                     ]
                 }
