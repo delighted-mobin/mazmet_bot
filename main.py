@@ -188,6 +188,8 @@ async def webhook(request: Request):
             else:
                 user[x]["count"] = user[x]["count"] + 1
 
+    send_message(message.get("chat",{}).get("id",0), "don't spamm")
+
     class msg:
         chat_id = message.get("chat",{}).get("id",0)
         message_id = message.get("message_id",0)
