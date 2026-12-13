@@ -209,8 +209,8 @@ async def webhook(request: Request):
                 else:
                     user[x]["count"] = user[x]["count"] + 1
 
-    if not countiue: 
-        send_message(message.get("chat",{}).get("id",0), "don't spamm")
+    if countiue == False: 
+        send_message(msg.chat_id, "don't spamm")
         return
 
     #status = await get_status(msg)
