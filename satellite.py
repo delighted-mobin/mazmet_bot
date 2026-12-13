@@ -260,7 +260,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime, period):
 
         if str(resp) != "<Response [200]>":
             for i in links:
-                l = f"https://{i}{link[12:]}"
+                l = f"https://{i}{link[0][12:]}"
                 resp = session.get(l, headers=headers, timeout=20)
                 if str(resp) == "<Response [200]>":
                     break
