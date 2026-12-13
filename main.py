@@ -170,19 +170,7 @@ async def webhook(request: Request):
     update = await request.json()
     message = update.get("message", {}) or update.get("edited_message", {})
 
-    f = False
-    for i in user:
-        if i.get("id", 0) != message.get("id", 0):
-            f = False
-        else:
-            f = True
-            break
 
-    if f == False: user.append({"id": message.get("id", 0), "count": 0, "last_use": "3"})
-
-    countiue = True
-    if f == True:
-        print(str(user))
     #     for x,i in enumerate(user):
     #         if i["id"] == message.get("id", 0):
     #             if i["count"] > 3:
@@ -212,6 +200,22 @@ async def webhook(request: Request):
             username = user.get("username","")
         chat_type = message.get("chat",{}).get("type","")
         text = str(message.get("text", ""))
+
+    f = False
+    for i in user:
+        if i.get("id", 0) != msg.user.id:
+            f = False
+        else:
+            f = True
+            break
+
+    if f == False:
+        user.append({"id": msg.user.id, "count": 0, "last_use": "3"})
+
+    countiue = True
+    if f == True:
+        print(str(user))
+
 
     #status = await get_status(msg)
 
