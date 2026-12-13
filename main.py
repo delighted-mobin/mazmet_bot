@@ -19,7 +19,7 @@ TOKEN = os.environ.get("BOT_TOKEN", "")
 WEBHOOK = os.environ.get("WEBHOOK", "")
 TELEGRAM_API = f"https://api.telegram.org/bot{TOKEN}"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-user = []
+user = [{"id": 0, "count": 0, "last_use": None}]
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -170,23 +170,31 @@ async def webhook(request: Request):
     update = await request.json()
     message = update.get("message", {}) or update.get("edited_message", {})
 
-    countiue = True
-    for x,i in enumerate(user):
-        if i["id"] != message.get("id", 0):
-            user.append({"id": message.get("id", 0), "count": 0, "last_use": datetime.datetime.now()})
-            break
+    f = False
+    for i in user:
+        if i.get("id", 0) != message.get("id", 0):
+            f = False
         else:
-            if i["count"] > 3:
-                d = i["last_use"]
-                _d = datetime.datetime.now()
-                diff = _d - d
+            f = True
+            break
 
-                if (diff.total_seconds() < 4):
-                    countiue = False
+    if f == False: user.append({"id": message.get("id", 0), "count": 0, "last_use": datetime.datetime.now()})
+
+    if f == True:
+        countiue = True
+        for x,i in enumerate(user):
+            if i["id"] == message.get("id", 0):
+                if i["count"] > 3:
+                    d = i["last_use"]
+                    _d = datetime.datetime.now()
+                    diff = _d - d
+
+                    if (diff.total_seconds() < 4):
+                        countiue = False
+                    else:
+                        user[x]["count"] = 0
                 else:
-                    user[x]["count"] = 0
-            else:
-                user[x]["count"] = user[x]["count"] + 1
+                    user[x]["count"] = user[x]["count"] + 1
 
     if not countiue: 
         send_message(message.get("chat",{}).get("id",0), "don't spamm")
