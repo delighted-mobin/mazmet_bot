@@ -221,7 +221,7 @@ async def webhook(request: Request):
 
     if countiue == False:
         print(7)
-        send_message(msg.chat_id, "don't spamm")
+        await send_message(msg.chat_id, "don't spamm")
         return
 
     #status = await get_status(msg)
