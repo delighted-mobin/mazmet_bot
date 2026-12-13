@@ -183,23 +183,23 @@ async def webhook(request: Request):
     countiue = True
     if f == True:
         print(str(user))
-        for x,i in enumerate(user):
-            if i["id"] == message.get("id", 0):
-                if i["count"] > 3:
-                    d = i["last_use"]
-                    _d = datetime.datetime.now()
-                    diff = _d - d
+    #     for x,i in enumerate(user):
+    #         if i["id"] == message.get("id", 0):
+    #             if i["count"] > 3:
+    #                 d = i["last_use"]
+    #                 _d = datetime.datetime.now()
+    #                 diff = _d - d
 
-                    if (diff.total_seconds() < 4):
-                        countiue = False
-                    else:
-                        user[x]["count"] = 0
-                else:
-                    user[x]["count"] = user[x]["count"] + 1
+    #                 if (diff.total_seconds() < 4):
+    #                     countiue = False
+    #                 else:
+    #                     user[x]["count"] = 0
+    #             else:
+    #                 user[x]["count"] = user[x]["count"] + 1
 
-    if not countiue: 
-        send_message(message.get("chat",{}).get("id",0), "don't spamm")
-        return
+    # if not countiue: 
+    #     send_message(message.get("chat",{}).get("id",0), "don't spamm")
+    #     return
 
     class msg:
         chat_id = message.get("chat",{}).get("id",0)
