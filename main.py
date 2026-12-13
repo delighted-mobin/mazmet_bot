@@ -192,13 +192,12 @@ async def webhook(request: Request):
             break
 
     if f[0] == False:
-        user.append({"id": msg.user.id, "count": 0, "last_use": datetime.datetime.now()})
+        user.append({"id": msg.user.id, "count": 1, "last_use": datetime.datetime.now()})
 
     countiue = True
     if f[0] == True:
         print(1)
         i = f[1]
-        user[i]["last_use"] = datetime.datetime.now()
         if user[i]["id"] == msg.user.id:
             print(user[i]["count"])
             if user[i]["count"] > 4:
@@ -212,8 +211,10 @@ async def webhook(request: Request):
                     countiue = False
 
                     user[i]["count"] = 0
+                    user[i]["last_use"] = datetime.datetime.now()
                 else:
                     user[i]["count"] = 0
+                    user[i]["last_use"] = datetime.datetime.now()
                     print(5)
             else:
                 print(6)
