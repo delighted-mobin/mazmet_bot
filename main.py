@@ -182,32 +182,33 @@ async def webhook(request: Request):
         chat_type = message.get("chat",{}).get("type","")
         text = str(message.get("text", ""))
 
-    f = False
-    for i in user:
+    f = [False, 0]
+    for x,i in enumerate(user):
         if i.get("id", 0) != msg.user.id:
-            f = False
+            f[0] = False
         else:
-            f = True
+            f[0] = True
+            f[1] = x
             break
 
-    if f == False:
+    if f[0] == False:
         user.append({"id": msg.user.id, "count": 0, "last_use": datetime.datetime.now()})
 
     countiue = True
-    if f == True:
-        for x,i in enumerate(user):
-            if i["id"] == msg.user.id:
-                if i["count"] > 3:
-                    d = i["last_use"]
-                    _d = datetime.datetime.now()
-                    diff = _d - d
+    if f[0] == True:
+        i = f[1]
+        if user[i]["id"] == msg.user.id:
+            if user[i]["count"] > 3:
+                d = user[i]["last_use"]
+                _d = datetime.datetime.now()
+                diff = _d - d
 
-                    if (diff.total_seconds() < 4):
-                        countiue = False
-                    else:
-                        user[x]["count"] = 0
+                if (diff.total_seconds() < 4):
+                    countiue = False
                 else:
-                    user[x]["count"] = user[x]["count"] + 1
+                    user[i]["count"] = 0
+            else:
+                user[i]["count"] = user[i]["count"] + 1
 
     if countiue == False: 
         send_message(msg.chat_id, "don't spamm")
