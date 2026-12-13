@@ -198,7 +198,7 @@ async def webhook(request: Request):
     if f[0] == True:
         print(1)
         i = f[1]
-        user[i]["last_use"] = datetime.time.now()
+        user[i]["last_use"] = datetime.datetime.now()
         if user[i]["id"] == msg.user.id:
             print(user[i]["count"])
             if user[i]["count"] > 4:
