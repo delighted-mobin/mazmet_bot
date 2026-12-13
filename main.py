@@ -182,48 +182,40 @@ async def webhook(request: Request):
         chat_type = message.get("chat",{}).get("type","")
         text = str(message.get("text", ""))
 
-    f = [False, 0]
-    for x,i in enumerate(user):
-        if i.get("id", 0) != msg.user.id:
-            f[0] = False
-        else:
-            f[0] = True
-            f[1] = x
-            break
+    # f = [False, 0]
+    # for x,i in enumerate(user):
+    #     if i.get("id", 0) != msg.user.id:
+    #         f[0] = False
+    #     else:
+    #         f[0] = True
+    #         f[1] = x
+    #         break
 
-    if f[0] == False:
-        user.append({"id": msg.user.id, "count": 1, "last_use": datetime.datetime.now()})
+    # if f[0] == False:
+    #     user.append({"id": msg.user.id, "count": 1, "last_use": datetime.datetime.now()})
 
-    countiue = True
-    if f[0] == True:
-        print(1)
-        i = f[1]
-        if user[i]["id"] == msg.user.id:
-            print(user[i]["count"])
-            if user[i]["count"] > 4:
-                print(3)
-                d = user[i]["last_use"]
-                _d = datetime.datetime.now()
-                diff = _d - d
-                print(diff.total_seconds())
-                if (diff.total_seconds() < 2):
-                    print(4)
-                    countiue = False
+    # countiue = True
+    # if f[0] == True:
+    #     i = f[1]
+    #     if user[i]["id"] == msg.user.id:
+    #             d = user[i]["last_use"]
+    #             _d = datetime.datetime.now()
+    #             diff = _d - d
+    #             print(diff.total_seconds())
+    #             if (diff.total_seconds() < 2):
+    #                 countiue = False
 
-                    user[i]["count"] = 0
-                    user[i]["last_use"] = datetime.datetime.now()
-                else:
-                    user[i]["count"] = 0
-                    user[i]["last_use"] = datetime.datetime.now()
-                    print(5)
-            else:
-                print(6)
-                user[i]["count"] = user[i]["count"] + 1
+    #                 user[i]["count"] = 0
+    #                 user[i]["last_use"] = datetime.datetime.now()
+    #             else:
+    #                 user[i]["count"] = 0
+    #                 user[i]["last_use"] = datetime.datetime.now()
+    #         else:
+    #             user[i]["count"] = user[i]["count"] + 1
 
-    if countiue == False:
-        print(7)
-        await send_message(msg.chat_id, "don't spamm")
-        return
+    # if countiue == False:
+    #     await send_message(msg.chat_id, "don't spamm")
+    #     return
 
     #status = await get_status(msg)
 
