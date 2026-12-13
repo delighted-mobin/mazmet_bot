@@ -180,8 +180,9 @@ async def webhook(request: Request):
 
     if f == False: user.append({"id": message.get("id", 0), "count": 0, "last_use": datetime.datetime.now()})
 
+    countiue = True
     if f == True:
-        countiue = True
+        print(str(user))
         for x,i in enumerate(user):
             if i["id"] == message.get("id", 0):
                 if i["count"] > 3:
