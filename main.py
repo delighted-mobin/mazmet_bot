@@ -178,7 +178,7 @@ async def webhook(request: Request):
             f = True
             break
 
-    if f == False: user.append({"id": message.get("id", 0), "count": 0, "last_use": datetime.datetime.now()})
+    if f == False: user.append({"id": message.get("id", 0), "count": 0, "last_use": "3"})
 
     countiue = True
     if f == True:
