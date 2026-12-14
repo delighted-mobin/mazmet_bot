@@ -81,7 +81,7 @@ stations = [
 async def get_station_by_id(station_id):
 
     for x,i in enumerate(main.caching):
-        if i["key"] == "do_station_id":
+        if i["key"] == f"do_station_id_{station_id}":
             d,_d = datetime.datetime.now(), main.caching[x]["last_use"]
             diff = d - _d
             
@@ -118,12 +118,12 @@ async def get_station_by_id(station_id):
             "min_temp": _data.get("min_temprature", 0)
         })
 
-    main.caching.append({"key": "do_station_id", "item": data[0], "last_use": datetime.datetime.now()})
+    main.caching.append({"key": f"do_station_id_{station_id}", "item": data[0], "last_use": datetime.datetime.now()})
     return data[0]
 
 async def do_station(station_id):
     for x,i in enumerate(main.caching):
-        if i["key"] == "do_station":
+        if i["key"] == f"do_station_{station_id}":
             d,_d = datetime.datetime.now(), main.caching[x]["last_use"]
             diff = d - _d
             
@@ -254,5 +254,5 @@ async def do_station(station_id):
     am = im.rotate(-data["wind_direction"])
     img.alpha_composite(am, (244,960))
 
-    main.caching.append({"key": "do_station", "item": img, "last_use": datetime.datetime.now()})
+    main.caching.append({"key": f"do_station_{station_id}", "item": img, "last_use": datetime.datetime.now()})
     return img
