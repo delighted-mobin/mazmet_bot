@@ -283,11 +283,11 @@ async def webhook(request: Request):
                     data = await get_data()
                     caching.append({"key": key, "item": data, "last_use": now})
                 else:
-                    if do_cahce(x, 4) == True:
+                    if await do_cahce(x, 4) == True:
                         caching[x]["item"] = await get_data()
                         caching[x]["last_use"] = now
                     else:
-                        data = do_cahce(x, 4)
+                        data = await do_cahce(x, 4)
 
                 data.sort(key=lambda x:x["rain_24"], reverse=True)
                 dt = jdatetime.datetime.now() + timedelta(hours=3, minutes=30)
