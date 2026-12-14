@@ -6,6 +6,8 @@ import arabic_reshaper
 from bidi.algorithm import get_display
 import jdatetime
 from datetime import timedelta
+import main as main
+import datetime as dt
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -13,6 +15,16 @@ async def do_rain(stations):
     # ==================================================
     # 1. تنظیمات اولیه
     # ==================================================
+
+    for x,i in enumerate(main.caching):
+        if i["key"] == "do_rain":
+            d,_d = dt.datetime.now(), main.caching[x]["last_use"]
+            diff = d - _d
+            
+            if diff.total_seconds() > 200:
+                break
+            else:
+                return main.caching[x]["item"]
 
     TEMPLATE_PATH = os.path.join(BASE_DIR, "templates", "total_template.png")
     FONT_PATH = os.path.join(BASE_DIR, "fonts", "Vazirmatn-RD-Bold.ttf")
@@ -403,10 +415,21 @@ async def do_rain(stations):
         BLUE
     )
 
+    main.caching.append({"key": "do_rain", "item": img, "last_use": dt.datetime.now()})
     return img
 
 
 async def do_temp(stations):
+
+    for x,i in enumerate(main.caching):
+        if i["key"] == "do_temp":
+            d,_d = dt.datetime.now(), main.caching[x]["last_use"]
+            diff = d - _d
+            
+            if diff.total_seconds() > 200:
+                break
+            else:
+                return main.caching[x]["item"]
 
     TEMPLATE_PATH = os.path.join(BASE_DIR, "templates", "temp_template.png")
     FONT_PATH = os.path.join(BASE_DIR, "fonts", "Vazirmatn-RD-Bold.ttf")
@@ -473,4 +496,5 @@ async def do_temp(stations):
             anchor="lm"
         )
 
+    main.caching.append({"key": "do_temp", "item": img, "last_use": dt.datetime.now()})
     return img

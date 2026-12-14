@@ -4,8 +4,10 @@ from bidi.algorithm import get_display
 import jdatetime
 from datetime import timedelta
 import datetime
+import datetime as dt
 import os
 import httpx
+import main as main
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -78,6 +80,17 @@ stations = [
 ]
 
 async def get_station_by_id(station_id):
+
+    for x,i in enumerate(main.caching):
+        if i["key"] == "do_station_id":
+            d,_d = dt.datetime.now(), main.caching[x]["last_use"]
+            diff = d - _d
+            
+            if diff.total_seconds() > 200:
+                break
+            else:
+                return main.caching[x]["item"]
+
     client = httpx.AsyncClient(
         timeout=10,
         limits=httpx.Limits(
@@ -106,9 +119,19 @@ async def get_station_by_id(station_id):
             "min_temp": _data.get("min_temprature", 0)
         })
 
+    main.caching.append({"key": "do_station_id", "item": data[0], "last_use": dt.datetime.now()})
     return data[0]
 
 async def do_station(station_id):
+    for x,i in enumerate(main.caching):
+        if i["key"] == "do_station":
+            d,_d = dt.datetime.now(), main.caching[x]["last_use"]
+            diff = d - _d
+            
+            if diff.total_seconds() > 200:
+                break
+            else:
+                return main.caching[x]["item"]
 
     client = httpx.AsyncClient(
             timeout=10,
@@ -232,4 +255,5 @@ async def do_station(station_id):
     am = im.rotate(-data["wind_direction"])
     img.alpha_composite(am, (244,960))
 
+    main.caching.append({"key": "do_station", "item": img, "last_use": dt.datetime.now()})
     return img

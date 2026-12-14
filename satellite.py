@@ -46,18 +46,18 @@ def draw_centered_text(draw, position, text, font, fill, anchor):
     )
 
 async def do_lighting(datetime:datetime):
-
-    for x,i in enumerate(main.caching):
-        if i["key"] == "lighting":
-            d,_d = dt.datetime.now(), main.caching[x]["last_use"]
-            diff = d - _d
-            
-            if diff.total_seconds() > 100:
-                break
-            else:
-                return main.caching[x]["item"]
-
     try:
+
+        for x,i in enumerate(main.caching):
+                if i["key"] == "lighting":
+                    d,_d = dt.datetime.now(), main.caching[x]["last_use"]
+                    diff = d - _d
+                    
+                    if diff.total_seconds() > 200:
+                        break
+                    else:
+                        return main.caching[x]["item"]
+        
         client = httpx.AsyncClient(
             timeout=10,
             limits=httpx.Limits(
@@ -175,6 +175,17 @@ async def do_lighting(datetime:datetime):
 
 async def do_satellit(mode, times, tafkik, datetime:datetime, period):
     try:
+
+        for x,i in enumerate(main.caching):
+                if i["key"] == "satellite":
+                    d,_d = dt.datetime.now(), main.caching[x]["last_use"]
+                    diff = d - _d
+                    
+                    if diff.total_seconds() > 200:
+                        break
+                    else:
+                        return main.caching[x]["item"]
+
         headers = {
             "User-Agent": (
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -338,6 +349,8 @@ async def do_satellit(mode, times, tafkik, datetime:datetime, period):
         new.alpha_composite(backgroud, (0,0))
         
         now_caption = dt.datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}","%Y/%m/%d %H:%M")
+
+        main.caching.append({"key": "satellite", "item": [new, now_caption], "last_use": dt.datetime.now()})
         return new,now_caption
     except Exception as e:
         print(e)
