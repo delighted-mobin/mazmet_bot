@@ -49,7 +49,7 @@ async def do_lighting(datetime:datetime):
 
     for x,i in enumerate(main.caching):
         if i["key"] == "lighting":
-            d,_d = datetime.datetime.now(), main.caching[x]["last_use"]
+            d,_d = dt.datetime.now(), main.caching[x]["last_use"]
             diff = d - _d
             
             if diff.total_seconds() > 240:
@@ -165,7 +165,7 @@ async def do_lighting(datetime:datetime):
 
         now_caption = dt.datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}","%Y/%m/%d %H:%M")
 
-        main.caching.append({"key": "lighting", "item": [backgroud, now_caption], "last_use": datetime.datetime.now()})
+        main.caching.append({"key": "lighting", "item": [backgroud, now_caption], "last_use": dt.datetime.now()})
 
         return backgroud, now_caption
     except Exception as e:
