@@ -19,7 +19,9 @@ TOKEN = os.environ.get("BOT_TOKEN", "")
 WEBHOOK = os.environ.get("WEBHOOK", "")
 TELEGRAM_API = f"https://api.telegram.org/bot{TOKEN}"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-user = [{"id": 0, "count": 0, "last_use": None}]
+caching = [
+    {"itme": None, "last_use": None, "key": datetime.datetime.now()}
+]
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -160,6 +162,21 @@ async def cache(mode:str, key:str, period:int):
             else:
                 return ["check_failed", 0]
 
+async def check_cache(key):
+    for x,i in enumerate(caching):
+        if i["key"] == key:
+            return x
+
+    return False
+
+async def do_cahce(index = 0, period = 4):
+    d,_d = datetime.datetime.now(), caching[index]["last_use"]
+    diff = d - _d
+    if diff.total_minutes() > period:
+        return True
+    else:
+        return caching[index]["item"]
+    
 @app.get("/")
 async def index():
     return PlainTextResponse("ok good")
@@ -258,7 +275,20 @@ async def webhook(request: Request):
                     }
                 })
             case "24_rain":
-                data = await get_data()
+                data = None
+                key = "24_rain"
+                now = datetime.datetime.now()
+                x = await check_cache(key)
+                if x == False:
+                    data = await get_data()
+                    caching.append({"key": key, "item": data, "last_use": now})
+                else:
+                    if do_cahce(x, 4) == True:
+                        caching[x]["item"] = await get_data()
+                        caching[x]["last_use"] = now
+                    else:
+                        data = do_cahce(x, 4)
+
                 data.sort(key=lambda x:x["rain_24"], reverse=True)
                 dt = jdatetime.datetime.now() + timedelta(hours=3, minutes=30)
                 date = dt.strftime("%Y/%m/%d")
