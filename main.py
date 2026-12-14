@@ -817,7 +817,7 @@ async def webhook(request: Request):
         ON CONFLICT(user_id)
         DO UPDATE SET
             username = excluded.username;
-        """, (msg.user.first_name, msg.user.last_name, msg.user.id, msg.user.username, jdatetime.datetime.now().strftime("%Y/%m/%d %H:%M"), msg.chat_id))
+        """, (msg.user.first_name, msg.user.last_name, msg.user.id, msg.user.username, (jdatetime.datetime.now()+timedelta(hours=3, minutes=30)).strftime("%Y/%m/%d %H:%M"), msg.chat_id))
 
         await send_message_data(data={
             "chat_id": msg.chat_id,
