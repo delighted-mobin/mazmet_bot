@@ -226,8 +226,8 @@ async def do_satellit(mode, times, tafkik, datetime:datetime, period):
         link = ["",""]
         description = ""
         path = ""
+
         links = [
-            "img2",
             "img3",
             "img5",
             "img6"
@@ -262,13 +262,13 @@ async def do_satellit(mode, times, tafkik, datetime:datetime, period):
             description = fa(" دقیقه ")+fa_num(15)+fa("ماهواره قله ابر - آپدیت هر ")
             path = "_cloudtop"
         elif mode == "CR-10":
-            link[0] = f"https://meteologix.com/cy/satellite/mazandaran/satellite-color-10m-superhd/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
-            link[1] = f"https://img6.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_1432.jpg"
-            description = fa(" دقیقه ")+fa_num(10)+fa("ماهواره رنگی - آپدیت هر ")
+            link[0] = f"https://meteologix.com/cy/satellite/mazandaran/satellite-color-15min/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
+            link[1] = f"https://img5.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_127.jpg"
+            description = fa(" دقیقه ")+fa_num(15)+fa("ماهواره رنگی - آپدیت هر ")
         elif mode == "NT-10":
-            link[0] = f"https://meteologix.com/cy/satellite/mazandaran/satellite-nature-10m-superhd/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
-            link[1] = f"https://img6.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_132.jpg"
-            description = fa(" دقیقه ")+fa_num(10)+fa("ماهواره طبیعی - آپدیت هر ")
+            link[0] = f"https://meteologix.com/cy/satellite/mazandaran/satellite-nature-15min-en/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
+            link[1] = f"https://img5.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_132.jpg"
+            description = fa(" دقیقه ")+fa_num(15)+fa("ماهواره طبیعی - آپدیت هر ")
         elif mode == "FG-15":
             link[0] = f"https://meteologix.com/cy/satellite/mazandaran/satellite-fog-check-15min-en/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
             link[1] = f"https://img6.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_134.jpg"
@@ -286,14 +286,21 @@ async def do_satellit(mode, times, tafkik, datetime:datetime, period):
         res = session.get(link[0], headers=headers, timeout=20)
         resp = session.get(link[1], headers=headers, timeout=20)
 
-        print(link[1])
         if str(resp) != "<Response [200]>":
             for i in links:
                 l = f"https://{i}{link[1][12:]}"
-                print(l)
+
                 resp = session.get(l, headers=headers, timeout=20)
                 if str(resp) == "<Response [200]>":
                     break
+
+        # if str(resp) != "<Response [200]>":
+        #     for i in links:
+        #         n = datetime.datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}", "%Y/%m/%d %H:%M") - timedelta(minutes=period)
+        #         l = f"https://{i}{link[1][12:]}"
+        #         resp = session.get(l, headers=headers, timeout=20)
+        #         if str(resp) == "<Response [200]>":
+        #             break
 
         # async with httpx.AsyncClient() as client:
         #     res = await client.get(f"https://meteologix.com/lightning/mazandaran/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
