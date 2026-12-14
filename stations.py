@@ -4,7 +4,6 @@ from bidi.algorithm import get_display
 import jdatetime
 from datetime import timedelta
 import datetime
-import datetime as dt
 import os
 import httpx
 import main as main
@@ -83,7 +82,7 @@ async def get_station_by_id(station_id):
 
     for x,i in enumerate(main.caching):
         if i["key"] == "do_station_id":
-            d,_d = dt.datetime.now(), main.caching[x]["last_use"]
+            d,_d = datetime.datetime.now(), main.caching[x]["last_use"]
             diff = d - _d
             
             if diff.total_seconds() > 200:
@@ -125,7 +124,7 @@ async def get_station_by_id(station_id):
 async def do_station(station_id):
     for x,i in enumerate(main.caching):
         if i["key"] == "do_station":
-            d,_d = dt.datetime.now(), main.caching[x]["last_use"]
+            d,_d = datetime.datetime.now(), main.caching[x]["last_use"]
             diff = d - _d
             
             if diff.total_seconds() > 200:
