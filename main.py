@@ -122,6 +122,16 @@ async def setWebhook(token, secret) -> list:
 #         return str(e)
 
 async def get_data() -> list:
+    for x,i in enumerate(caching):
+        if i["key"] == "data":
+            d,_d = datetime.datetime.now(), caching[x]["last_use"]
+            diff = d - _d
+            
+            if diff.total_seconds() > 240:
+                break
+            else:
+                return caching[x]["item"]
+
     response = None
     async with httpx.AsyncClient() as client:
         response = await client.post("https://webapp.irimo.ir/metapi/msglist.php")
@@ -144,6 +154,7 @@ async def get_data() -> list:
                 }
             )
 
+    caching.append({"key": "data", "item": stations, "last_use": datetime.datetime.now()})
     return stations
 
 async def cache(mode:str, key:str, period:int):
@@ -276,20 +287,7 @@ async def webhook(request: Request):
                     }
                 })
             case "24_rain":
-                data = None
-                key = "24_rain"
-                now = datetime.datetime.now()
-                x = await check_cache(key)
-                if x == False:
-                    data = await get_data()
-                    caching.append({"key": key, "item": data, "last_use": now})
-                else:
-                    if await do_cahce(x, 240) == True:
-                        caching[x]["item"] = await get_data()
-                        caching[x]["last_use"] = now
-                    else:
-                        data = await do_cahce(x, 240)
-
+                data = await get_data()
                 data.sort(key=lambda x:x["rain_24"], reverse=True)
                 dt = jdatetime.datetime.now() + timedelta(hours=3, minutes=30)
                 date = dt.strftime("%Y/%m/%d")
