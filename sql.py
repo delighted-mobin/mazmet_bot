@@ -12,6 +12,7 @@ async def connect_db() :
             )
         return db
     except Exception as e:
+        print(e)
         return e
 
 async def input(params):
@@ -19,6 +20,7 @@ async def input(params):
         db.execute(params)
         db.commit()
     except Exception as e:
+        print(e)
         return e
 
 async def output(params):
@@ -26,4 +28,5 @@ async def output(params):
         res = db.execute(params).fetchall()
         return res
     except Exception as e:
+        print(e)
         return e
