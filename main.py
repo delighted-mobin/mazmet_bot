@@ -169,10 +169,11 @@ async def check_cache(key):
 
     return False
 
-async def do_cahce(index = 0, period = 4):
+async def do_cahce(index = 0, period = 240):
     d,_d = datetime.datetime.now(), caching[index]["last_use"]
     diff = d - _d
-    if diff.total_minutes() > period:
+
+    if diff.total_seconds() > period:
         return True
     else:
         return caching[index]["item"]
@@ -283,11 +284,11 @@ async def webhook(request: Request):
                     data = await get_data()
                     caching.append({"key": key, "item": data, "last_use": now})
                 else:
-                    if await do_cahce(x, 4) == True:
+                    if await do_cahce(x, 240) == True:
                         caching[x]["item"] = await get_data()
                         caching[x]["last_use"] = now
                     else:
-                        data = await do_cahce(x, 4)
+                        data = await do_cahce(x, 240)
 
                 data.sort(key=lambda x:x["rain_24"], reverse=True)
                 dt = jdatetime.datetime.now() + timedelta(hours=3, minutes=30)
