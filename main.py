@@ -643,12 +643,10 @@ async def webhook(request: Request):
                             caption[0] = f"🛰 ماهواره قله ابر فعلی - مازندران\n🗓 آپدیت : {now2} {jnow.year}/{jnow.month}/{jnow.day}\n@mazmet_bot"
                         case "CR-10":
                             times = [
-                                {"b_time": [0,10], "r_time": "00"},
-                                {"b_time": [10,20], "r_time": "10"},
-                                {"b_time": [20,30], "r_time": "20"},
-                                {"b_time": [30,40], "r_time": "30"},
-                                {"b_time": [40,50], "r_time": "40"},
-                                {"b_time": [50,59], "r_time": "50"}    
+                                {"b_time": [0,15], "r_time": "00"},
+                                {"b_time": [15,30], "r_time": "15"},
+                                {"b_time": [30,45], "r_time": "30"},
+                                {"b_time": [45,60], "r_time": "45"}
                             ]
                             caption[1] = f"satellite_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
                             img = await satellite.do_satellit("CR-10", times, True, now, 16)
@@ -658,12 +656,10 @@ async def webhook(request: Request):
                             
                         case "NT-10":
                             times = [
-                                {"b_time": [0,10], "r_time": "00"},
-                                {"b_time": [10,20], "r_time": "10"},
-                                {"b_time": [20,30], "r_time": "20"},
-                                {"b_time": [30,40], "r_time": "30"},
-                                {"b_time": [40,50], "r_time": "40"},
-                                {"b_time": [50,59], "r_time": "50"}
+                                {"b_time": [0,15], "r_time": "00"},
+                                {"b_time": [15,30], "r_time": "15"},
+                                {"b_time": [30,45], "r_time": "30"},
+                                {"b_time": [45,60], "r_time": "45"}
                             ]
                             caption[1] = f"satellite_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
                             img = await satellite.do_satellit("NT-10", times, True, now, 16)
