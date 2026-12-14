@@ -15,17 +15,17 @@ async def connect_db() :
         print(e)
         return e
 
-async def input(params):
+async def input(params, value = None):
     try:
-        db.execute(params)
+        db.execute(params, value)
         db.commit()
     except Exception as e:
         print(e)
         return e
 
-async def output(params):
+async def output(params, value = None):
     try:
-        res = db.execute(params).fetchall()
+        res = db.execute(params, value).fetchall()
         return res
     except Exception as e:
         print(e)

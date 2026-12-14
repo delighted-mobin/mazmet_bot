@@ -813,11 +813,11 @@ async def webhook(request: Request):
     if msg.text == "/start":
         await sql.input(f"""
         INSERT INTO users (first_name, last_name, user_id, username, date, chat_id)
-        VALUES ('{msg.user.first_name}', '{msg.user.last_name}', {msg.user.id}, '{msg.user.username}', '{jdatetime.datetime.now().strftime("%Y/%m/%d %H:%M")}', {msg.chat_id})
+        VALUES (?, ?, ?, ?, ?, ?)
         ON CONFLICT(user_id)
         DO UPDATE SET
-            username = '{msg.user.username}';
-        """)
+            username = excluded.username;
+        """, (msg.user.first_name, msg.user.last_name, msg.user.id, msg.user.username, jdatetime.datetime.now().strftime("%Y/%m/%d %H:%M"), msg.chat_id))
 
         await send_message_data(data={
             "chat_id": msg.chat_id,
