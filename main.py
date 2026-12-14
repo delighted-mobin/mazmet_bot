@@ -33,7 +33,6 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
-
 async def telegram_request(method, data):
     if not TOKEN:
         print("BOT_TOKEN is not set.")
