@@ -177,7 +177,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime, period):
     try:
 
         for x,i in enumerate(main.caching):
-                if i["key"] == "satellite":
+                if i["key"] == f"satellite_{mode}":
                     d,_d = dt.datetime.now(), main.caching[x]["last_use"]
                     diff = d - _d
                     
@@ -350,7 +350,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime, period):
         
         now_caption = dt.datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}","%Y/%m/%d %H:%M")
 
-        main.caching.append({"key": "satellite", "item": [new, now_caption], "last_use": dt.datetime.now()})
+        main.caching.append({"key": f"satellite_{mode}", "item": [new, now_caption], "last_use": dt.datetime.now()})
         return new,now_caption
     except Exception as e:
         print(e)
