@@ -283,6 +283,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime, period):
         resp = session.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
         resp = session.get(link[1], headers=headers, timeout=20)
 
+        print(link[1])
         if str(resp) != "<Response [200]>":
             for i in links:
                 l = f"https://{i}{link[1][12:]}"
