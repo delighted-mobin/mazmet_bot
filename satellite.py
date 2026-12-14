@@ -55,8 +55,8 @@ async def do_lighting(datetime:datetime):
             if diff.total_seconds() > 100:
                 break
             else:
-                datetime = main.caching[x]["last_use"] + timedelta(hours=7)
-                return main.caching[x]["item"]
+                item = [main.caching[x]["item"][0], main.caching[x]["last_use"]]
+                return item
 
     try:
         client = httpx.AsyncClient(
