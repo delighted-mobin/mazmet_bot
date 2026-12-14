@@ -651,7 +651,7 @@ async def webhook(request: Request):
                                 {"b_time": [50,59], "r_time": "50"}    
                             ]
                             caption[1] = f"satellite_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
-                            img = await satellite.do_satellit("CR-10", times, True, now, 11)
+                            img = await satellite.do_satellit("CR-10", times, True, now, 16)
                             now2:datetime = img[1] + timedelta(hours=3,minutes=30)
                             now2 = now2.strftime("%H:%M")
                             caption[0] = f"🛰 ماهواره رنگی فعلی - مازندران\n🗓 آپدیت : {now2} {jnow.year}/{jnow.month}/{jnow.day}\n@mazmet_bot"
@@ -666,7 +666,7 @@ async def webhook(request: Request):
                                 {"b_time": [50,59], "r_time": "50"}
                             ]
                             caption[1] = f"satellite_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
-                            img = await satellite.do_satellit("NT-10", times, True, now, 11)
+                            img = await satellite.do_satellit("NT-10", times, True, now, 16)
                             now2:datetime = img[1] + timedelta(hours=3,minutes=30)
                             now2 = now2.strftime("%H:%M")
                             caption[0] = f"🛰 ماهواره طبیعی فعلی - مازندران\n🗓 آپدیت : {now2} {jnow.year}/{jnow.month}/{jnow.day}\n@mazmet_bot"
