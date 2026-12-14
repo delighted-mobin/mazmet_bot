@@ -279,11 +279,12 @@ async def do_satellit(mode, times, tafkik, datetime:datetime, period):
         session = requests.session()
         session.headers.update(headers)
 
-        res = session.get(f"https://meteologix.com/cy/satellite/mazandaran/satellite-hd-15min/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
-        res = session.get(f"https://img5.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_125.jpg", headers=headers, timeout=20)
-        res = session.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
+        # res = session.get(f"https://meteologix.com/cy/satellite/mazandaran/satellite-hd-15min/{now.strftime("%Y%m%d")}-{hour}{min}z.html", headers=headers, timeout=20)
+        # res = session.get(f"https://img5.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_125.jpg", headers=headers, timeout=20)
+        # res = session.get(f"https://img2.meteologix.com/images/data/cache/blitze/blitze_{now.strftime("%Y_%m_%d")}_15569_{hour}{min}.png",timeout=20, headers=headers)
    
         res = session.get(link[0], headers=headers, timeout=20)
+        res = session.get(f"https://img5.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_125.jpg", headers=headers, timeout=20)
         resp = session.get(link[1], headers=headers, timeout=20)
 
         if str(resp) != "<Response [200]>":
