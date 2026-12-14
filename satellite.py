@@ -265,9 +265,9 @@ async def do_satellit(mode, times, tafkik, datetime:datetime, period):
             link[1] = f"https://img5.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_127.jpg"
             description = fa(" دقیقه ")+fa_num(15)+fa("ماهواره رنگی - آپدیت هر ")
         elif mode == "NT-10":
-            link[0] = f"https://meteologix.com/cy/satellite/mazandaran/satellite-nature-15min-en/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
-            link[1] = f"https://img5.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_132.jpg"
-            description = fa(" دقیقه ")+fa_num(15)+fa("ماهواره طبیعی - آپدیت هر ")
+            link[0] = f"https://meteologix.com/cy/satellite/mazandaran/satellite-nature-5min/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
+            link[1] = f"https://img3.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_131.jpg"
+            description = fa(" دقیقه ")+fa_num(5)+fa("ماهواره طبیعی - آپدیت هر ")
         elif mode == "FG-15":
             link[0] = f"https://meteologix.com/cy/satellite/mazandaran/satellite-fog-check-15min-en/{now.strftime("%Y%m%d")}-{hour}{min}z.html"
             link[1] = f"https://img6.meteologix.com/images/data/cache/sat/sat_{now.strftime("%Y_%m_%d")}_{hour}_{min}_15569_134.jpg"

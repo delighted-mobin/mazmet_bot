@@ -656,13 +656,19 @@ async def webhook(request: Request):
                             
                         case "NT-10":
                             times = [
-                                {"b_time": [0,15], "r_time": "00"},
-                                {"b_time": [15,30], "r_time": "15"},
-                                {"b_time": [30,45], "r_time": "30"},
-                                {"b_time": [45,60], "r_time": "45"}
+                                {"b_time": [0,5], "r_time": "00"},
+                                {"b_time": [5,10], "r_time": "05"},
+                                {"b_time": [15,20], "r_time": "10"},
+                                {"b_time": [20,25], "r_time": "15"},
+                                {"b_time": [25,30], "r_time": "20"},
+                                {"b_time": [30,35], "r_time": "25"},
+                                {"b_time": [35,40], "r_time": "35"},
+                                {"b_time": [40,45], "r_time": "40"},
+                                {"b_time": [45,50], "r_time": "45"},
+                                {"b_time": [55,59], "r_time": "50"}
                             ]
                             caption[1] = f"satellite_mazandaran_{now.year}{now.month}{now.day}{now.hour}{now.minute}"
-                            img = await satellite.do_satellit("NT-10", times, True, now, 16)
+                            img = await satellite.do_satellit("NT-10", times, True, now, 6)
                             now2:datetime = img[1] + timedelta(hours=3,minutes=30)
                             now2 = now2.strftime("%H:%M")
                             caption[0] = f"🛰 ماهواره طبیعی فعلی - مازندران\n🗓 آپدیت : {now2} {jnow.year}/{jnow.month}/{jnow.day}\n@mazmet_bot"
