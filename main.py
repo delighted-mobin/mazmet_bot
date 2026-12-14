@@ -538,6 +538,7 @@ async def webhook(request: Request):
                 for i, _data in enumerate(data):
                     text += f"{i+1}- {_data["name"]}: (°{_data["temp"]})\n"
 
+
                 await edit_message(data={
                     "chat_id": callback.chat_id,
                     "message_id": callback.message_id,
