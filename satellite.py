@@ -7,6 +7,7 @@ import datetime as dt,datetime
 import os
 import requests
 import httpx
+import main as main
 from io import BytesIO
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -45,6 +46,16 @@ def draw_centered_text(draw, position, text, font, fill, anchor):
     )
 
 async def do_lighting(datetime:datetime):
+
+    for x,i in enumerate(main.caching):
+        if i["key"] == "lighting":
+            d,_d = datetime.datetime.now(), main.caching[x]["last_use"]
+            diff = d - _d
+            
+            if diff.total_seconds() > 240:
+                break
+            else:
+                return main.caching[x]["item"]
 
     try:
         client = httpx.AsyncClient(
@@ -153,6 +164,9 @@ async def do_lighting(datetime:datetime):
         backgroud.alpha_composite(overlay, (0, 0))
 
         now_caption = dt.datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}","%Y/%m/%d %H:%M")
+
+        main.caching.append({"key": "lighting", "item": [backgroud, now_caption], "last_use": datetime.datetime.now()})
+
         return backgroud, now_caption
     except Exception as e:
         print(e)
