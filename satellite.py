@@ -176,15 +176,15 @@ async def do_lighting(datetime:datetime):
 async def do_satellit(mode, times, tafkik, datetime:datetime, period):
     try:
 
-        for x,i in enumerate(main.caching):
-                if i["key"] == f"satellite_{mode}":
-                    d,_d = dt.datetime.now(), main.caching[x]["last_use"]
-                    diff = d - _d
+        # for x,i in enumerate(main.caching):
+        #         if i["key"] == f"satellite_{mode}":
+        #             d,_d = dt.datetime.now(), main.caching[x]["last_use"]
+        #             diff = d - _d
                     
-                    if diff.total_seconds() > 200:
-                        break
-                    else:
-                        return main.caching[x]["item"]
+        #             if diff.total_seconds() > 200:
+        #                 break
+        #             else:
+        #                 return main.caching[x]["item"]
 
         headers = {
             "User-Agent": (
