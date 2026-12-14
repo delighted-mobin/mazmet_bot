@@ -52,9 +52,10 @@ async def do_lighting(datetime:datetime):
             d,_d = dt.datetime.now(), main.caching[x]["last_use"]
             diff = d - _d
             
-            if diff.total_seconds() > 240:
+            if diff.total_seconds() > 100:
                 break
             else:
+                datetime = main.caching[x]["last_use"] + timedelta(hours=7)
                 return main.caching[x]["item"]
 
     try:
