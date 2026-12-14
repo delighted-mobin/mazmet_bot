@@ -811,6 +811,14 @@ async def webhook(request: Request):
         return {"ok": True}
 
     if msg.text == "/start":
+        await sql.input(f"""
+        INSERT INTO users (first_name, last_name, user_id, username, date, chat_id)
+        VALUES ({msg.user.first_name}, {msg.user.last_name}, {msg.user.id}, {msg.user.username}, {jdatetime.datetime.now()}, {msg.chat_id})
+        ON CONFLICT(user_id)
+        DO UPDATE SET
+            username = {msg.user.username};
+        """)
+        
         await send_message_data(data={
             "chat_id": msg.chat_id,
             "text": (
