@@ -128,6 +128,7 @@ async def get_data() -> list:
             diff = d - _d
             
             if diff.total_seconds() > 240:
+                del caching[x]
                 break
             else:
                 return caching[x]["item"]
