@@ -275,6 +275,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime, period):
         else:
             pass
 
+
         session = requests.session()
         session.headers.update(headers)
 
