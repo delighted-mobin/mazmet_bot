@@ -21,7 +21,7 @@ TELEGRAM_API = f"https://api.telegram.org/bot{TOKEN}"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 caching = [
-    {"itme": None, "last_use": None, "key": datetime.datetime.now()}
+    {"itme": None, "key": "", "last_use": datetime.datetime.now()}
 ]
 
 @asynccontextmanager
