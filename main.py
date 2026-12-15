@@ -21,7 +21,7 @@ TELEGRAM_API = f"https://api.telegram.org/bot{TOKEN}"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 caching = [
-    {"itme": None, "last_use": None, "key": datetime.datetime.now()}
+    {"itme": None, "key": "", "last_use": datetime.datetime.now()}
 ]
 
 @asynccontextmanager
@@ -32,7 +32,6 @@ async def lifespan(app: FastAPI):
     await app.state.http.aclose()
 
 app = FastAPI(lifespan=lifespan)
-
 
 async def telegram_request(method, data):
     if not TOKEN:
@@ -129,6 +128,7 @@ async def get_data() -> list:
             diff = d - _d
             
             if diff.total_seconds() > 240:
+                del caching[x]
                 break
             else:
                 return caching[x]["item"]
