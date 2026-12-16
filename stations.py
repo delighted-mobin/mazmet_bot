@@ -290,7 +290,7 @@ async def do_nowweather():
                 max_keepalive_connections=20
         )
     )
-    
+
 
     resp = await client.get(f"https://webapp.irimo.ir/metapi/public.json")
     _data = resp.json()
@@ -552,7 +552,7 @@ async def do_nowweather():
     for x,i in enumerate(_data):
         if i["province_id"] == 2 and i["rrr24"] != None:
             for w,y in enumerate(positions):
-                if i["local_station"] == "بابلسر":
+                if i["local_station"] == "ساری":
                     u_time = datetime.datetime.strptime(i["data_time_text"], "%Y-%m-%d %H:%M:%S") + timedelta(hours=3,minutes=30)
                 if y["wmo_code"] == int(i["wmo_code"]):
 
