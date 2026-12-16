@@ -821,4 +821,4 @@ async def do_nowweather():
             anchor="mm"
         )
 
-        return backgroud
+    return backgroud
