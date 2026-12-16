@@ -567,16 +567,16 @@ async def do_nowweather():
     _min = min(_d)
     _v = abs((int(_max) - int(_min)))/5
 
-    def get_color(value):
+    def get_color(value, m, mn, _v):
         stops = [
-            (_min, (0, 0, 255)),
-            (_max-(_v+_v+_v), (0, 180, 255)),
-            (_max-(_v+_v), (0, 200, 80))
-            (_max-(_v), (255, 220, 0)),
-            (_max, (255, 0, 0))
+            (int(mn), (0, 0, 255)),
+            (int(m)-(_v+_v+_v), (0, 180, 255)),
+            (int(m)-(_v+_v), (0, 200, 80))
+            (int(m)-(_v), (255, 220, 0)),
+            (int(m), (255, 0, 0))
         ]
 
-        value = max((_min), min(int(_max), value))
+        value = max((int(m)), min(int(mn), value))
 
         for i in range(len(stops) - 1):
             v1, c1 = stops[i]
@@ -785,7 +785,7 @@ async def do_nowweather():
             position=(i["x2"], i["y2"]),
             text=fa_num(i["t"])+"°",
             font=load_font(31),
-            fill=get_color(int(i["t"])),
+            fill=get_color(int(i["t"]), _max, _min, _v),
             anchor="mm"
         )
 
