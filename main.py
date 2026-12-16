@@ -801,6 +801,9 @@ async def webhook(request: Request):
                         "keyboard":
                         [
                             [
+                                {"text": "🌀 وضعیت فعلی مازندران"},
+                            ],                            
+                            [
                                 {"text": "🌧 آمار بارش"},
                                 {"text": "🌡 آمار دما"},
                             ],
@@ -839,7 +842,7 @@ async def webhook(request: Request):
                 "keyboard":
                 [
                     [
-                        {"text": "وضعیت فعلی مازندران"},
+                        {"text": "🌀 وضعیت فعلی مازندران"},
                     ],
                     [
                         {"text": "🌧 آمار بارش"},
@@ -1012,7 +1015,7 @@ async def webhook(request: Request):
                     "inline_keyboard": keyboard
                 }
             })
-        case "وضعیت فعلی مازندران":
+        case "🌀 وضعیت فعلی مازندران":
             img = await st.do_nowweather()
             buffer = BytesIO()
             img.save(buffer, format="PNG")
@@ -1024,7 +1027,7 @@ async def webhook(request: Request):
                     url,
                     data={"chat_id": msg.chat_id, "reply_to_message_id": msg.message_id,
                     "parse_mode": "HTML",
-                    "caption": "🌀 وضعیت فعلی ایستگاه های مازندران\n@mazmet_bot"
+                    "caption": "وضعیت فعلی ایستگاه های مازندران\n@mazmet_bot"
                     },
                     files={
                         "photo": ("report.png", buffer, "image/png")
