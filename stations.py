@@ -75,7 +75,9 @@ stations = [
     {"name": "بلده", "id": 99357},
     {"name": "بیشه بنه", "id": 18389},
     {"name": "دلیر", "id": 18423},
-    {"name": "رینه", "id": 99340}
+    {"name": "رینه", "id": 99340},
+    {"name": "امام زاده عبدلله", "id": 18468},
+    {"name": "لائی", "id": 18426},
 ]
 
 async def get_station_by_id(station_id):
