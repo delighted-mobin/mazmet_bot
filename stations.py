@@ -814,4 +814,4 @@ async def do_nowweather():
             anchor="mm"
         )
 
-        backgroud.save(BASE_DIR+"\\tt.png", optimize=True)
+        return backgroud

@@ -839,6 +839,9 @@ async def webhook(request: Request):
                 "keyboard":
                 [
                     [
+                        {"text": "وضعیت فعلی مازندران"},
+                    ],
+                    [
                         {"text": "🌧 آمار بارش"},
                         {"text": "🌡 آمار دما"},
                     ],
@@ -1009,6 +1012,24 @@ async def webhook(request: Request):
                     "inline_keyboard": keyboard
                 }
             })
+        case "وضعیت فعلی مازندران":
+            img = await st.do_nowweather()
+            buffer = BytesIO()
+            img.save(buffer, format="PNG")
+            buffer.seek(0)
+            url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
+
+            async with httpx.AsyncClient() as client:
+                response = await client.post(
+                    url,
+                    data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
+                    "parse_mode": "HTML",
+                    "caption": "وضعیت فعلی مازندران"
+                    },
+                    files={
+                        "photo": ("report.png", buffer, "image/png")
+                    }
+                )
             
     # match status:
     #     case "main":
