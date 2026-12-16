@@ -291,7 +291,7 @@ async def do_nowweather():
         )
     )
 
-    resp = client.get(f"https://webapp.irimo.ir/metapi/public.json")
+    resp = await client.get(f"https://webapp.irimo.ir/metapi/public.json")
     _data = resp.json()
 
     positions = [
