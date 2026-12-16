@@ -554,7 +554,7 @@ async def do_nowweather():
                 if i["local_station"] == "بابلسر":
                     u_time = datetime.datetime.strptime(i["data_time_text"], "%Y-%m-%d %H:%M:%S") + timedelta(hours=3,minutes=30)
                 if y["wmo_code"] == int(i["wmo_code"]):
-                    print(i["local_station"])
+
                     positions[w]["t"] = float(i["t"] if i["t"] != None else 0.0)
                     positions[w]["h"] = int(float(i["u"] if i["u"] != None else 0))
                     positions[w]["wd"] = int(float(i["dd"] if i["dd"] != None else 0.0))
@@ -563,9 +563,13 @@ async def do_nowweather():
     _d = []
     for i in positions:
         _d.append(i["t"])
+        
     _max = max(_d)
     _min = min(_d)
     _v = abs((int(_max) - int(_min)))/5
+    print(_max)
+    print(_min)
+    print(_v)
 
     def get_color(value, m, mn, _v):
         stops = [
