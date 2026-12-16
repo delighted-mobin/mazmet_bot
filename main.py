@@ -1035,8 +1035,10 @@ async def webhook(request: Request):
                 )
         case f if "/a " in f:
             text = f[3:]
-            users = await sql.output("SELECT user_id FROM users")
-            await send_message(msg.chat_id, str(users))
+            users = await sql.output("SELECT chat_id FROM users")
+            for i in users:
+                id = int(str(i).replace(",",""))
+                await send_message(id, text)
     # match status:
     #     case "main":
     #         pass
