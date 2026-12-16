@@ -820,6 +820,7 @@ async def webhook(request: Request):
         await telegram_request("answerCallbackQuery", {"callback_query_id": callback.id})
         return {"ok": True}
 
+        
     if msg.text == "/start":
         await send_message_data(data={
             "chat_id": msg.chat_id,
