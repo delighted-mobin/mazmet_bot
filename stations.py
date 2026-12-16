@@ -573,14 +573,14 @@ async def do_nowweather():
 
     def get_color(value, m, mn, _v):
         stops = [
-            (int(mn), (0, 0, 255)),
-            (int(m)-(_v+_v+_v), (0, 180, 255)),
-            (int(m)-(_v+_v), (0, 200, 80))
-            (int(m)-(_v), (255, 220, 0)),
-            (int(m), (255, 0, 0))
+            ((int(mn)), (0, 0, 255)),
+            ((int(m)-(_v+_v+_v)), (0, 180, 255)),
+            ((int(m)-(_v+_v)), (0, 200, 80))
+            ((int(m)-(_v)), (255, 220, 0)),
+            ((int(m)), (255, 0, 0))
         ]
 
-        value = max((int(m)), min(int(mn), value))
+        value = max((int(mn)), min(int(m), value))
 
         for i in range(len(stops) - 1):
             v1, c1 = stops[i]
