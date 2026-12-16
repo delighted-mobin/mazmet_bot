@@ -566,7 +566,7 @@ async def do_nowweather():
         
     _max = max(_d)
     _min = min(_d)
-    int(_v = abs((int(_max) - int(_min)))/5)
+    _v = int(abs((int(_max) - int(_min)))/5)
     print(_max)
     print(_min)
     print(_v)
