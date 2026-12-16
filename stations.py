@@ -263,13 +263,15 @@ async def do_station(station_id):
 
 async def do_nowweather():
 
-    backgroud = Image.open(BASE_DIR+"\\mazandaran_map.png")
-    BASE_DIR = os.path.join(BASE_DIR, "templates")
+    os.path.join()
+
+    backgroud = Image.open(os.path.join(BASE_DIR, "mazandaran_map.png"))
+    BASE_DIR = os.path.join(BASE_DIR, "templates", "icon")
     draw = ImageDraw.Draw(backgroud)
     j_now = jdatetime.datetime.now()
 
-    ex = Image.open(BASE_DIR+"\\"+"icon"+"\\"+"none.png").resize((70,58))
-    _pointer = Image.open(BASE_DIR+"\\"+"icon"+"\\"+"pointer.png")
+    ex = Image.open(os.path.join(BASE_DIR, "none.png")).resize((70,58))
+    _pointer = Image.open(os.path.join(BASE_DIR, "pointer.png"))
 
     overlay = ex.resize((70,58))
     centre_x = ex.width // 2
@@ -770,8 +772,8 @@ async def do_nowweather():
                 path = "clear_sun"
             else: path = "clear_moon"
 
-        overlay = Image.open(BASE_DIR+"\\"+"icon"+"\\"+path+".png")
-        pointer = Image.open(BASE_DIR+"\\"+"icon"+"\\"+"pointer.png")
+        overlay = Image.open(os.path.join(BASE_DIR, path+".png"))
+        pointer = Image.open(os.path.join(BASE_DIR, "pointer.png"))
         pointer = pointer.rotate(-i["wd"]+180)
         backgroud.paste(overlay, (i["x1"]-centre_x, i["y1"]-centre_y), overlay)
         
