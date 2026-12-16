@@ -871,6 +871,13 @@ async def webhook(request: Request):
         
         return
 
+    if "/a " in msg.text:
+        text = f[3:]
+        users = await sql.output("SELECT chat_id FROM users")
+        for i in users:
+            id = int(str(i).replace(",",""))
+            await send_message(id, text)
+
     match msg.text:
         case f if "آمار بارش" in f:
             await send_message_data(data={
@@ -1033,13 +1040,6 @@ async def webhook(request: Request):
                         "photo": ("report.png", buffer, "image/png")
                     }
                 )
-                
-        case f if "/a " in f:
-            text = f[3:]
-            users = await sql.output("SELECT chat_id FROM users")
-            for i in users:
-                id = int(str(i).replace(",",""))
-                await send_message(id, text)
     # match status:
     #     case "main":
     #         pass
