@@ -876,7 +876,7 @@ async def webhook(request: Request):
             text = msg.text[3:]
             users = await sql.output("SELECT chat_id FROM users")
             for i in users:
-                id = int(str(i).replace(",",""))
+                id = int(str(i).replace(",","").replace("(","").replace(")",""))
                 await send_message(id, text)
 
     match msg.text:
