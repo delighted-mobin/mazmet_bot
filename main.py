@@ -1033,7 +1033,10 @@ async def webhook(request: Request):
                         "photo": ("report.png", buffer, "image/png")
                     }
                 )
-            
+        case f if "/a " in f:
+            text = f[3:]
+            users = await sql.output("SELECT user_id FROM users")
+            await send_message(msg.chat_id, str(users))
     # match status:
     #     case "main":
     #         pass
