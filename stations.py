@@ -78,6 +78,7 @@ stations = [
     {"name": "رینه", "id": 99340},
     {"name": "امام زاده عبدلله", "id": 18468},
     {"name": "لائی", "id": 18426},
+    {"name": "کیاسر", "id": 40760}
 ]
 
 
@@ -259,3 +260,559 @@ async def do_station(station_id):
 
     main.caching.append({"key": f"do_station_{station_id}", "item": img, "last_use": datetime.datetime.now()})
     return img
+
+async def do_nowweather():
+
+    BASE_DIR = os.path.join(BASE_DIR, "templates")
+
+    backgroud = Image.open(BASE_DIR+"\\mazandaran_map.png")
+    draw = ImageDraw.Draw(backgroud)
+    j_now = jdatetime.datetime.now()
+
+    ex = Image.open(BASE_DIR+"\\"+"icon"+"\\"+"none.png").resize((70,58))
+    _pointer = Image.open(BASE_DIR+"\\"+"icon"+"\\"+"pointer.png")
+
+    overlay = ex.resize((70,58))
+    centre_x = ex.width // 2
+    centre_y = ex.height // 2
+
+    centre2_x = _pointer.width // 2
+    centre2_y = _pointer.height // 2
+    
+    data = []
+
+    client = httpx.AsyncClient(
+            timeout=10,
+            limits=httpx.Limits(
+                max_connections=30,
+                max_keepalive_connections=20
+        )
+    )
+
+    resp = client.get(f"https://webapp.irimo.ir/metapi/public.json")
+    _data = resp.json()
+
+    positions = [
+        {
+            #رامسر
+            "wmo_code": 40732,
+            "x1": 128, "y1": 330,
+            "x2": 200, "y2": 329,
+            "x3": 128, "y3": 380,
+            "x4": 202, "y4": 380,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #تنکابن
+            "wmo_code": 18332,
+            "x1": 364, "y1": 253,
+            "x2": 436, "y2": 250,
+            "x3": 369, "y3": 301,
+            "x4": 438, "y4": 300,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #کلاردشت
+            "wmo_code": 18410,
+            "x1": 316, "y1": 545,
+            "x2": 388, "y2": 547,
+            "x3": 314, "y3": 590,
+            "x4": 390, "y4": 592,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #دلیر
+            "wmo_code": 18423,
+            "x1": 349, "y1": 811,
+            "x2": 420, "y2": 810,
+            "x3": 347, "y3": 856,
+            "x4": 422, "y4": 860,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #سیاه بیشه
+            "wmo_code": 40735,
+            "x1": 536, "y1": 895,
+            "x2": 619, "y2": 900,
+            "x3": 536, "y3": 944,
+            "x4": 621, "y4": 943,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #کجور
+            "wmo_code": 99348,
+            "x1": 667, "y1": 672,
+            "x2": 739, "y2": 674,
+            "x3": 670, "y3": 723,
+            "x4": 740, "y4": 722,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #امام زاده عبدلله
+            "wmo_code": 18468,
+            "x1": 936, "y1": 648,
+            "x2": 1051, "y2": 648,
+            "x3": 936, "y3": 696,
+            "x4": 1050, "y4": 699,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #بلده
+            "wmo_code": 99357,
+            "x1": 907, "y1": 821,
+            "x2": 980, "y2": 821,
+            "x3": 908, "y3": 875,
+            "x4": 981, "y4": 876,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #رینه
+            "wmo_code": 99340,
+            "x1": 995, "y1": 988,
+            "x2": 1066, "y2": 989,
+            "x3": 997, "y3": 1042,
+            "x4": 1068, "y4": 1040,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #نوشهر
+            "wmo_code": 40734,
+            "x1": 685, "y1": 355,
+            "x2": 757, "y2": 357,
+            "x3": 685, "y3": 409,
+            "x4": 759, "y4": 409,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #ایزدشهر
+            "wmo_code": 99308,
+            "x1": 948, "y1": 382,
+            "x2": 1024, "y2": 385,
+            "x3": 950, "y3": 433,
+            "x4": 1023, "y4": 435,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #آمل
+            "wmo_code": 99309,
+            "x1": 1182, "y1": 492,
+            "x2": 1253, "y2": 493,
+            "x3": 1184, "y3": 541,
+            "x4": 1252, "y4": 542,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #شیاده
+            "wmo_code": 18488,
+            "x1": 1223, "y1": 763,
+            "x2": 1295, "y2": 762,
+            "x3": 1223, "y3": 816,
+            "x4": 1292, "y4": 817,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #بابلسر
+            "wmo_code": 40736,
+            "x1": 1230, "y1": 303,
+            "x2": 1302, "y2": 305,
+            "x3": 1233, "y3": 357,
+            "x4": 1300, "y4": 357,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #جویبار
+            "wmo_code": 18377,
+            "x1": 1431, "y1": 281,
+            "x2": 1502, "y2": 282,
+            "x3": 1432, "y3": 331,
+            "x4": 1500, "y4": 332,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #دشت ناز
+            "wmo_code": 40788,
+            "x1": 1609, "y1": 374,
+            "x2": 1686, "y2": 377,
+            "x3": 1610, "y3": 424,
+            "x4": 1682, "y4": 424,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #بندر امیراآباد
+            "wmo_code": 99306,
+            "x1": 1682, "y1": 182,
+            "x2": 1783, "y2": 184,
+            "x3": 1683, "y3": 230,
+            "x4": 1780, "y4": 232,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #ساری
+            "wmo_code": 40759,
+            "x1": 1593, "y1": 602,
+            "x2": 1669, "y2": 604,
+            "x3": 1592, "y3": 659,
+            "x4": 1667, "y4": 659,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #قراخیل
+            "wmo_code": 40737,
+            "x1": 1401, "y1": 697,
+            "x2": 1473, "y2": 697,
+            "x3": 1400, "y3": 751,
+            "x4": 1470, "y4": 752,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #آلاشت
+            "wmo_code": 99361,
+            "x1": 1326, "y1": 983,
+            "x2": 1402, "y2": 984,
+            "x3": 1327, "y3": 1037,
+            "x4": 1400, "y4": 1038,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #پل سفید
+            "wmo_code": 99360,
+            "x1": 1587, "y1": 955,
+            "x2": 1669, "y2": 956,
+            "x3": 1586, "y3": 1012,
+            "x4": 1667, "y4": 1013,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #کیاسر
+            "wmo_code": 40760,
+            "x1": 1876, "y1": 831,
+            "x2": 1954, "y2": 833,
+            "x3": 1876, "y3": 888,
+            "x4": 1952, "y4": 889,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #لائی
+            "wmo_code": 18426,
+            "x1": 1861, "y1": 635,
+            "x2": 1935, "y2": 637,
+            "x3": 1861, "y3": 691,
+            "x4": 1934, "y4": 693,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #بیشه بنه
+            "wmo_code": 18389,
+            "x1": 2060, "y1": 610,
+            "x2": 2135, "y2": 611,
+            "x3": 2060, "y3": 666,
+            "x4": 2133, "y4": 668,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+        {
+            #گلوگاه
+            "wmo_code": 99299,
+            "x1": 2066, "y1": 412,
+            "x2": 2141, "y2": 413,
+            "x3": 2067, "y3": 468,
+            "x4": 2143, "y4": 471,
+            "h": 0, "wd": 0, "t": 0,
+            "d": 0
+        },
+    ]
+
+    u_time = None
+    for x,i in enumerate(_data):
+        if i["province_id"] == 2 and i["rrr24"] != None:
+            for w,y in enumerate(positions):
+                if i["local_station"] == "بابلسر":
+                    u_time = datetime.datetime.strptime(i["data_time_text"], "%Y-%m-%d %H:%M:%S") + timedelta(hours=3,minutes=30)
+                if y["wmo_code"] == int(i["wmo_code"]):
+                    print(i["local_station"])
+                    positions[w]["t"] = float(i["t"] if i["t"] != None else 0.0)
+                    positions[w]["h"] = int(float(i["u"] if i["u"] != None else 0))
+                    positions[w]["wd"] = int(float(i["dd"] if i["dd"] != None else 0.0))
+                    positions[w]["d"] = int(i["weather"] if i["weather"] != None else 0)
+
+    _d = []
+    for i in positions:
+        _d.append(i["t"])
+    _max = max(_d)
+    _min = min(_d)
+    _v = abs((int(_max) - int(_min)))/5
+
+    def get_color(value):
+        stops = [
+            (_min, (0, 0, 255)),
+            (_max-(_v+_v+_v), (0, 180, 255)),
+            (_max-(_v+_v), (0, 200, 80))
+            (_max-(_v), (255, 220, 0)),
+            (_max, (255, 0, 0))
+        ]
+
+        value = max((_min), min(int(_max), value))
+
+        for i in range(len(stops) - 1):
+            v1, c1 = stops[i]
+            v2, c2 = stops[i + 1]
+
+            if v1 <= value <= v2:
+                ratio = (value - v1) / (v2 - v1)
+
+                return tuple(
+                    int(a + (b - a) * ratio)
+                    for a, b in zip(c1, c2)
+                )
+
+        return stops[-1][1]
+
+
+    for i in positions:
+        path = ""
+        match i["d"]:
+            case 1:
+                path = "clear"
+            case 2:
+                " کمی ابری "
+                path = "pcloud"
+            case 3:
+                "قسمتی ابری "
+                path = "cloud"
+            case 4:
+                " نیمه ابری  "
+                path = "cloud"
+            case 5:
+                " ابری "
+                path = "full_cloud"
+            case 6:
+                " بتدریج ابری "
+                path = "pcloud"
+            case 7:
+                " رشد ابر درارتفاعات "
+                path = "full_cloud"
+            case 8:
+                " کاهش ابر "
+                path = "pcloud"
+            case 9:
+                " افزایش ابر "
+                path = "full_cloud"
+            case 10:
+                " کاهش دما "
+                path = "cold"
+            case 11:
+                " افزایش دما "
+                path = "hot"
+            case 12:
+                " کاهش باد "
+                path = "wind"
+            case 13:
+                " افزایش باد "
+                path = "wind"
+            case 14:
+                " رعد وبرق "
+                path = "lighting"
+            case 15:
+                " رگبار با رعد وبرق "
+                path = "storm"
+            case 16:
+                " رعد وبرق با بارش "
+                path = "storm"
+            case 17:
+                " وزش باد "
+                path = "wind"
+            case 18:
+                " باد وگرد وخاک "
+                path = "wind"
+            case 19:
+                " وزش باد شدید "
+                path = "wind"
+            case 20:
+                " غبار آلود "
+                path = "fog"
+            case 21:
+                " غبار محلی "
+                path = "fog"
+            case 22:
+                " غبار صبحگاهی "
+                path = "fog"
+            case 23:
+                " مه آلود "
+                path = "fog"
+            case 24:
+                " مه رقیق "
+                path = "fog"
+            case 25:
+                " مه غلیظ "
+                path = "fog"
+            case 26:
+                " بارش پراکنده "
+                path = "rain"
+            case 27:
+                " بارش پراکنده "
+                path = "rain"
+            case 28:
+                " ابري با احتمال بارش "
+                path = "full_cloud"
+            case 29:
+                " بارش خفیف باران "
+                path = "rain"
+            case 30:
+                " رگبار باران "
+                path = "heavy_rain"
+            case 31:
+                " بارش باران   "
+                path = "rain"
+            case 32:
+                " بارش باران وبرف "
+                path = "snow_rain"
+            case 33:
+                " رگبار برف "
+                path = "snow"
+            case 34:
+                " بارش برف "
+                path = "snow"
+            case 35:
+                " تگرگ "
+                path = "hail"
+            case 36:
+                " کولاک برف "
+                path = "snow"
+            case 37:
+                " توفان وگردوخاک "
+                path = "wind"
+            case 38:
+                " دربا ارام "
+                path = "sun"
+            case 39:
+                " دریا مواج"
+                path = "pcloud"
+            case 40:
+                " هوا آلوده "
+                path = "full_cloud"
+            case 41:
+                " افزایش رطوبت و شرجی "
+                path = "hot"
+            case 42:
+                " گردوخاک "
+                path = "wind"
+            case 43:
+                " باران ریزه "
+                path = "rain"
+            case 44:
+                " باران یخزن "
+                path = "snow_rain"
+            case 45:
+                " بارش پراکنده باران "
+                path = "rain"
+            case 46:
+                " بارش پراکنده برف "
+                path = "snow"
+            case 47:
+                " بتدریج کاهش ابر "
+                path = "cloud"
+            case 48:
+                " بدون بارش "
+                path = "pcloud"
+            case 49:
+                " دود آلود "
+                path = "pcloud"
+            case 50:
+                " غبار آلود همراه با وزش باد "
+                path = "wind"
+            case 51:
+                " کاهش زیاد دما "
+                path = "cold"
+            case 52:
+                " افزایش زیاد دما "
+                path = "hot"
+            case 53:
+                " هوا ناسالم "
+                path = "pcloud"
+            case 54:
+                " هوا ناسالم برای گروه های حساس "
+                path = "pcloud"
+            case 55:
+                " یخبندان "
+                path = "icing"
+            case _:
+                path = "none"
+            
+
+        if path == "cloud":
+            if j_now.hour > 6 and j_now.hour < 17:
+                path = "day_cloud"
+            else: path = "night_cloud"
+        elif path == "clear":
+            if j_now.hour > 6 and j_now.hour < 17:
+                path = "clear_sun"
+            else: path = "clear_moon"
+
+        overlay = Image.open(BASE_DIR+"\\"+"icon"+"\\"+path+".png")
+        pointer = Image.open(BASE_DIR+"\\"+"icon"+"\\"+"pointer.png")
+        pointer = pointer.rotate(-i["wd"]+180)
+        backgroud.paste(overlay, (i["x1"]-centre_x, i["y1"]-centre_y), overlay)
+        
+        draw_centered_text(
+            draw=draw,
+            position=(i["x2"], i["y2"]),
+            text=fa_num(i["t"])+"°",
+            font=load_font(31),
+            fill=get_color(int(i["t"])),
+            anchor="mm"
+        )
+
+        if i["wd"] != 0:
+            backgroud.paste(pointer, (i["x3"]-centre2_x, i["y3"]-centre2_y), pointer)
+        else:
+            draw_centered_text(
+                draw=draw,
+                position=(i["x3"], i["y3"]),
+                text= fa("آرام"),
+                font=load_font(22),
+                fill="#88929b",
+                anchor="mm"
+            )
+
+        draw_centered_text(
+            draw=draw,
+            position=(i["x4"], i["y4"]),
+            text= fa_num(i["h"])+"%",
+            font=load_font(25),
+            fill="#1e3151",
+            anchor="mm"
+        )
+
+        draw_centered_text(
+            draw=draw,
+            position=(1117, 113),
+            text= fa(u_time.strftime("%H:%M"))+fa("آخرین آپدیت وضعیت ایستگاه ها: "),
+            font=load_font(29),
+            fill="#384761",
+            anchor="mm"
+        )
+
+        backgroud.save(BASE_DIR+"\\tt.png", optimize=True)
