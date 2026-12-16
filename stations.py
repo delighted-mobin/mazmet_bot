@@ -814,7 +814,7 @@ async def do_nowweather():
         draw_centered_text(
             draw=draw,
             position=(1117, 113),
-            text= fa(u_time.strftime("%H:%M"))+fa("آخرین آپدیت وضعیت ایستگاه ها: "),
+            text= fa_num(u_time.strftime("%H:%M"))+fa("آخرین آپدیت وضعیت ایستگاه ها: "),
             font=load_font(29),
             fill="#384761",
             anchor="mm"
