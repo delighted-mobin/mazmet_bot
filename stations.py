@@ -263,9 +263,8 @@ async def do_station(station_id):
 
 async def do_nowweather():
 
-    BASE_DIR = os.path.join(BASE_DIR, "templates")
-
     backgroud = Image.open(BASE_DIR+"\\mazandaran_map.png")
+    BASE_DIR = os.path.join(BASE_DIR, "templates")
     draw = ImageDraw.Draw(backgroud)
     j_now = jdatetime.datetime.now()
 
