@@ -1022,7 +1022,7 @@ async def webhook(request: Request):
             async with httpx.AsyncClient() as client:
                 response = await client.post(
                     url,
-                    data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
+                    data={"chat_id": msg.chat_id, "reply_to_message_id": msg.message_id,
                     "parse_mode": "HTML",
                     "caption": "وضعیت فعلی مازندران"
                     },
