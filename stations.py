@@ -263,7 +263,7 @@ async def do_station(station_id):
 
 async def do_nowweather():
 
-    BACKGROUND = os.path.join(BASE_DIR, "mazandaran_map.png")
+    BACKGROUND = os.path.join(BASE_DIR, "templates", "mazandaran_map.png")
     NONE = os.path.join(BASE_DIR, "templates","icon", "none.png")
     POINTER = os.path.join(BASE_DIR,"templates","icon", "pointer.png")
 
@@ -777,7 +777,7 @@ async def do_nowweather():
         overlay = Image.open(OVERLAY)
         pointer = Image.open(POINTER)
         pointer = pointer.rotate(-i["wd"]+180)
-        
+
         backgroud.paste(overlay, (i["x1"]-centre_x, i["y1"]-centre_y), overlay)
         
         draw_centered_text(
