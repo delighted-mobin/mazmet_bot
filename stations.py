@@ -595,7 +595,7 @@ async def do_nowweather():
 
 
     for i in positions:
-        print(1)
+
         path = ""
         match i["d"]:
             case 1:
