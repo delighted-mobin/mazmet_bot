@@ -265,12 +265,12 @@ async def webhook(request: Request):
                 "chat_id": msg.chat_id, 
                 "reply_to_message_id": msg.message_id,
                 "parse_mode": "HTML",
-                "text": "<b>❗️ برای استفاده از ربات ابتدا باید در کانال هواشناسی مازندران ودر عضو شوید</b>\n• ابتدا برروی عضویت کلیک کنید و عضو کانال شوید, سپس برروی دکمه بررسی عضویت کلیک کنید تا عضویت شما تایید شود.",
+                "text": "<b>❗️ برای استفاده از ربات ابتدا باید در کانال هواشناسی مازندران ودر عضو شوید</b>",
 
                 "reply_markup": {
                     "inline_keyboard": [
                         [
-                            {"text": "عضویت", "url": "https://t.me/Mazandaran_Weather"}
+                            {"text": "عضویت", "url": "https://t.me/Mazandaran_Weather", "style": "primary"}
                         ],
                         [
                             {"text": "بررسی عضویت", "callback_data": f"member_check_{msg.user.id}", "style": "success"},
