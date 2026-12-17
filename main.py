@@ -1129,7 +1129,7 @@ async def webhook(request: Request):
             await telegram_request("sendPhoto", 
                 data={"chat_id": msg.chat_id, "reply_to_message_id": msg.message_id,
                     "parse_mode": "HTML",
-                    "caption": f"وضعیت فعلی ایستگاه های مازندران\n🗓 {img[1]}]\n\n@mazmet_bot - ربات هواشناسی مازندران"
+                    "caption": f"وضعیت فعلی ایستگاه های مازندران\n🗓 {img[1]}\n\n@mazmet_bot - ربات هواشناسی مازندران"
                 },
                 files={
                     "photo": ("report.png", buffer, "image/png")
