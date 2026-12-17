@@ -1117,7 +1117,7 @@ async def webhook(request: Request):
             buffer = BytesIO()
             img[0].save(buffer, format="PNG")
             buffer.seek(0)
-            
+            send_message(msg.chat_id, str(res))
             await telegram_request("deleteMessage", {
                 "chat_id": res.chat_id,
                 "message_id": res.message_id
