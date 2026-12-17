@@ -1122,7 +1122,7 @@ async def webhook(request: Request):
             buffer.seek(0)
 
             await telegram_request("deleteMessage", {
-                "chat_id": res.get("result",{}).get("chat_id",{}).get("id",0),
+                "chat_id": res.get("result",{}).get("chat",{}).get("id",0),
                 "message_id": res.get("result",{}).get("message_id",{})
             })
 
