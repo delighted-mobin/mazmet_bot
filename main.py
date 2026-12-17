@@ -194,7 +194,36 @@ async def do_cahce(index = 0, period = 240):
         return True
     else:
         return caching[index]["item"]
-    
+
+async def check_ismember(channel_id, msg):
+    res = await telegram_request("getChatMember", data={
+        "chat_id": channel_id,
+        "user_id": msg.user.id
+    })
+
+    is_member = res.get("result","none").get("status", "none") in ["administrator", "creator", "member", "restricted"]
+    if is_member == False:
+        await telegram_request("sendMessage", 
+            data={
+                "chat_id": msg.chat_id, 
+                "parse_mode": "HTML",
+                "text": "<b>❗️ برای استفاده از ربات ابتدا باید در کانال هواشناسی مازندران ودر عضو شوید</b>",
+
+                "reply_markup": {
+                    "inline_keyboard": [
+                        [
+                            {"text": "🌐 عضویت 🌐", "url": "https://t.me/Mazandaran_Weather", "style": "primary"}
+                        ],
+                        [
+                            {"text": "🔍 بررسی عضویت 🔍", "callback_data": f"member_check_{msg.user.id}", "style": "success"},
+                        ]
+                    ]
+                }
+            }
+        )
+        return False
+    return True
+
 @app.get("/")
 async def index():
     return PlainTextResponse("ok good")
@@ -254,30 +283,17 @@ async def webhook(request: Request):
 
     #status = await get_status(msg)
 
-    res = await telegram_request("getChatMember", data={
-        "chat_id": "@Mazandaran_Weather",
-        "user_id": msg.user.id
-    })
-    is_member = res.get("result","none").get("status", "none") in ["administrator", "creator", "member", "restricted"]
-    if is_member == False:
-        await telegram_request("sendMessage", 
-            data={
-                "chat_id": msg.chat_id, 
-                "parse_mode": "HTML",
-                "text": "<b>❗️ برای استفاده از ربات ابتدا باید در کانال هواشناسی مازندران ودر عضو شوید</b>",
-
-                "reply_markup": {
-                    "inline_keyboard": [
-                        [
-                            {"text": "🌐 عضویت 🌐", "url": "https://t.me/Mazandaran_Weather", "style": "primary"}
-                        ],
-                        [
-                            {"text": "🔍 بررسی عضویت 🔍", "callback_data": f"member_check_{msg.user.id}", "style": "success"},
-                        ]
-                    ]
-                }
-            }
-        )
+    if "callback_query" not in update:
+        if check_ismember("@Mazandaran_Weather", msg) == False: 
+            await sql.input(f"""
+            INSERT INTO users (first_name, last_name, user_id, username, date, chat_id)
+            VALUES (?, ?, ?, ?, ?, ?)
+            ON CONFLICT(user_id)
+            DO UPDATE SET
+                username = excluded.username;
+            """, (msg.user.first_name, msg.user.last_name, msg.user.id, msg.user.username, (jdatetime.datetime.now()+timedelta(hours=3, minutes=30)).strftime("%Y/%m/%d %H:%M"), msg.chat_id))
+            return
+        
 
     if "callback_query" in update:
         class callback:
@@ -292,6 +308,17 @@ async def webhook(request: Request):
                 first_name = user.get("first_name", "")
                 last_name = user.get("last_name", "")
                 username = user.get("username","")
+
+        if check_ismember("@Mazandaran_Weather", callback) == False: 
+            await sql.input(f"""
+                INSERT INTO users (first_name, last_name, user_id, username, date, chat_id)
+                VALUES (?, ?, ?, ?, ?, ?)
+                ON CONFLICT(user_id)
+                DO UPDATE SET
+                    username = excluded.username;
+                """, (msg.user.first_name, msg.user.last_name, msg.user.id, msg.user.username, (jdatetime.datetime.now()+timedelta(hours=3, minutes=30)).strftime("%Y/%m/%d %H:%M"), msg.chat_id))
+
+            return
 
         match callback.button:
             case "main":
