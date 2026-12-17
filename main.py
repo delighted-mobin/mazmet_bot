@@ -208,7 +208,7 @@ async def check_ismember(channel_id, msg, send = True):
                 data={
                     "chat_id": msg.chat_id, 
                     "parse_mode": "HTML",
-                    "text": "<b>❗️ برای استفاده از ربات ابتدا باید در کانال هواشناسی مازندران ودر عضو شوید</b>",
+                    "text": "<b>برای استفاده از ربات ابتدا باید در کانال هواشناسی مازندران ودر عضو شوید ❗️</b>",
 
                     "reply_markup": {
                         "inline_keyboard": [
@@ -315,9 +315,56 @@ async def webhook(request: Request):
                 if await check_ismember("@Mazandaran_Weather", callback, False) == True:
                     await telegram_request("answerCallbackQuery", {
                         "callback_query_id": callback.id,
-                        "text": "عضویت شما تایید شد. ✅",
-                        "show_alert": True
+                        "text": "عضویت شما تایید شد ✅",
+                        "show_alert": False
                     })
+                    await telegram_request("deleteMessage", {
+                        "chat_id": callback.chat_id,
+                        "message_id": callback.message_id
+                    })
+                    await send_message_data(data={
+                        "chat_id": msg.chat_id,
+                        "text": (
+                            f"سلام <b>{msg.user.first_name}</b> به ربات هواشناسی مازندران خوش آمدید\n"
+                            "از منوی زیر میتونید برای دریافت خدمات استفاده کنید"
+                        ),
+                        "parse_mode": "HTML",
+                        "reply_markup": {
+                            "inline_keyboard": 
+                            [
+                                [
+                                    {"text": "حساب کاربری", "callback_data": "account", "style": "success"}
+                                ]
+                            ],
+                            "keyboard":
+                            [
+                                [
+                                    {"text": "🌀 وضعیت فعلی مازندران"},
+                                ],
+                                [
+                                    {"text": "🌧 آمار بارش"},
+                                    {"text": "🌡 آمار دما"},
+                                ],
+                                [
+                                    {"text": "🛰 تصاویر ماهواره ای"},
+                                    {"text": "📊 ایستگاه ها"},
+                                ],
+                                [
+                                    {"text": "🗺 نقشه های پیش بینی"},
+                                    {"text": "🗓 پیش بینی آب و هوا"}
+                                ]
+                            ],
+                            "resize_keyboard": True
+                        }
+                    })
+                    return
+                else:
+                    await telegram_request("answerCallbackQuery", {
+                        "callback_query_id": callback.id,
+                        "text": "شما هنوز عضو کانال نشدید ❌ ",
+                        "show_alert": False
+                    })
+                    return
                 
         if await check_ismember("@Mazandaran_Weather", callback) == False:
             await sql.input(f"""
