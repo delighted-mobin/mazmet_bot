@@ -33,7 +33,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
-async def telegram_request(method, data):
+async def telegram_request(method, data, files=None):
     if not TOKEN:
         print("BOT_TOKEN is not set.")
         return None
@@ -41,7 +41,8 @@ async def telegram_request(method, data):
     try:
         response = await app.state.http.post(
             f"{TELEGRAM_API}/{method}",
-            json=data
+            json=data,
+            files=files
         )
         
         if response.status_code != 200:
@@ -63,7 +64,6 @@ async def send_reply(chat_id, message_id, text):
             "reply_to_message_id": message_id
         }
     )
-
 
 async def send_message(chat_id, text):
     return await telegram_request(
@@ -133,9 +133,7 @@ async def get_data() -> list:
             else:
                 return caching[x]["item"]
 
-    response = None
-    async with httpx.AsyncClient() as client:
-        response = await client.post("https://webapp.irimo.ir/metapi/msglist.php")
+    response = await app.state.http.post("https://webapp.irimo.ir/metapi/msglist.php")
     resp = response.json()
     
     stations = []
@@ -396,17 +394,17 @@ async def webhook(request: Request):
 
                 img.save(buffer, format="PNG")
                 buffer.seek(0)
-                url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
-                async with httpx.AsyncClient() as client:
-                    response = await client.post(
-                        url,
-                        data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
-                            "parse_mode": "HTML",
-                            "caption": "<b>گزارش بارندگی 24 ساعت اخیر ایستگاه های مازندران</b>\n\n@mazmet_bot - ربات هواشناسی مازندران"},
-                        files={
-                            "photo": ("report.png", buffer, "image/png")
-                        }
-                    )
+
+                await telegram_request("sendPhoto", 
+                    data={
+                        "chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
+                        "parse_mode": "HTML",
+                        "caption": "<b>گزارش بارندگی 24 ساعت اخیر ایستگاه های مازندران</b>\n\n@mazmet_bot - ربات هواشناسی مازندران"
+                    },
+                    files={
+                        "photo": ("report.png", buffer, "image/png")
+                    }                     
+                )
             case "temp_pic":
                 data = await get_data()
                 data.sort(key=lambda x:x["temp"], reverse=True)
@@ -429,19 +427,18 @@ async def webhook(request: Request):
                 buffer = BytesIO()
                 img.save(buffer, format="PNG")
                 buffer.seek(0)
-                url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
 
-                async with httpx.AsyncClient() as client:
-                    response = await client.post(
-                        url,
-                        data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
+                await telegram_request("sendPhoto", 
+                    data={
+                        "chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
                         "parse_mode": "HTML",
                         "caption": text
-                        },
-                        files={
-                            "photo": ("report.png", buffer, "image/png")
-                        }
-                    )
+                    },
+                    files={
+                        "photo": ("report.png", buffer, "image/png")
+                    }                     
+                )
+
             case t if "station" in t:
                 j = t[8:]
                 if j != "all":
@@ -494,38 +491,17 @@ async def webhook(request: Request):
                     buffer = BytesIO()
                     img.save(buffer, format="PNG")
                     buffer.seek(0)
-                    url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
 
-                    async with httpx.AsyncClient() as client:
-                        response = await client.post(
-                            url,
-                            data={"chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
+                    await telegram_request("sendPhoto", 
+                        data={
+                            "chat_id": callback.chat_id, "reply_to_message_id": callback.message_id,
                             "parse_mode": "HTML",
                             "caption": text
-                            },
-                            files={
-                                "photo": ("report.png", buffer, "image/png")
-                            }
-                        )
-
-                    # await send_message_data(data={
-                    #     "chat_id": callback.chat_id,
-                    #     "text": text,
-                    #     "reply_to_message_id": callback.message_id,
-                    #     "parse_mode": "HTML"
-                    #     # "reply_markup":
-                    #     # {
-                    #     #     "inline_keyboard":
-                    #     #     [
-                    #     #         [
-                    #     #             {"text": "زمان آخرین آپدیت", "callback_data": "up_time_0", "style": "primary"}
-                    #     #         ],
-                    #     #         [
-                    #     #             {"text": "بازگشت", "callback_data": "back_3", "style": "danger"}
-                    #     #         ]
-                    #     #     ]
-                    #     # }
-                    # })
+                        },
+                        files={
+                            "photo": ("report.png", buffer, "image/png")
+                        }                     
+                    )
             case "now_temp":
                 data = await get_data()
                 data.sort(key=lambda x:x["temp"], reverse=True)
@@ -698,7 +674,6 @@ async def webhook(request: Request):
                         buffer = BytesIO()
                         img[0].save(buffer, format="PNG")
                         buffer.seek(0)
-                        url = f"https://api.telegram.org/bot{TOKEN}/editMessageMedia"
 
                         keyboard = [
                             [
@@ -715,26 +690,24 @@ async def webhook(request: Request):
                             ]
                         ]
 
-                        async with httpx.AsyncClient() as client:
-                            response = await client.post(
-                                url,
-                                data={
-                                    "chat_id": callback.chat_id,
-                                    "message_id": callback.message_id,
-                                    "media": json.dumps({
-                                        "type": "photo",
-                                        "media": "attach://photo",
-                                        "caption": caption[0]
-                                    }),
-                                    "reply_markup":
-                                    json.dumps({
-                                        "inline_keyboard": keyboard
-                                    })
-                                },
-                                files={
-                                    "photo": (f"{caption[1]}.png", buffer, "image/png")
-                                }
-                            )
+                        await telegram_request("editMessageMedia", 
+                            data={
+                                "chat_id": callback.chat_id,
+                                "message_id": callback.message_id,
+                                "media": json.dumps({
+                                    "type": "photo",
+                                    "media": "attach://photo",
+                                    "caption": caption[0]
+                                }),
+                                "reply_markup":
+                                json.dumps({
+                                    "inline_keyboard": keyboard
+                                })
+                            },
+                            files={
+                                "photo": (f"{caption[1]}.png", buffer, "image/png")
+                            }       
+                        )
                 except Exception as e:
                     print(e)
                     return e
@@ -986,24 +959,19 @@ async def webhook(request: Request):
                 ]
             ]
 
-            url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
-            
-            async with httpx.AsyncClient() as client:
-                with open(os.path.join(BASE_DIR, "templates", "logo.jpg"), "rb") as photo:
-                    response = await client.post(
-                        url,
-                        data={"chat_id": msg.chat_id, "reply_to_message_id": msg.message_id,
-                            "caption": "گزینه مورد نظر را انتخاب کنید",
-                            "reply_markup":
-                            json.dumps({
-                                "inline_keyboard": keyboard
-                            })
-                        },
-                        files={
-                            "photo": ("logo.jpg", photo, "image/jpg")
-                        }
-                    )
-
+            with open(os.path.join(BASE_DIR, "templates", "logo.jpg"), "rb") as photo:
+                await telegram_request("sendPhoto", 
+                    data={"chat_id": msg.chat_id, "reply_to_message_id": msg.message_id,
+                        "caption": "گزینه مورد نظر را انتخاب کنید",
+                        "reply_markup":
+                        json.dumps({
+                            "inline_keyboard": keyboard
+                        })
+                    },
+                    files={
+                        "photo": ("logo.jpg", photo, "image/jpg")
+                    }                     
+                )
         case f if "نقشه های پیش بینی" in f:
             keyboard = [
                 {"text": "بارش", "callback_data": "fmap_rain", "style": "primary"},
@@ -1028,19 +996,16 @@ async def webhook(request: Request):
             buffer = BytesIO()
             img.save(buffer, format="PNG")
             buffer.seek(0)
-            url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
 
-            async with httpx.AsyncClient() as client:
-                response = await client.post(
-                    url,
-                    data={"chat_id": msg.chat_id, "reply_to_message_id": msg.message_id,
+            await telegram_request("sendPhoto", 
+                data={"chat_id": msg.chat_id, "reply_to_message_id": msg.message_id,
                     "parse_mode": "HTML",
                     "caption": "وضعیت فعلی ایستگاه های مازندران\n@mazmet_bot"
-                    },
-                    files={
-                        "photo": ("report.png", buffer, "image/png")
-                    }
-                )
+                },
+                files={
+                    "photo": ("report.png", buffer, "image/png")
+                }                   
+            )
     # match status:
     #     case "main":
     #         pass
