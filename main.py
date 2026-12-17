@@ -959,9 +959,12 @@ async def webhook(request: Request):
                 ]
             ]
 
+            print(msg.chat_id)
             with open(os.path.join(BASE_DIR, "templates", "logo.jpg"), "rb") as photo:
                 await telegram_request("sendPhoto", 
-                    data={"chat_id": msg.chat_id, "reply_to_message_id": msg.message_id,
+                    data={
+                        "chat_id": msg.chat_id, 
+                        "reply_to_message_id": msg.message_id,
                         "caption": "گزینه مورد نظر را انتخاب کنید",
                         "reply_markup":
                         json.dumps({
@@ -972,6 +975,7 @@ async def webhook(request: Request):
                         "photo": ("logo.jpg", photo, "image/jpg")
                     }                     
                 )
+
         case f if "نقشه های پیش بینی" in f:
             keyboard = [
                 {"text": "بارش", "callback_data": "fmap_rain", "style": "primary"},
@@ -996,16 +1000,19 @@ async def webhook(request: Request):
             buffer = BytesIO()
             img.save(buffer, format="PNG")
             buffer.seek(0)
+            url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
 
-            await telegram_request("sendPhoto", 
-                data={"chat_id": msg.chat_id, "reply_to_message_id": msg.message_id,
+            async with httpx.AsyncClient() as client:
+                response = await client.post(
+                    url,
+                    data={"chat_id": msg.chat_id, "reply_to_message_id": msg.message_id,
                     "parse_mode": "HTML",
                     "caption": "وضعیت فعلی ایستگاه های مازندران\n@mazmet_bot"
-                },
-                files={
-                    "photo": ("report.png", buffer, "image/png")
-                }                   
-            )
+                    },
+                    files={
+                        "photo": ("report.png", buffer, "image/png")
+                    }
+                )
     # match status:
     #     case "main":
     #         pass
