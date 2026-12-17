@@ -323,9 +323,9 @@ async def webhook(request: Request):
                         "message_id": callback.message_id
                     })
                     await send_message_data(data={
-                        "chat_id": msg.chat_id,
+                        "chat_id": callback.chat_id,
                         "text": (
-                            f"سلام <b>{msg.user.first_name}</b> به ربات هواشناسی مازندران خوش آمدید\n"
+                            f"سلام <b>{callback.user.first_name}</b> به ربات هواشناسی مازندران خوش آمدید\n"
                             "از منوی زیر میتونید برای دریافت خدمات استفاده کنید"
                         ),
                         "parse_mode": "HTML",
