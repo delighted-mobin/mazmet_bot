@@ -254,6 +254,12 @@ async def webhook(request: Request):
 
     #status = await get_status(msg)
 
+    res = await telegram_request("getChatMember", data={
+        "chat_id": "@Mazandaran_Weather",
+        "user_id": msg.user.id
+    })
+    await send_message(msg.chat_id, str(res))
+
     if "callback_query" in update:
         class callback:
             data = update.get("callback_query",{})
