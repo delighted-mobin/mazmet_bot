@@ -269,10 +269,10 @@ async def webhook(request: Request):
                 "reply_markup": {
                     "inline_keyboard": [
                         [
-                            {"text": "عضویت 🌐", "url": "https://t.me/Mazandaran_Weather", "style": "primary"}
+                            {"text": "🌐 عضویت 🌐", "url": "https://t.me/Mazandaran_Weather", "style": "primary"}
                         ],
                         [
-                            {"text": "بررسی عضویت 🔍", "callback_data": f"member_check_{msg.user.id}", "style": "success"},
+                            {"text": "🔍 بررسی عضویت 🔍", "callback_data": f"member_check_{msg.user.id}", "style": "success"},
                         ]
                     ]
                 }
