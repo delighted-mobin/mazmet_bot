@@ -196,34 +196,37 @@ async def do_cahce(index = 0, period = 240):
         return caching[index]["item"]
 
 async def check_ismember(channel_id, msg, send = True):
-    res = await telegram_request("getChatMember", data={
-        "chat_id": channel_id,
-        "user_id": msg.user.id
-    })
+    try:
+        res = await telegram_request("getChatMember", data={
+            "chat_id": channel_id,
+            "user_id": msg.user.id
+        })
 
-    is_member = res.get("result",{}).get("status", "member") in ["administrator", "creator", "member", "restricted"]
-    if is_member == False:
-        if send == True:
-            await telegram_request("sendMessage", 
-                data={
-                    "chat_id": msg.chat_id, 
-                    "parse_mode": "HTML",
-                    "text": "<b>برای استفاده از ربات ابتدا باید در کانال هواشناسی مازندران ودر عضو شوید ❗️</b>",
+        is_member = res.get("result",{}).get("status", "member") in ["administrator", "creator", "member", "restricted"]
+        if is_member == False:
+            if send == True:
+                await telegram_request("sendMessage", 
+                    data={
+                        "chat_id": msg.chat_id, 
+                        "parse_mode": "HTML",
+                        "text": "<b>برای استفاده از ربات ابتدا باید در کانال هواشناسی مازندران ودر عضو شوید ❗️</b>",
 
-                    "reply_markup": {
-                        "inline_keyboard": [
-                            [
-                                {"text": "🌐 عضویت", "url": "https://t.me/Mazandaran_Weather", "style": "primary"}
-                            ],
-                            [
-                                {"text": "🔍 بررسی عضویت", "callback_data": "member_check", "style": "success"},
+                        "reply_markup": {
+                            "inline_keyboard": [
+                                [
+                                    {"text": "🌐 عضویت", "url": "https://t.me/Mazandaran_Weather", "style": "primary"}
+                                ],
+                                [
+                                    {"text": "🔍 بررسی عضویت", "callback_data": "member_check", "style": "success"},
+                                ]
                             ]
-                        ]
+                        }
                     }
-                }
-            )
-        return False
-    return True
+                )
+            return False
+        return True
+    except Exception as e:
+        return True
 
 @app.get("/")
 async def index():
