@@ -271,7 +271,7 @@ async def webhook(request: Request):
                     "inline_keyboard": [
                         [
                             {"text": "عضویت", "url": "https://t.me/Mazandaran_Weather"}
-                        ]
+                        ],
                         [
                             {"text": "بررسی عضویت", "callback_data": f"member_check_{msg.user.id}", "style": "success"},
                         ]
