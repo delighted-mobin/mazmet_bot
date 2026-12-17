@@ -258,7 +258,7 @@ async def webhook(request: Request):
         "chat_id": "@Mazandaran_Weather",
         "user_id": msg.user.id
     })
-    await send_message(msg.chat_id, str(res))
+    await send_message(msg.chat_id, str(res)["result"]["status"])
 
     if "callback_query" in update:
         class callback:
