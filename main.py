@@ -213,10 +213,10 @@ async def check_ismember(channel_id, msg, send = True):
                     "reply_markup": {
                         "inline_keyboard": [
                             [
-                                {"text": "🌐 عضویت 🌐", "url": "https://t.me/Mazandaran_Weather", "style": "primary"}
+                                {"text": "🌐 عضویت", "url": "https://t.me/Mazandaran_Weather", "style": "primary"}
                             ],
                             [
-                                {"text": "🔍 بررسی عضویت 🔍", "callback_data": "member_check", "style": "success"},
+                                {"text": "🔍 بررسی عضویت", "callback_data": "member_check", "style": "success"},
                             ]
                         ]
                     }
