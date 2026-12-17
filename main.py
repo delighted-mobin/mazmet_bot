@@ -39,11 +39,18 @@ async def telegram_request(method, data, files=None):
         return None
 
     try:
-        response = await app.state.http.post(
-            f"{TELEGRAM_API}/{method}",
-            data=data,
-            files=files
-        )
+        response = None
+        if files == None:
+            response = await app.state.http.post(
+                f"{TELEGRAM_API}/{method}",
+                json=data
+            )
+        else:
+            response = await app.state.http.post(
+                f"{TELEGRAM_API}/{method}",
+                data=data,
+                files=files
+            )            
         
         if response.status_code != 200:
             print("Telegram Error:", response.text)
