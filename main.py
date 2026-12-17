@@ -1111,16 +1111,13 @@ async def webhook(request: Request):
                 }
             })
         case "🌀 وضعیت فعلی مازندران":
+
+            res = await send_message(msg.chat_id, "♻️ درحال تهیه نقشه وضعیت فعلی ایستگاه های مازندران...")
             img = await st.do_nowweather()
             buffer = BytesIO()
             img[0].save(buffer, format="PNG")
             buffer.seek(0)
-
-            res = await send_message("sendMessage",{
-                "chat_id": msg.chat_id,
-                "text": "♻️ درحال تهیه نقشه وضعیت فعلی ایستگاه های مازندران..."
-            })
-
+            
             await telegram_request("deleteMessage", {
                 "chat_id": res.chat_id,
                 "message_id": res.message_id
