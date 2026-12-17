@@ -262,8 +262,8 @@ async def webhook(request: Request):
     if is_member == False:
         await telegram_request("sendMessage", 
             data={
-                "chat_id": callback.chat_id, 
-                "reply_to_message_id": callback.message_id,
+                "chat_id": msg.chat_id, 
+                "reply_to_message_id": msg.message_id,
                 "parse_mode": "HTML",
                 "text": "<b>❗️ برای استفاده از ربات ابتدا باید در کانال هواشناسی مازندران ودر عضو شوید</b>\n• ابتدا برروی عضویت کلیک کنید و عضو کانال شوید, سپس برروی دکمه بررسی عضویت کلیک کنید تا عضویت شما تایید شود.",
 
