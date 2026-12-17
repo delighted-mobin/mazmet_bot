@@ -258,7 +258,8 @@ async def webhook(request: Request):
         "chat_id": "@Mazandaran_Weather",
         "user_id": msg.user.id
     })
-    await send_message(msg.chat_id, str(res["result"]["status"]))
+    is_member = res.get("result","none").get("status", "none") in ["administrator", "creator", "member", "restricted"]
+    await send_message(msg.chat_id, str(is_member))
 
     if "callback_query" in update:
         class callback:
