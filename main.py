@@ -201,7 +201,7 @@ async def check_ismember(channel_id, msg, send = True):
         "user_id": msg.user.id
     })
 
-    is_member = res.get("result","none").get("status", "none") in ["administrator", "creator", "member", "restricted"]
+    is_member = res.get("result",{}).get("status", "member") in ["administrator", "creator", "member", "restricted"]
     if is_member == False:
         if send == True:
             await telegram_request("sendMessage", 
@@ -1119,8 +1119,8 @@ async def webhook(request: Request):
             buffer.seek(0)
 
             await telegram_request("deleteMessage", {
-                "chat_id": res.get("result",0).get("chat_id",0).get("id",0),
-                "message_id": res.get("result",0).get("message_id",0)
+                "chat_id": res.get("result",{}).get("chat_id",{}).get("id",0),
+                "message_id": res.get("result",{}).get("message_id",{})
             })
 
             await telegram_request("sendPhoto", 
