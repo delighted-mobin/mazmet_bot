@@ -807,5 +807,5 @@ async def do_nowweather():
             anchor="mm"
         )
 
-    main.caching.append({"key": f"do_nowweather", "item": backgroud, "last_use": datetime.datetime.now()})
-    return backgroud
+    main.caching.append({"key": f"do_nowweather", "item": [backgroud, u_time.strftime("%Y/%m/%d %H:%M")], "last_use": datetime.datetime.now()})
+    return backgroud, u_time.strftime("%Y/%m/%d %H:%M")

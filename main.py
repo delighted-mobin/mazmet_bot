@@ -1113,14 +1113,23 @@ async def webhook(request: Request):
         case "🌀 وضعیت فعلی مازندران":
             img = await st.do_nowweather()
             buffer = BytesIO()
-            img.save(buffer, format="PNG")
+            img[0].save(buffer, format="PNG")
             buffer.seek(0)
-            url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
+
+            res = await send_message("sendMessage",{
+                "chat_id": msg.chat_id,
+                "text": "♻️ درحال تهیه نقشه وضعیت فعلی ایستگاه های مازندران..."
+            })
+
+            await telegram_request("deleteMessage", {
+                "chat_id": res.chat_id,
+                "message_id": res.message_id
+            })
 
             await telegram_request("sendPhoto", 
                 data={"chat_id": msg.chat_id, "reply_to_message_id": msg.message_id,
                     "parse_mode": "HTML",
-                    "caption": "وضعیت فعلی ایستگاه های مازندران\n@mazmet_bot"
+                    "caption": f"وضعیت فعلی ایستگاه های مازندران\n🗓 {img[1]}\n@mazmet_bot"
                 },
                 files={
                     "photo": ("report.png", buffer, "image/png")
