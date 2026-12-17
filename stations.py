@@ -94,15 +94,7 @@ async def get_station_by_id(station_id):
             else:
                 return main.caching[x]["item"]
 
-    client = httpx.AsyncClient(
-        timeout=10,
-        limits=httpx.Limits(
-            max_connections=30,
-            max_keepalive_connections=20
-        )
-    )
-
-    resp = await client.get(f"https://webapp.irimo.ir/metapi/weatherapi.php?code={station_id}")
+    resp = await main.app.state.http.get(f"https://webapp.irimo.ir/metapi/weatherapi.php?code={station_id}")
     resp.raise_for_status()
     _data = resp.json()
     data = []
@@ -136,15 +128,7 @@ async def do_station(station_id):
             else:
                 return main.caching[x]["item"]
 
-    client = httpx.AsyncClient(
-            timeout=10,
-            limits=httpx.Limits(
-                max_connections=30,
-                max_keepalive_connections=20
-        )
-    )
-
-    resp = await client.get(f"https://webapp.irimo.ir/metapi/weatherapi.php?code={station_id}")
+    resp = await main.app.state.http.get(f"https://webapp.irimo.ir/metapi/weatherapi.php?code={station_id}")
     resp.raise_for_status()
     _data = resp.json()
 
@@ -263,6 +247,16 @@ async def do_station(station_id):
 
 async def do_nowweather():
 
+    for x,i in enumerate(main.caching):
+        if i["key"] == f"do_nowweather":
+            d,_d = datetime.datetime.now(), main.caching[x]["last_use"]
+            diff = d - _d
+            
+            if diff.total_seconds() > 200:
+                break
+            else:
+                return main.caching[x]["item"]
+
     BACKGROUND = os.path.join(BASE_DIR, "templates", "mazandaran_map.png")
     NONE = os.path.join(BASE_DIR, "templates","icon", "none.png")
     POINTER = os.path.join(BASE_DIR,"templates","icon", "pointer.png")
@@ -283,16 +277,7 @@ async def do_nowweather():
     
     data = []
 
-    client = httpx.AsyncClient(
-            timeout=10,
-            limits=httpx.Limits(
-                max_connections=30,
-                max_keepalive_connections=20
-        )
-    )
-
-
-    resp = await client.get(f"https://webapp.irimo.ir/metapi/public.json")
+    resp = await main.app.state.http.get(f"https://webapp.irimo.ir/metapi/public.json")
     _data = resp.json()
 
     positions = [
@@ -822,4 +807,5 @@ async def do_nowweather():
             anchor="mm"
         )
 
+    main.caching.append({"key": f"do_nowweather", "item": backgroud, "last_use": datetime.datetime.now()})
     return backgroud
