@@ -275,7 +275,6 @@ async def do_satellit(mode, times, tafkik, datetime:datetime, period):
         else:
             pass
 
-
         session = requests.session()
         session.headers.update(headers)
 
@@ -294,6 +293,39 @@ async def do_satellit(mode, times, tafkik, datetime:datetime, period):
                 resp = session.get(l, headers=headers, timeout=20)
                 if str(resp) == "<Response [200]>":
                     break
+
+        if str(resp) != "<Response [200]>":
+            n = datetime.datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}", "%Y/%m/%d %H:%M") - timedelta(minutes=period-2)
+            _h = n.hour
+            _m = n.minute
+
+            for x in times:
+                if _m >= x["b_time"][0] and _m < x["b_time"][1]:
+                    _m = x["r_time"]
+                    break
+
+            if _h < 10:
+                _h = f"0{_h}"
+
+            for i in links:
+                #link[0]:
+                #0-47 = url
+                #47-73 = sattel name
+                #73-86 = date
+                #86- = z.file format
+
+                #link[1]:
+                #0-12 = img code
+                #12-54 = url
+                #54-70 = date
+                #70- = code
+                l1 = f"{link[1][:73]}{n.strftime("%Y%m%d")}-{_h}{_m}{link[1][86:]}"
+                l = f"https://{i}{link[1][12:54]}{n.strftime("%Y_%m_%d")}_{_h}_{_m}{link[1][70:]}"
+
+                res =  session.get(l1, headers=headers, timeout=20)                
+                resp = session.get(l, headers=headers, timeout=20)
+                if str(resp) == "<Response [200]>":
+                    break 
 
         # if str(resp) != "<Response [200]>":
         #     for i in links:
