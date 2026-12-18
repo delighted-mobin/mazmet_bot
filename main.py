@@ -970,6 +970,20 @@ async def webhook(request: Request):
             for i in users:
                 id = int(str(i).replace(",","").replace("(","").replace(")",""))
                 await send_message(id, text)
+    elif "/af" in msg.text:
+        if msg.user.id == 5859474607:
+            src_msg_id = message.get("reply_to_message", {}).get("message_id", 0)
+            users = await sql.output("SELECT chat_id FROM users")
+            if src_msg_id != 0:
+                for i in users:
+                    id = int(str(i).replace(",","").replace("(","").replace(")",""))
+                    await telegram_request("copyMessage",{
+                        "chat_id": msg.chat_id,
+                        "from_chat_id": msg.chat_id,
+                        "message_id": src_msg_id,
+                    })
+            else:
+                await send_reply(msg.chat_id, msg.message_id,"اول روی یه پیام ریپلای کن")
 
     match msg.text:
         case f if "آمار بارش" in f:
