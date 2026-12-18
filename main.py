@@ -978,7 +978,7 @@ async def webhook(request: Request):
                 for i in users:
                     id = int(str(i).replace(",","").replace("(","").replace(")",""))
                     await telegram_request("copyMessage",{
-                        "chat_id": msg.chat_id,
+                        "chat_id": id,
                         "from_chat_id": msg.chat_id,
                         "message_id": src_msg_id,
                     })
