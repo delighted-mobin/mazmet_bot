@@ -295,7 +295,7 @@ async def do_satellit(mode, times, tafkik, datetime:datetime, period):
                     break
 
         if str(resp) != "<Response [200]>":
-            n = datetime.datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}", "%Y/%m/%d %H:%M") - timedelta(minutes=period-2)
+            n = dt.datetime.strptime(f"{now.year}/{now.month}/{now.day} {hour}:{min}", "%Y/%m/%d %H:%M") - timedelta(minutes=period-2)
             _h = n.hour
             _m = n.minute
 
