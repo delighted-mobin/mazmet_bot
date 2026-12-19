@@ -273,8 +273,8 @@ async def check_ismember(channel_id, msg, send = True):
 
 async def update_data_schedule():
     data = await get_data()
-    db = sql.connect_db()
-    sql.input("UPDATE public SET public_data = ?", str(data), db)
+    db = await sql.connect_db()
+    await sql.input("UPDATE public SET public_data = ?", str(data), db)
 
 @app.get("/")
 async def index():
