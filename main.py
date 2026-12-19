@@ -272,6 +272,7 @@ async def check_ismember(channel_id, msg, send = True):
         return True
 
 async def update_data_schedule():
+    app.state.http = httpx.AsyncClient(timeout=15)
     data = await get_data()
     db = await sql.connect_db()
     await sql.input("UPDATE public SET public_data = ?", f"'{str(data)}'", db)
