@@ -494,7 +494,7 @@ async def webhook(request: Request):
             case t if "__rain" in t:
                 j = str(t).replace("__rain", "")
                 data = await get_data(1)
-                await send_message(msg.chat_id, str(data))
+                await send_message(callback.chat_id, str(data))
 
             case t if "up_time" in t:
                 j = t[8:]
