@@ -275,7 +275,7 @@ async def update_data_schedule():
     app.state.http = httpx.AsyncClient(timeout=15)
     data = await get_data()
     db = await sql.connect_db()
-    await sql.input("UPDATE public SET public_data = ?", (str(data),), db)
+    await sql.input("UPDATE public SET public_data = ? date = ?", (str(data),str(datetime.datetime.now().strftime("%Y/%m/%d %H:%M")),), db)
 
 @app.get("/")
 async def index():
