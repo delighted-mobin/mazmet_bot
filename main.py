@@ -205,7 +205,6 @@ async def get_data(mode = 0) -> list:
                     "data_time": "2026/00/00 00:00"
                 })
             return stations
-        
 
 async def cache(mode:str, key:str, period:int):
     match mode:
@@ -271,6 +270,11 @@ async def check_ismember(channel_id, msg, send = True):
         return True
     except Exception as e:
         return True
+
+async def update_data_schedule():
+    data = await get_data()
+    db = sql.connect_db()
+    sql.input("UPDATE public SET public_data = ?", str(data), db)
 
 @app.get("/")
 async def index():

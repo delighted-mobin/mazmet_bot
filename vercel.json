@@ -10,5 +10,12 @@
       "src": "/.*",
       "dest": "main.py"
     }
-  ]
+  ],
+  "schedules": {
+    "jobs": {
+      "runtime": "python",
+      "root": ".",
+      "entrypoint": "jobs.tasks"
+    }
+  }
 }
