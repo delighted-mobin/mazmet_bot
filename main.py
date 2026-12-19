@@ -128,7 +128,7 @@ async def setWebhook(token, secret) -> list:
 #     except Exception as e:
 #         return str(e)
 
-async def get_data() -> list:
+async def get_data(mode = 0) -> list:
     for x,i in enumerate(caching):
         if i["key"] == "data":
             d,_d = datetime.datetime.now(), caching[x]["last_use"]
@@ -140,28 +140,52 @@ async def get_data() -> list:
             else:
                 return caching[x]["item"]
 
-    response = await app.state.http.post("https://webapp.irimo.ir/metapi/msglist.php")
-    resp = response.json()
-    
-    stations = []
-    for data in resp:
-        if data["province"] == "Mazandaran":
-            stations.append(
-                {
-                    "name": data.get("station", "نامشخص"),
-                    "rain_24": float(data.get("rrr24", 0)),
-                    "rain_6": float(data.get("rrr6", 0)),
-                    "temp": float(data.get("t", 0)),
-                    "t_min": float(data.get("t_min", 0)),
-                    "t_max": float(data.get("t_max", 0)),
-                    "lat": float(data.get("lat", 0)),                    
-                    "lon": float(data.get("lon", 0)),
-                    "data_time": data.get("data_time", "2026/00/00 00:00")
-                }
-            )
+    if mode == 0:
+        response = await app.state.http.post("https://webapp.irimo.ir/metapi/msglist.php")
+        resp = response.json()
+        
+        stations = []
+        for data in resp:
+            if data["province"] == "Mazandaran":
+                stations.append(
+                    {
+                        "name": data.get("station", "نامشخص"),
+                        "rain_24": float(data.get("rrr24", 0)),
+                        "rain_6": float(data.get("rrr6", 0)),
+                        "temp": float(data.get("t", 0)),
+                        "t_min": float(data.get("t_min", 0)),
+                        "t_max": float(data.get("t_max", 0)),
+                        "lat": float(data.get("lat", 0)),                    
+                        "lon": float(data.get("lon", 0)),
+                        "data_time": data.get("data_time", "2026/00/00 00:00")
+                    }
+                )
 
-    caching.append({"key": "data", "item": stations, "last_use": datetime.datetime.now()})
-    return stations
+        caching.append({"key": "data", "item": stations, "last_use": datetime.datetime.now()})
+        return stations
+    elif mode == 1:
+        stations = []
+
+        data = []
+        resp = await app.state.http.post("https://webapp.irimo.ir/metapi/public.json")
+        _data = resp.json()
+
+        for x,i in enumerate(_data):
+            if i["province_id"] == 2 and i["rrr24"] != None:
+                stations.append(
+                    {
+                        "name": str(_data.get("station", "نامشخص")),
+                        "rain_24": float(str(_data.get("rrr24", 0))),
+                        "rain_6": float(str(_data.get("rrr6", 0))),
+                        "temp": float(str(_data.get("t", 0))),
+                        "t_min": float(str(_data.get("t_min", 0))),
+                        "t_max": float(str(_data.get("t_max", 0))),
+                        "lat": float(str(_data.get("lat", 0))),                    
+                        "lon": float(str(_data.get("lon", 0))),
+                        "data_time": str(_data.get("data_time", "2026/00/00 00:00"))
+                    })
+
+        return stations
 
 async def cache(mode:str, key:str, period:int):
     match mode:
@@ -467,6 +491,11 @@ async def webhook(request: Request):
                         ]
                     }                    
                 })
+            case t if "__rain" in t:
+                j = str(t).replace("__rain", "")
+                data = await get_data(1)
+                await send_message(msg.chat_id, str(data))
+
             case t if "up_time" in t:
                 j = t[8:]
                 data = await get_data()
@@ -1004,6 +1033,7 @@ async def webhook(request: Request):
                            {"text": "📊 نمودار مقایسه بارش", "callback_data": "rain_chart", "style": "success"}   
                         ],
                         [
+                            {"text": "🌧 بارش 48 ساعته", "callback_data": "48__rain", "style": "success"},
                             {"text": "🌧 بارش 24 ساعته", "callback_data": "24_rain", "style": "success"},
                             {"text": "🌦 بارش 6 ساعته", "callback_data": "6_rain", "style": "success"},
                         ]   
