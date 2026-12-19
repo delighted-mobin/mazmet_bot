@@ -140,52 +140,72 @@ async def get_data(mode = 0) -> list:
             else:
                 return caching[x]["item"]
 
+    stations = []
+
     if mode == 0:
-        response = await app.state.http.post("https://webapp.irimo.ir/metapi/msglist.php")
-        resp = response.json()
-        
-        stations = []
-        for data in resp:
-            if data["province"] == "Mazandaran":
-                stations.append(
-                    {
-                        "name": data.get("station", "نامشخص"),
-                        "rain_24": float(data.get("rrr24", 0)),
-                        "rain_6": float(data.get("rrr6", 0)),
-                        "temp": float(data.get("t", 0)),
-                        "t_min": float(data.get("t_min", 0)),
-                        "t_max": float(data.get("t_max", 0)),
-                        "lat": float(data.get("lat", 0)),                    
-                        "lon": float(data.get("lon", 0)),
-                        "data_time": data.get("data_time", "2026/00/00 00:00")
-                    }
-                )
+        try:
+            response = await app.state.http.post("https://webapp.irimo.ir/metapi/msglist.php")
+            resp = response.json()
+            
+            for data in resp:
+                if data["province"] == "Mazandaran":
+                    stations.append(
+                        {
+                            "name": data.get("station", "نامشخص"),
+                            "rain_24": float(data.get("rrr24", 0)),
+                            "rain_6": float(data.get("rrr6", 0)),
+                            "temp": float(data.get("t", 0)),
+                            "t_min": float(data.get("t_min", 0)),
+                            "t_max": float(data.get("t_max", 0)),
+                            "lat": float(data.get("lat", 0)),                    
+                            "lon": float(data.get("lon", 0)),
+                            "data_time": data.get("data_time", "2026/00/00 00:00")
+                        }
+                    )
 
-        caching.append({"key": "data", "item": stations, "last_use": datetime.datetime.now()})
-        return stations
+            caching.append({"key": "data", "item": stations, "last_use": datetime.datetime.now()})
+            return stations
+        except Exception as e:
+            await get_data(1)
+            return
     elif mode == 1:
-        stations = []
+        try:
+            data = []
+            resp = await app.state.http.post("https://webapp.irimo.ir/metapi/public.json")
+            _data = resp.json()
 
-        data = []
-        resp = await app.state.http.post("https://webapp.irimo.ir/metapi/public.json")
-        _data = resp.json()
+            for x,i in enumerate(_data):
+                if i["province_id"] == 2 and i["rrr24"] != None:
+                    stations.append(
+                        {
+                            "name": str(i.get("local_station", "نامشخص")),
+                            "rain_24": float(str(i.get("rrr24", 0))),
+                            "rain_6": float(str(i.get("rrr6", 0))),
+                            "temp": float(str(i.get("t", 0))),
+                            "t_min": float(str(i.get("t_min", 0))),
+                            "t_max": float(str(i.get("t_max", 0))),
+                            "lat": float(str(i.get("lat", 0))),                    
+                            "lon": float(str(i.get("lon", 0))),
+                            "data_time": str(i.get("data_time", "2026/00/00 00:00"))
+                        })
 
-        for x,i in enumerate(_data):
-            if i["province_id"] == 2 and i["rrr24"] != None:
-                stations.append(
-                    {
-                        "name": str(i.get("local_station", "نامشخص")),
-                        "rain_24": float(str(i.get("rrr24", 0))),
-                        "rain_6": float(str(i.get("rrr6", 0))),
-                        "temp": float(str(i.get("t", 0))),
-                        "t_min": float(str(i.get("t_min", 0))),
-                        "t_max": float(str(i.get("t_max", 0))),
-                        "lat": float(str(i.get("lat", 0))),                    
-                        "lon": float(str(i.get("lon", 0))),
-                        "data_time": str(i.get("data_time", "2026/00/00 00:00"))
-                    })
-
-        return stations
+            caching.append({"key": "data", "item": stations, "last_use": datetime.datetime.now()})
+            return stations
+        except Exception as e:
+            for i in range(1,25):
+                stations.append({
+                    "name": "خطا در دریافت اطلاعات",
+                    "rain_24": 0.0,
+                    "rain_6": 0.0,
+                    "temp": 0.0,
+                    "t_min": 0.0,
+                    "t_max": 0.0,
+                    "lat": 0.0,                    
+                    "lon": 0.0,
+                    "data_time": "2026/00/00 00:00"
+                })
+            return stations
+        
 
 async def cache(mode:str, key:str, period:int):
     match mode:
@@ -429,7 +449,7 @@ async def webhook(request: Request):
                     }
                 })
             case "24_rain":
-                data = await get_data(1)
+                data = await get_data()
                 data.sort(key=lambda x:x["rain_24"], reverse=True)
                 dt = jdatetime.datetime.now() + timedelta(hours=3, minutes=30)
                 date = dt.strftime("%Y/%m/%d")
