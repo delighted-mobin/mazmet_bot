@@ -174,15 +174,15 @@ async def get_data(mode = 0) -> list:
             if i["province_id"] == 2 and i["rrr24"] != None:
                 stations.append(
                     {
-                        "name": str(_data.get("station", "نامشخص")),
-                        "rain_24": float(str(_data.get("rrr24", 0))),
-                        "rain_6": float(str(_data.get("rrr6", 0))),
-                        "temp": float(str(_data.get("t", 0))),
-                        "t_min": float(str(_data.get("t_min", 0))),
-                        "t_max": float(str(_data.get("t_max", 0))),
-                        "lat": float(str(_data.get("lat", 0))),                    
-                        "lon": float(str(_data.get("lon", 0))),
-                        "data_time": str(_data.get("data_time", "2026/00/00 00:00"))
+                        "name": str(i.get("local_station", "نامشخص")),
+                        "rain_24": float(str(i.get("rrr24", 0))),
+                        "rain_6": float(str(i.get("rrr6", 0))),
+                        "temp": float(str(i.get("t", 0))),
+                        "t_min": float(str(i.get("t_min", 0))),
+                        "t_max": float(str(i.get("t_max", 0))),
+                        "lat": float(str(i.get("lat", 0))),                    
+                        "lon": float(str(i.get("lon", 0))),
+                        "data_time": str(i.get("data_time", "2026/00/00 00:00"))
                     })
 
         return stations
