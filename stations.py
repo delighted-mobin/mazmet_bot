@@ -128,9 +128,14 @@ async def do_station(station_id):
             else:
                 return main.caching[x]["item"]
 
-    resp = await main.app.state.http.get(f"https://webapp.irimo.ir/metapi/weatherapi.php?code={station_id}")
-    resp.raise_for_status()
-    _data = resp.json()
+    # resp = await main.app.state.http.get(f"https://webapp.irimo.ir/metapi/weatherapi.php?code={station_id}")
+    # resp.raise_for_status()
+    # _data = resp.json()
+    _data = await main.get_data(3)
+    for i in _data:
+        if i["wmo_code"] == station_id:
+            _data = i
+            break
 
     months = [
         "فروردین", "اردیبهشت", "خرداد",
@@ -152,18 +157,18 @@ async def do_station(station_id):
     data = []
 
     data.append({
-        "name": _data.get("persian_title","نامشخص"),
-        "temp": _data.get("temprature_c", 0),
-        "rain24": _data.get("rain", 0),
-        "humidity": _data.get("humidity", 0),
-        "up_time": datetime.datetime.strptime(str(_data.get("update_time", "2026-0-0 00:00")).replace("T"," ").replace("+03:30", ""), "%Y-%m-%d %H:%M:%S") + timedelta(hours=3,minutes=30),
-        "desc": _data.get("weather_desc_farsi","نامشخص") if _data.get("weather_desc_farsi", "نامشخص") != "-نامشخص-" else "صاف",
-        "wind_speed": _data.get("wind_speed_ms", 0),
-        "wind_direction": _data.get("wind_direction_id", 0),
-        "visibility": _data.get("visibility", 0),
-        "feel_temp": _data.get("sensation_temperature", 0),
-        "max_temp": _data.get("max_temprature", 0),
-        "min_temp": _data.get("min_temprature", 0)
+        "name": _data.get("name","نامشخص"),
+        "temp": _data.get("t", 0),
+        "rain24": _data.get("rain_24", 0),
+        "humidity": _data.get("u", 0),
+        "up_time": datetime.datetime.strptime(str(_data.get("data_time", "2026-0-0 00:00")), "%Y-%m-%d %H:%M:%S") + timedelta(hours=3,minutes=30),
+        "desc": _data.get("weather","نامشخص") if _data.get("weather_desc_farsi", "نامشخص") != "-نامشخص-" else "صاف",
+        "wind_speed": _data.get("ff", 0),
+        "wind_direction": _data.get("dd", 0),
+        "visibility": _data.get("vv", 0),
+        "feel_temp": _data.get("tf", 0),
+        "max_temp": _data.get("t_max", 0),
+        "min_temp": _data.get("t_min", 0)
     })
     data = data[0]
 
@@ -171,7 +176,7 @@ async def do_station(station_id):
         data["name"] = "دشت ناز"
 
     wind = "شمالی" if data["wind_direction"] < 15 or data["wind_direction"] >= 345 else "شمال شرقی" if  data["wind_direction"] >= 15 and data["wind_direction"] < 75 else "شرقی" if data["wind_direction"] >= 75 and data["wind_direction"] < 105 else "جنوب شرقی " if data["wind_direction"] >= 105 and data["wind_direction"] < 165 else "جنوبی" if data["wind_direction"] >= 165 and data["wind_direction"] < 195 else "جنوب غربی" if data["wind_direction"] >= 195 and data["wind_direction"] < 255 else "غربی" if data["wind_direction"] >= 255 and data["wind_direction"] < 285 else "شمال غربی" if data["wind_direction"] >= 285 and data["wind_direction"] < 345 else "آرام"
-    wind_s = str(data["wind_speed"]).replace("m","")
+    wind_s = str(data["wind_speed"])
     wind_caption = fa(f" متر بر ثانیه - {wind} ")+fa_num(wind_s) if wind_s != "0" else fa("بدون وزش محسوس - آرام")
     wind_km_caption = fa(f" {fa_num(int(wind_s)*3.6)} کیلومتر بر ساعت") if int(wind_s) != 0 else ""
     status = "clear"
