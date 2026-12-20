@@ -268,8 +268,9 @@ async def do_nowweather():
     
     data = []
 
-    resp = await main.app.state.http.get(f"https://webapp.irimo.ir/metapi/public.json")
-    _data = resp.json()
+    # resp = await main.app.state.http.get(f"https://webapp.irimo.ir/metapi/public.json")
+    # _data = resp.json()
+    _data = await main.get_data(3)
 
     positions = [
         {
@@ -532,7 +533,7 @@ async def do_nowweather():
                     u_time = datetime.datetime.strptime(i["data_time_text"], "%Y-%m-%d %H:%M:%S") + timedelta(hours=3,minutes=30)
                 if y["wmo_code"] == int(i["wmo_code"]):
 
-                    positions[w]["t"] = float(i["t"] if i["t"] != None else 0.0)
+                    positions[w]["t"] = float(i["temp"] if i["temp"] != None else 0.0)
                     positions[w]["h"] = int(float(i["u"] if i["u"] != None else 0))
                     positions[w]["wd"] = int(float(i["dd"] if i["dd"] != None else 0.0))
                     positions[w]["d"] = int(i["weather"] if i["weather"] != None else 0)
