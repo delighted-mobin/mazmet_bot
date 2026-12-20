@@ -596,8 +596,10 @@ async def webhook(request: Request):
                 for d in data:
                     stations.append({"name": d["name"], "temp": float(d["temp"])})
                     date = datetime.datetime.strptime(d["data_time"], "%Y-%m-%d %H:%M:%S")
-                    date += timedelta(hours=7)
-                    text += f"{d["name"]}: {date.hour}:{date.minute}\n"
+                    date += timedelta(hours=3, minutes=30)
+                    hour = date.hour if date.hour >= 10 else f"0{date.hour}"
+                    minute = date.minute if date.minute >= 10 else f"0{date.minute}"
+                    text += f"{d["name"]}: {hour}:{minute}\n"
 
                 await telegram_request("sendChatAction", {
                     "chat_id": callback.chat_id,
