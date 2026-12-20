@@ -368,7 +368,7 @@ async def webhook(request: Request):
 
     s = await get_data(3)
     s = ast.literal_eval(str(s[0][0]))
-    await send_message(msg.chat_id, str(s))
+    await send_message(msg.chat_id, str(s[0]["name"]))
 
     if "callback_query" not in update:
         if await check_ismember("@Mazandaran_Weather", msg) == False: 
