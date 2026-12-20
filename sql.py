@@ -24,9 +24,5 @@ async def input(params, value = None, db = db):
         return e
 
 async def output(params, value = None, db = db):
-    try:
-        res = db.execute(params, value).fetchall() if value != None else db.execute(params)
-        return res
-    except Exception as e:
-        print(e)
-        return e
+    res = db.execute(params, value).fetchall() if value != None else db.execute(params)
+    return res
