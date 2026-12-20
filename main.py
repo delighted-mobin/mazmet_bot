@@ -170,7 +170,6 @@ async def get_data(mode = 0) -> list:
             return
     elif mode == 1:
         try:
-            data = []
             resp = await app.state.http.post("https://webapp.irimo.ir/metapi/public.json")
             _data = resp.json()
 
@@ -192,20 +191,47 @@ async def get_data(mode = 0) -> list:
             caching.append({"key": "data", "item": stations, "last_use": datetime.datetime.now()})
             return stations
         except Exception as e:
-            for i in range(1,25):
-                stations.append({
-                    "name": "خطا در دریافت اطلاعات",
-                    "rain_24": 0.0,
-                    "rain_6": 0.0,
-                    "temp": 0.0,
-                    "t_min": 0.0,
-                    "t_max": 0.0,
-                    "lat": 0.0,                    
-                    "lon": 0.0,
-                    "data_time": "2026/00/00 00:00"
-                })
+            stations = await get_data(3)
             return stations
     elif mode == 2:
+        try:
+            resp = await app.state.http.post("https://webapp.irimo.ir/metapi/public.json")
+            _data = resp.json()
+
+            for x,i in enumerate(_data):
+                if i["province_id"] == 2 and i["rrr24"] != None:
+                    stations.append({
+                        "local_station": str(i["local_station"] if i["local_station"] != None else "دریافت نشد"),            
+                        "t": float(i["t"] if i["t"] != None else 0.0), #temp
+                        "u": int(float(i["u"] if i["u"] != None else 0)), #humidity
+                        "dd": int(float(i["dd"] if i["dd"] != None else 0)), #wind degree
+                        "weather": int(i["weather"] if i["weather"] != None else 0), #weather
+                        "t_min": float(i["t_min"] if i["t_min"] != None else 0.0), 
+                        "t_max": float(i["t_max"] if i["t_max"] != None else 0.0),
+                        "u_min": int(float(i["u_min"] if i["u_min"] != None else 0)),
+                        "u_max": int(float(i["u_max"] if i["u_max"] != None else 0)),
+                        "rain_24": float(i["rrr24"] if i["rrr24"] != None else 0.0),
+                        "rain_6": float(i["rrr6"] if i["rrr6"] != None else 0.0),
+                        "vv": int(float(i["vv"] if i["vv"] != None else 0)), #visible
+                        "ff": int(float(i["ff"] if i["ff"] != None else 0)), # wind speed
+                        "tf": float(i["tf"] if i["tf"] != None else 0.0), #soil temp
+                        "td": float(i["td"] if i["td"] != None else 0.0), #dew temp
+                        "p": float(i["p"] if i["p"] != None else 0.0), #pressure
+                        "p0": float(i["p0"] if i["p0"] != None else 0.0), #station pressure
+                        "pqnh": float(i["pqnh"] if i["pqnh"] != None else 0.0), ##sea pressure
+                        "lat": float(i["lat"] if i["lat"] != None else 0.0),
+                        "lon": float(i["lon"] if i["lon"] != None else 0.0),
+                        "ascii": str(i["ascii"] if i["ascii"] != None else "گزارش نشده"),
+                        "wmo_code": int(i["wmo_code"] if i["wmo_code"] != None else 0),
+                        "data_time": str(i["data_time_text"] if i["data_time_text"] != None else "2026-01-01 00:00")
+                    })
+
+            caching.append({"key": "data", "item": stations, "last_use": datetime.datetime.now()})
+            return stations
+        except Exception as e:
+            stations = await get_data(3)
+            return stations       
+    elif mode == 3:
         stations = await sql.output("SELECT public_data,date FROM public")
         return stations
 
@@ -339,7 +365,7 @@ async def webhook(request: Request):
 
     #status = await get_status(msg)
 
-    s = str(await get_data(2))
+    s = str(await get_data(3))
     await send_message(msg.chat_id, s)
 
     if "callback_query" not in update:
