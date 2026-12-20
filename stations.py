@@ -529,7 +529,7 @@ async def do_nowweather():
     for x,i in enumerate(_data):
         for w,y in enumerate(positions):
             if i["name"] == "ساری":
-                u_time = datetime.datetime.strptime(i["data_time"], "%Y-%m-%d %H:%M") + timedelta(hours=3,minutes=30)
+                u_time = datetime.datetime.strptime(i["data_time"], "%Y-%m-%d %H:%M:%S") + timedelta(hours=3,minutes=30)
             if y["wmo_code"] == int(i["wmo_code"]):
 
                 positions[w]["t"] = float(i["temp"] if i["temp"] != None else 0.0)
