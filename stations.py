@@ -132,11 +132,12 @@ async def do_station(station_id):
     # resp.raise_for_status()
     # _data = resp.json()
     _data = await main.get_data(3)
-    print(_data)
+
     for i in _data:
         if i["wmo_code"] == station_id:
             _data = i
             break
+    print(_data)
 
     months = [
         "فروردین", "اردیبهشت", "خرداد",
