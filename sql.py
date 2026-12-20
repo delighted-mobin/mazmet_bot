@@ -31,7 +31,7 @@ async def output(params, value = None, db = db):
         if db == None:
             db = await connect_db()
 
-        res = db.execute(params, value).fetchall() if value != None else db.execute(params)
+        res = db.execute(params, value).fetchall() if value != None else db.execute(params).fetchall()
         return res
     except Exception as e:
         print(e)
