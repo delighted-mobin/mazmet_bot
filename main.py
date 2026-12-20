@@ -535,8 +535,10 @@ async def webhook(request: Request):
                 
                 for i, _data in enumerate(data):
                     dt = datetime.datetime.strptime(_data["data_time"], "%Y-%m-%d %H:%M:%S")
-                    dt += timedelta(hours=7)
-                    text += f"{_data["name"]}: {dt.hour}:{dt.minute}\n"
+                    dt += timedelta(hours=3,minutes=30)
+                    hour = dt.hour if dt.hour >= 10 else f"0{dt.hour}"
+                    minute = dt.minute if dt.minute >= 10 else f"0{dt.minute}"
+                    text += f"{_data["name"]}: {hour}:{minute}\n"
                 
                 await edit_message(data={
                     "chat_id": callback.chat_id,
