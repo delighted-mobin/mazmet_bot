@@ -134,7 +134,7 @@ async def do_station(station_id):
     _data = await main.get_data(3)
 
     for i in _data:
-        if i["wmo_code"] == station_id:
+        if int(i["wmo_code"]) == int(station_id):
             _data = i
             break
     print(_data)
