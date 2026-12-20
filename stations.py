@@ -164,7 +164,7 @@ async def do_station(station_id):
         "rain24": _data.get("rain_24", 0),
         "humidity": _data.get("u", 0),
         "up_time": datetime.datetime.strptime(str(_data.get("data_time", "2026-0-0 00:00")), "%Y-%m-%d %H:%M:%S") + timedelta(hours=3,minutes=30),
-        "desc": _data.get("weather","نامشخص") if _data.get("weather_desc_farsi", "نامشخص") != "-نامشخص-" else "صاف",
+        "desc": _data.get("weather",0),
         "wind_speed": _data.get("ff", 0),
         "wind_direction": _data.get("dd", 0),
         "visibility": _data.get("vv", 0),
@@ -183,22 +183,6 @@ async def do_station(station_id):
     wind_km_caption = fa(f" {fa_num(int(wind_s)*3.6)} کیلومتر بر ساعت") if int(wind_s) != 0 else ""
     status = "clear"
     u_time = data["up_time"].strftime("%H:%M")
-
-    for i in ["صاف","پاک","آفتاب","آفتابی"]:
-        if i in data["desc"]:
-            status = "clear"
-
-    for i in ["نیمه ابری","نیمه","کمی","مقداری","-نامشخص-","نامشخص","وزش","باد"]:
-        if i in data["desc"]:
-            status = "cloudyp"
-
-    for i in ["ابری","مه","رقیق","غلیظ","دمه"]:
-        if i in data["desc"]:
-            status = "cloudy"
-
-    for i in ["باران","شدید","خفیف","سنگین","نرم","ریزه","بارندگی"]:
-        if i in data["desc"]:
-            status = "rainy"
 
     path = ""
     t = "day"
