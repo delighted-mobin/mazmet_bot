@@ -529,7 +529,7 @@ async def do_nowweather():
     for x,i in enumerate(_data):
         if i["province_id"] == 2 and i["rrr24"] != None:
             for w,y in enumerate(positions):
-                if i["local_station"] == "ساری":
+                if i["name"] == "ساری":
                     u_time = datetime.datetime.strptime(i["data_time_text"], "%Y-%m-%d %H:%M:%S") + timedelta(hours=3,minutes=30)
                 if y["wmo_code"] == int(i["wmo_code"]):
 
