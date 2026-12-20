@@ -15,7 +15,7 @@ async def connect_db() :
         print(e)
         return e
 
-async def input(params, value = None, db = db):
+async def input(params, value = "", db = db):
     try:
         db.execute(params, value)
         db.commit()
@@ -23,7 +23,7 @@ async def input(params, value = None, db = db):
         print(e)
         return e
 
-async def output(params, value = None, db = db):
+async def output(params, value = "", db = db):
     try:
         res = db.execute(params, value).fetchall()
         return res
