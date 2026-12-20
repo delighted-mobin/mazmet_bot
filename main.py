@@ -129,7 +129,7 @@ async def setWebhook(token, secret) -> list:
 #     except Exception as e:
 #         return str(e)
 
-async def get_data(mode = 0) -> list:
+async def get_data(mode = 3) -> list:
     for x,i in enumerate(caching):
         if i["key"] == "data":
             d,_d = datetime.datetime.now(), caching[x]["last_use"]
