@@ -235,30 +235,9 @@ async def get_data(mode = 0) -> list:
     elif mode == 3:
         stations = await sql.output("SELECT public_data,date FROM public")
         stations = ast.literal_eval(str(stations[0][0]))
+
+        caching.append({"key": "data", "item": stations, "last_use": datetime.datetime.now()})
         return stations
-
-async def cache(mode:str, key:str, period:int):
-    match mode:
-        case "check":
-            res = await sql.output(f"SELECT date,message_id FROM cache WHERE key = '{key}'")
-            if len(res) > 0:
-                dt = datetime.datetime.strptime(str(res[0][0]), "%Y/%m/%d %H:%M")
-                now = datetime.datetime.now() + timedelta(hours=3, minutes=30)
-                hm_last = (dt.hour * 60) + (dt.minute)
-                hm_now = (now.hour * 60) + (now.minute)
-
-                if (hm_now - hm_last) >= period:
-                    return ["check_false", res[0][1]]
-                else: return ["check_true", res[0][1]]
-            else:
-                return ["check_failed", 0]
-
-async def check_cache(key):
-    for x,i in enumerate(caching):
-        if i["key"] == key:
-            return x
-
-    return False
 
 async def do_cahce(index = 0, period = 240):
     d,_d = datetime.datetime.now(), caching[index]["last_use"]
