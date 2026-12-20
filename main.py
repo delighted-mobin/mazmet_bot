@@ -205,6 +205,9 @@ async def get_data(mode = 0) -> list:
                     "data_time": "2026/00/00 00:00"
                 })
             return stations
+    elif mode == 2:
+        stations = await sql.output("SELECT public_data,date FROM public")
+        return stations
 
 async def cache(mode:str, key:str, period:int):
     match mode:
@@ -335,6 +338,9 @@ async def webhook(request: Request):
     #     return
 
     #status = await get_status(msg)
+
+    s = await str(get_data(2))
+    await send_message(msg.chat_id, s)
 
     if "callback_query" not in update:
         if await check_ismember("@Mazandaran_Weather", msg) == False: 
