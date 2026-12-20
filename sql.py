@@ -17,6 +17,9 @@ async def connect_db() :
 
 async def input(params, value = None, db = db):
     try:
+        if db == None:
+            db = await connect_db()
+
         db.execute(params, value) if value != None else db.execute(params)
         db.commit()
     except Exception as e:
@@ -24,5 +27,12 @@ async def input(params, value = None, db = db):
         return e
 
 async def output(params, value = None, db = db):
-    res = db.execute(params, value).fetchall() if value != None else db.execute(params)
-    return res
+    try:
+        if db == None:
+            db = await connect_db()
+
+        res = db.execute(params, value).fetchall() if value != None else db.execute(params)
+        return res
+    except Exception as e:
+        print(e)
+        return e
