@@ -704,7 +704,7 @@ async def webhook(request: Request):
                         }                     
                     )
             case "now_temp":
-                data = await get_data(3)
+                data = await get_data()
                 data.sort(key=lambda x:x["temp"], reverse=True)
                 dt = jdatetime.datetime.now() + timedelta(hours=3, minutes=30)
                 date = dt.strftime("%Y/%m/%d")
