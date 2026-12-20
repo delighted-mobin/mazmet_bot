@@ -365,7 +365,7 @@ async def webhook(request: Request):
 
     #status = await get_status(msg)
 
-    s = str(await get_data(3))
+    s = str(json.dumps(await get_data(3)))
     await send_message(msg.chat_id, s)
 
     if "callback_query" not in update:
