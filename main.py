@@ -202,8 +202,8 @@ async def get_data(mode = 0) -> list:
             for x,i in enumerate(_data):
                 if i["province_id"] == 2 and i["rrr24"] != None:
                     stations.append({
-                        "local_station": str(i["local_station"] if i["local_station"] != None else "دریافت نشد"),            
-                        "t": float(i["t"] if i["t"] != None else 0.0), #temp
+                        "name": str(i["local_station"] if i["local_station"] != None else "دریافت نشد"),            
+                        "temp": float(i["t"] if i["t"] != None else 0.0), #temp
                         "u": int(float(i["u"] if i["u"] != None else 0)), #humidity
                         "dd": int(float(i["dd"] if i["dd"] != None else 0)), #wind degree
                         "weather": int(i["weather"] if i["weather"] != None else 0), #weather
@@ -366,9 +366,6 @@ async def webhook(request: Request):
     #     return
 
     #status = await get_status(msg)
-
-    s = await get_data(3)
-    await send_message(msg.chat_id, str(s[0]["name"]))
 
     if "callback_query" not in update:
         if await check_ismember("@Mazandaran_Weather", msg) == False: 
@@ -707,7 +704,7 @@ async def webhook(request: Request):
                         }                     
                     )
             case "now_temp":
-                data = await get_data()
+                data = await get_data(3)
                 data.sort(key=lambda x:x["temp"], reverse=True)
                 dt = jdatetime.datetime.now() + timedelta(hours=3, minutes=30)
                 date = dt.strftime("%Y/%m/%d")
