@@ -10,6 +10,7 @@ import rain
 import stations as st
 import satellite
 from io import BytesIO
+import ast
 
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
@@ -365,8 +366,15 @@ async def webhook(request: Request):
 
     #status = await get_status(msg)
 
-    s = str(json.dumps(await get_data(3)))
-    await send_message(msg.chat_id, s)
+
+
+    s = ast.literal_eval(await get_data(3))
+    res = {
+        "data": ast.literal_eval(s[0]),
+        "date": ast.literal_eval(s[1])
+    }
+    js = json.dumps(res, ensure_ascii=False)
+    await send_message(msg.chat_id, str(js))
 
     if "callback_query" not in update:
         if await check_ismember("@Mazandaran_Weather", msg) == False: 
