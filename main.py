@@ -234,6 +234,7 @@ async def get_data(mode = 0) -> list:
             return stations       
     elif mode == 3:
         stations = await sql.output("SELECT public_data,date FROM public")
+        stations = ast.literal_eval(str(stations[0][0]))
         return stations
 
 async def cache(mode:str, key:str, period:int):
