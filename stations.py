@@ -588,7 +588,7 @@ async def do_nowweather():
                 path = "cloud"
             case 5:
                 " ابری "
-                path = "full_cloud"
+                path = "pcloud"
             case 6:
                 " بتدریج ابری "
                 path = "pcloud"
@@ -600,7 +600,7 @@ async def do_nowweather():
                 path = "cloud"
             case 9:
                 " افزایش ابر "
-                path = "cloud"
+                path = "pcloud"
             case 10:
                 " کاهش دما "
                 path = "cold"
