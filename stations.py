@@ -407,9 +407,9 @@ async def do_nowweather():
             #بابلسر
             "wmo_code": 40736,
             "x1": 1230, "y1": 303,
-            "x2": 1302, "y2": 305,
+            "x2": 1304, "y2": 305,
             "x3": 1233, "y3": 357,
-            "x4": 1300, "y4": 357,
+            "x4": 1302, "y4": 357,
             "h": 0, "wd": 0, "t": 0,
             "d": 0
         },
@@ -579,7 +579,7 @@ async def do_nowweather():
                 path = "clear"
             case 2:
                 " کمی ابری "
-                path = "pcloud"
+                path = "cloud"
             case 3:
                 "قسمتی ابری "
                 path = "cloud"
@@ -588,7 +588,7 @@ async def do_nowweather():
                 path = "cloud"
             case 5:
                 " ابری "
-                path = "pcloud"
+                path = "full_cloud"
             case 6:
                 " بتدریج ابری "
                 path = "pcloud"
