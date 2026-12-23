@@ -25,6 +25,7 @@ caching = [
     {"itme": None, "key": "", "last_use": datetime.datetime.now()}
 ]
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await sql.connect_db()
