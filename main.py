@@ -606,6 +606,7 @@ async def webhook(request: Request):
                     "action": "upload_photo"
                 })
 
+
                 text += "</blockquote></b>\n@mazmet_bot - ربات هواشناسی مازندران"
                 img = await rain.do_temp(stations)
                 buffer = BytesIO()
