@@ -320,7 +320,7 @@ async def webhook(request: Request):
             },
             "can_stop": True
         }
-        )
+    )
 
     # f = [False, 0]
     # for x,i in enumerate(user):
