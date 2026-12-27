@@ -310,7 +310,7 @@ async def webhook(request: Request):
         text = str(message.get("text", ""))
 
 
-    await app.state.http(
+    await app.state.http.post(
         f"https://api.telegram.org/bot{TOKEN}/sendRichMessageDraft",
         json={
             "chat_id": msg.chat_id,
