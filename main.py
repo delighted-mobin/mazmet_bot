@@ -310,17 +310,17 @@ async def webhook(request: Request):
         chat_type = message.get("chat",{}).get("type","")
         text = str(message.get("text", ""))
 
-    await app.state.http.post(
-        f"https://api.telegram.org/bot{TOKEN}/sendRichMessageDraft",
-        json={
-            "chat_id": msg.chat_id,
-            "draft_id": 123,
-            "rich_message": {
-                "html": "<tg-thinking>در حال بررسی مدل‌های هواشناسی...</tg-thinking>"
-            },
-            "can_stop": True
-        }
-    )
+    # await app.state.http.post(
+    #     f"https://api.telegram.org/bot{TOKEN}/sendRichMessageDraft",
+    #     json={
+    #         "chat_id": msg.chat_id,
+    #         "draft_id": 123,
+    #         "rich_message": {
+    #             "html": "<tg-thinking>در حال بررسی مدل‌های هواشناسی...</tg-thinking>"
+    #         },
+    #         "can_stop": True
+    #     }
+    # )
     # f = [False, 0]
     # for x,i in enumerate(user):
     #     if i.get("id", 0) != msg.user.id:
